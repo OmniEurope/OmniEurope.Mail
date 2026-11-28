@@ -1,0 +1,127 @@
+using System.Net.Security;
+using System.Net.Sockets;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+using MailKit;
+using MailKit.Net.Smtp;
+using MailKit.Security;
+using Microsoft.Extensions.Logging;
+
+namespace OmniEurope.Mail.Tests;
+
+public sealed class LoggingAndFailureTests
+{
+    private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    [Fact]
+    public async Task Logs_carry_the_subject_and_masked_recipients_never_the_body_the_password_or_an_address()
+    {
+        var logs = new CapturingLoggerProvider();
+        var rejection = new SmtpCommandException(SmtpErrorCode.RecipientNotAccepted, SmtpStatusCode.MailboxUnavailable, "550 <second.person@example.test> unknown");
+        var transport = new FakeTransport().ScriptSends(null, rejection);
+        var options = SenderFactory.Configured();
+        var sender = SenderFactory.Create(transport, options, logs);
+        var message = new EmailMessage
+        {
+            Subject = "Weekly report",
+            To = [new EmailAddress("first.person@example.test")],
+            Cc = [new EmailAddress("copy.person@example.test")],
+            TextBody = "Confidential body text",
+            HtmlBody = "<p>Confidential html</p>",
+        };
+
+        await sender.SendBatchAsync([message, SenderFactory.Message("Second", "second.person@example.test")], Ct);
+
+        var text = logs.AllText;
+        Assert.Contains("Weekly report", text, StringComparison.Ordinal);
+        Assert.Contains("f***@example.test, c***@example.test", text, StringComparison.Ordinal);
+        Assert.Contains("s***@example.test", text, StringComparison.Ordinal);
+        foreach (var secret in new[] { options.Password!, "Confidential", "first.person", "copy.person", "second.person" })
+        {
+            Assert.DoesNotContain(secret, text, StringComparison.OrdinalIgnoreCase);
+        }
+
+        Assert.Contains(logs.Entries, e => e.EventId == 1 && e.Level == LogLevel.Information);
+        Assert.Contains(logs.Entries, e => e.EventId == 2 && e.Level == LogLevel.Warning && e.Message.Contains("RecipientRejected", StringComparison.Ordinal) && e.Message.Contains("550", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task A_retry_is_logged()
+    {
+        var logs = new CapturingLoggerProvider();
+        var sender = SenderFactory.Create(new FakeTransport().FailConnect(new SocketException()), SenderFactory.Configured(), logs);
+
+        await sender.SendAsync(SenderFactory.Message(), Ct);
+
+        Assert.Contains(logs.Entries, e => e.EventId == 3 && e.Message.Contains("retry 1 of 2", StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData("someone@example.test", "s***@example.test")]
+    [InlineData("a@b", "a***@b")]
+    [InlineData("nodomain", "***")]
+    [InlineData("@example.test", "***")]
+    [InlineData("", "***")]
+    public void An_address_is_masked_down_to_its_first_letter_and_domain(string address, string expected) =>
+        Assert.Equal(expected, OmniMailLog.Mask(address));
+
+    [Theory]
+    [MemberData(nameof(ConnectFailures))]
+    public void Connection_failures_are_classified(Exception exception, EmailSendStatus status, bool transient)
+    {
+        var failure = Assert.NotNull(SmtpFailure.FromConnect(exception, CancellationToken.None));
+
+        Assert.Equal((status, transient, true), (failure.Status, failure.Transient, failure.ConnectionLevel));
+    }
+
+    public static TheoryData<Exception, EmailSendStatus, bool> ConnectFailures() => new()
+    {
+        { new AuthenticationException("no"), EmailSendStatus.AuthenticationFailed, false },
+        { new SslHandshakeException("no"), EmailSendStatus.TlsFailed, false },
+        { new NotSupportedException("The SMTP server does not support the STARTTLS extension."), EmailSendStatus.TlsFailed, false },
+        { new SmtpCommandException(SmtpErrorCode.UnexpectedStatusCode, SmtpStatusCode.ServiceNotAvailable, "421 busy"), EmailSendStatus.ConnectionFailed, true },
+        { new SmtpCommandException(SmtpErrorCode.UnexpectedStatusCode, SmtpStatusCode.TransactionFailed, "554 go away"), EmailSendStatus.ConnectionFailed, false },
+        { new SocketException((int)SocketError.ConnectionRefused), EmailSendStatus.ConnectionFailed, true },
+        { new SmtpProtocolException("garbage"), EmailSendStatus.ConnectionFailed, true },
+        { new ServiceNotConnectedException("closed"), EmailSendStatus.ConnectionFailed, true },
+        { new TimeoutException("slow"), EmailSendStatus.TimedOut, true },
+        { new OperationCanceledException("MailKit timeout"), EmailSendStatus.TimedOut, true },
+        { new IOException("slow", new SocketException((int)SocketError.TimedOut)), EmailSendStatus.TimedOut, true },
+        { new SocketException((int)SocketError.TimedOut), EmailSendStatus.TimedOut, true },
+    };
+
+    [Fact]
+    public void A_cancellation_the_caller_asked_for_and_foreign_exceptions_are_not_smtp_failures()
+    {
+        using var cancelled = new CancellationTokenSource();
+        cancelled.Cancel();
+
+        Assert.Null(SmtpFailure.FromConnect(new OperationCanceledException(cancelled.Token), cancelled.Token));
+        Assert.Null(SmtpFailure.FromSend(new OperationCanceledException(cancelled.Token), cancelled.Token));
+        Assert.Null(SmtpFailure.FromConnect(new ArgumentException("bug"), CancellationToken.None));
+        Assert.Null(SmtpFailure.FromSend(new NotSupportedException("bug"), CancellationToken.None));
+    }
+
+    [Fact]
+    public void Security_maps_to_the_mailkit_socket_options()
+    {
+        Assert.Equal(SecureSocketOptions.None, MailKitSmtpTransport.ToSocketOptions(SmtpSecurity.None));
+        Assert.Equal(SecureSocketOptions.StartTls, MailKitSmtpTransport.ToSocketOptions(SmtpSecurity.StartTls));
+        Assert.Equal(SecureSocketOptions.SslOnConnect, MailKitSmtpTransport.ToSocketOptions(SmtpSecurity.SslOnConnect));
+    }
+
+    [Fact]
+    public void A_certificate_is_trusted_when_it_validates_or_its_fingerprint_is_pinned()
+    {
+        using var key = RSA.Create(2048);
+        using var certificate = new CertificateRequest("CN=smtp.example.test", key, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1)
+            .CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-1), DateTimeOffset.UtcNow.AddDays(1));
+        var pinned = new HashSet<string>(StringComparer.Ordinal) { Convert.ToHexString(SHA256.HashData(certificate.RawData)) };
+        var empty = new HashSet<string>(StringComparer.Ordinal);
+
+        Assert.True(MailKitSmtpTransport.IsTrusted(certificate, SslPolicyErrors.None, empty));
+        Assert.True(MailKitSmtpTransport.IsTrusted(certificate, SslPolicyErrors.RemoteCertificateChainErrors, pinned));
+        Assert.False(MailKitSmtpTransport.IsTrusted(certificate, SslPolicyErrors.RemoteCertificateChainErrors, empty));
+        Assert.False(MailKitSmtpTransport.IsTrusted(null, SslPolicyErrors.RemoteCertificateNotAvailable, pinned));
+    }
+}

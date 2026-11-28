@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>OmniEurope.Mail</PackageId>
+    <Description>SMTP sending for .NET applications: text and HTML messages, attachments, batches over one connection, bounded retries, a typed result for every message, a connection test and a health check. Built on MailKit.</Description>
+    <PackageTags>smtp;email;mail;mailkit;healthchecks</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MailKit" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="OmniEurope.Mail.Tests" />
+  </ItemGroup>
+</Project>

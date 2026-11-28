@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OmniEurope.Mail/OmniEurope.Mail.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OmniEurope.Mail.Tests/OmniEurope.Mail.Tests.csproj" />
+    <Project Path="tests/OmniEurope.Mail.IntegrationTests/OmniEurope.Mail.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

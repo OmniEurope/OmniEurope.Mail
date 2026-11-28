@@ -1,0 +1,108 @@
+using MimeKit;
+
+namespace OmniEurope.Mail;
+
+/// <summary>Turns an <see cref="EmailMessage"/> into a MIME message, or says why it cannot.</summary>
+internal static class EmailMimeBuilder
+{
+    private static readonly ParserOptions StrictAddresses = CreateStrictParser();
+
+    /// <summary>Builds the message; on failure returns <c>null</c> and the reason in <paramref name="error"/>.</summary>
+    public static MimeMessage? TryBuild(EmailMessage message, OmniMailOptions options, out string? error)
+    {
+        ArgumentNullException.ThrowIfNull(message);
+        error = Validate(message, options);
+        if (error is not null)
+        {
+            return null;
+        }
+
+        var mime = new MimeMessage { Subject = message.Subject };
+        TryParseMailbox(options.FromAddress!, options.FromName, out var from);
+        mime.From.Add(from!);
+        AddAll(mime.To, message.To);
+        AddAll(mime.Cc, message.Cc);
+        AddAll(mime.Bcc, message.Bcc);
+        AddAll(mime.ReplyTo, message.ReplyTo);
+
+        var body = new BodyBuilder { TextBody = message.TextBody, HtmlBody = message.HtmlBody };
+        foreach (var attachment in message.Attachments)
+        {
+            body.Attachments.Add(attachment.FileName, attachment.Content.ToArray(), ContentType.Parse(attachment.ContentType));
+        }
+
+        mime.Body = body.ToMessageBody();
+        return mime;
+    }
+
+    /// <summary>Parses one address strictly (a domain is required); a display name with a line break is refused.</summary>
+    public static bool TryParseMailbox(string address, string? displayName, out MailboxAddress? mailbox)
+    {
+        mailbox = null;
+        if (string.IsNullOrWhiteSpace(address) || HasLineBreak(displayName) || HasLineBreak(address)
+            || !MailboxAddress.TryParse(StrictAddresses, address.Trim(), out var parsed))
+        {
+            return false;
+        }
+
+        parsed.Name = displayName;
+        mailbox = parsed;
+        return true;
+    }
+
+    private static string? Validate(EmailMessage message, OmniMailOptions options)
+    {
+        if (string.IsNullOrWhiteSpace(message.Subject) || HasLineBreak(message.Subject))
+        {
+            return "The subject is empty or spans several lines.";
+        }
+
+        if (message.To.Count + message.Cc.Count + message.Bcc.Count == 0)
+        {
+            return "The message has no recipient.";
+        }
+
+        if (string.IsNullOrEmpty(message.TextBody) && string.IsNullOrEmpty(message.HtmlBody))
+        {
+            return "The message has neither a text nor an HTML body.";
+        }
+
+        var invalid = message.To.Concat(message.Cc).Concat(message.Bcc).Concat(message.ReplyTo)
+            .Count(address => !TryParseMailbox(address.Address, address.DisplayName, out _));
+        if (invalid > 0)
+        {
+            return $"{invalid} address(es) of the message are not valid.";
+        }
+
+        return ValidateAttachments(message.Attachments, options.MaxAttachmentBytes);
+    }
+
+    private static string? ValidateAttachments(IReadOnlyList<EmailAttachment> attachments, long maxBytes)
+    {
+        if (attachments.Any(a => string.IsNullOrWhiteSpace(a.FileName) || HasLineBreak(a.FileName) || !ContentType.TryParse(a.ContentType, out _)))
+        {
+            return "An attachment has no file name or no valid content type.";
+        }
+
+        var total = attachments.Sum(a => (long)a.Content.Length);
+        return total > maxBytes ? $"The attachments weigh {total} bytes, over the limit of {maxBytes}." : null;
+    }
+
+    private static void AddAll(InternetAddressList list, IReadOnlyList<EmailAddress> addresses)
+    {
+        foreach (var address in addresses)
+        {
+            TryParseMailbox(address.Address, address.DisplayName, out var mailbox);
+            list.Add(mailbox!);
+        }
+    }
+
+    private static bool HasLineBreak(string? text) => text is not null && text.AsSpan().IndexOfAny('\r', '\n') >= 0;
+
+    private static ParserOptions CreateStrictParser()
+    {
+        var options = ParserOptions.Default.Clone();
+        options.AllowAddressesWithoutDomain = false;
+        return options;
+    }
+}

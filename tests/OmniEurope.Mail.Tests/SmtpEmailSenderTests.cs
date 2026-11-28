@@ -1,0 +1,314 @@
+using MailKit.Net.Smtp;
+using MailKit.Security;
+using MimeKit;
+
+namespace OmniEurope.Mail.Tests;
+
+public sealed class SmtpEmailSenderTests
+{
+    private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    [Fact]
+    public async Task A_message_is_sent_over_one_connection_and_reported_sent()
+    {
+        var transport = new FakeTransport();
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+
+        var result = await sender.SendAsync(SenderFactory.Message(), Ct);
+
+        Assert.Equal(new EmailSendResult(EmailSendStatus.Sent, null, 1), result);
+        Assert.True(result.IsSuccess);
+        Assert.Equal(1, transport.Connections);
+        var sent = Assert.Single(transport.Sent);
+        Assert.Equal("Hello", sent.Subject);
+        Assert.Equal("noreply@example.test", Assert.IsType<MailboxAddress>(Assert.Single(sent.From)).Address);
+        Assert.True(Assert.Single(transport.Sessions).Disposed);
+    }
+
+    [Fact]
+    public async Task Without_settings_nothing_is_attempted_and_every_message_says_not_configured()
+    {
+        var transport = new FakeTransport();
+        var sender = SenderFactory.Create(transport, new OmniMailOptions());
+
+        var results = await sender.SendBatchAsync([SenderFactory.Message(), SenderFactory.Message()], Ct);
+
+        Assert.All(results, r => Assert.Equal(new EmailSendResult(EmailSendStatus.NotConfigured, SmtpEmailSender.NotConfiguredDetail, 0), r));
+        Assert.False(results[0].IsSuccess);
+        Assert.Equal(0, transport.Connections);
+    }
+
+    [Fact]
+    public async Task An_invalid_message_is_refused_without_connecting_and_the_next_one_is_sent()
+    {
+        var transport = new FakeTransport();
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+        var invalid = new EmailMessage { Subject = "No recipient", TextBody = "Body" };
+
+        var results = await sender.SendBatchAsync([invalid, SenderFactory.Message()], Ct);
+
+        Assert.Equal(EmailSendStatus.InvalidMessage, results[0].Status);
+        Assert.Equal("The message has no recipient.", results[0].Detail);
+        Assert.Equal(0, results[0].Attempts);
+        Assert.Equal(EmailSendStatus.Sent, results[1].Status);
+        Assert.Equal(1, transport.Connections);
+    }
+
+    [Fact]
+    public async Task A_batch_shares_one_connection()
+    {
+        var transport = new FakeTransport();
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+
+        var results = await sender.SendBatchAsync([SenderFactory.Message("1"), SenderFactory.Message("2"), SenderFactory.Message("3")], Ct);
+
+        Assert.All(results, r => Assert.Equal(EmailSendStatus.Sent, r.Status));
+        Assert.Equal(1, transport.Connections);
+        Assert.Equal(["1", "2", "3"], transport.Sent.Select(m => m.Subject));
+    }
+
+    [Fact]
+    public async Task An_empty_batch_returns_no_result_and_never_connects()
+    {
+        var transport = new FakeTransport();
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+
+        var results = await sender.SendBatchAsync([], Ct);
+
+        Assert.Empty(results);
+        Assert.Equal(0, transport.Connections);
+    }
+
+    [Fact]
+    public async Task A_transient_connection_failure_is_retried_with_a_doubling_delay()
+    {
+        var transport = new FakeTransport().FailConnect(new IOException("reset"), new IOException("reset"));
+        var time = new ImmediateTimeProvider();
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured(o => o.MaxRetries = 2), time: time);
+
+        var result = await sender.SendAsync(SenderFactory.Message(), Ct);
+
+        Assert.Equal(new EmailSendResult(EmailSendStatus.Sent, null, 3), result);
+        Assert.Equal(3, transport.Connections);
+        Assert.Equal([TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2)], time.Delays);
+    }
+
+    [Fact]
+    public async Task Once_retries_are_exhausted_the_connection_failure_is_reported_and_the_rest_of_the_batch_is_not_attempted()
+    {
+        var transport = new FakeTransport().FailConnect(new IOException("refused"), new IOException("refused"));
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured(o => o.MaxRetries = 1));
+
+        var results = await sender.SendBatchAsync([SenderFactory.Message(), SenderFactory.Message()], Ct);
+
+        Assert.Equal(new EmailSendResult(EmailSendStatus.ConnectionFailed, "refused", 2), results[0]);
+        Assert.Equal(new EmailSendResult(EmailSendStatus.ConnectionFailed, "refused", 0), results[1]);
+        Assert.Equal(2, transport.Connections);
+    }
+
+    [Fact]
+    public async Task Refused_credentials_are_not_retried_and_fail_the_whole_batch()
+    {
+        var transport = new FakeTransport().FailConnect(new AuthenticationException("535 Authentication failed"));
+        var time = new ImmediateTimeProvider();
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured(), time: time);
+
+        var results = await sender.SendBatchAsync([SenderFactory.Message(), SenderFactory.Message()], Ct);
+
+        Assert.Equal(new EmailSendResult(EmailSendStatus.AuthenticationFailed, "535 Authentication failed", 1), results[0]);
+        Assert.Equal(EmailSendStatus.AuthenticationFailed, results[1].Status);
+        Assert.Equal(0, results[1].Attempts);
+        Assert.Equal(1, transport.Connections);
+        Assert.Empty(time.Delays);
+    }
+
+    [Fact]
+    public async Task A_rejected_recipient_fails_that_message_only_and_keeps_the_connection()
+    {
+        var rejection = new SmtpCommandException(SmtpErrorCode.RecipientNotAccepted, SmtpStatusCode.MailboxUnavailable, new MailboxAddress(null, "nobody@example.test"), "550 No such user");
+        var transport = new FakeTransport().ScriptSends(rejection);
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+
+        var results = await sender.SendBatchAsync([SenderFactory.Message("1"), SenderFactory.Message("2")], Ct);
+
+        Assert.Equal(new EmailSendResult(EmailSendStatus.RecipientRejected, "550 No such user", 1, 550), results[0]);
+        Assert.Equal(EmailSendStatus.Sent, results[1].Status);
+        Assert.Equal(1, transport.Connections);
+    }
+
+    [Theory]
+    [InlineData(SmtpErrorCode.SenderNotAccepted, SmtpStatusCode.MailboxNameNotAllowed, EmailSendStatus.SenderRejected)]
+    [InlineData(SmtpErrorCode.MessageNotAccepted, SmtpStatusCode.TransactionFailed, EmailSendStatus.MessageRejected)]
+    [InlineData(SmtpErrorCode.UnexpectedStatusCode, SmtpStatusCode.ExceededStorageAllocation, EmailSendStatus.MessageRejected)]
+    public async Task A_permanent_refusal_is_reported_with_its_status_and_code(SmtpErrorCode code, SmtpStatusCode smtpStatus, EmailSendStatus expected)
+    {
+        var transport = new FakeTransport().ScriptSends(new SmtpCommandException(code, smtpStatus, "refused"));
+        var time = new ImmediateTimeProvider();
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured(), time: time);
+
+        var result = await sender.SendAsync(SenderFactory.Message(), Ct);
+
+        Assert.Equal(new EmailSendResult(expected, "refused", 1, (int)smtpStatus), result);
+        Assert.Empty(time.Delays);
+    }
+
+    [Fact]
+    public async Task A_temporary_refusal_is_retried_on_the_same_connection()
+    {
+        var transport = new FakeTransport().ScriptSends(new SmtpCommandException(SmtpErrorCode.MessageNotAccepted, SmtpStatusCode.MailboxBusy, "450 Try again later"));
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+
+        var result = await sender.SendAsync(SenderFactory.Message(), Ct);
+
+        Assert.Equal(new EmailSendResult(EmailSendStatus.Sent, null, 2), result);
+        Assert.Equal(1, transport.Connections);
+    }
+
+    [Fact]
+    public async Task A_temporary_refusal_that_lasts_is_reported_after_the_retries()
+    {
+        var busy = new SmtpCommandException(SmtpErrorCode.MessageNotAccepted, SmtpStatusCode.MailboxBusy, "450 Busy");
+        var transport = new FakeTransport().ScriptSends(busy, busy);
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured(o => o.MaxRetries = 1));
+
+        var results = await sender.SendBatchAsync([SenderFactory.Message(), SenderFactory.Message()], Ct);
+
+        Assert.Equal(new EmailSendResult(EmailSendStatus.MessageRejected, "450 Busy", 2, 450), results[0]);
+        Assert.Equal(EmailSendStatus.Sent, results[1].Status);
+    }
+
+    [Fact]
+    public async Task A_connection_lost_during_a_send_reconnects_for_the_retry()
+    {
+        var transport = new FakeTransport().ScriptSends(new IOException("connection reset"));
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+
+        var result = await sender.SendAsync(SenderFactory.Message(), Ct);
+
+        Assert.Equal(new EmailSendResult(EmailSendStatus.Sent, null, 2), result);
+        Assert.Equal(2, transport.Connections);
+        Assert.All(transport.Sessions, s => Assert.True(s.Disposed));
+    }
+
+    [Fact]
+    public async Task With_no_retry_allowed_a_transient_failure_is_reported_at_once()
+    {
+        var transport = new FakeTransport().FailConnect(new TimeoutException("timed out"));
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured(o => o.MaxRetries = 0));
+
+        var result = await sender.SendAsync(SenderFactory.Message(), Ct);
+
+        Assert.Equal(new EmailSendResult(EmailSendStatus.TimedOut, "timed out", 1), result);
+    }
+
+    [Fact]
+    public async Task A_cancellation_asked_by_the_caller_propagates()
+    {
+        var transport = new FakeTransport();
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+        using var cancelled = new CancellationTokenSource();
+        await cancelled.CancelAsync();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => sender.SendAsync(SenderFactory.Message(), cancelled.Token));
+    }
+
+    [Fact]
+    public async Task An_exception_that_is_not_an_smtp_failure_propagates()
+    {
+        var transport = new FakeTransport().FailConnect(new InvalidOperationException("bug"));
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => sender.SendAsync(SenderFactory.Message(), Ct));
+        Assert.Equal("bug", exception.Message);
+    }
+
+    [Fact]
+    public async Task Null_arguments_are_refused()
+    {
+        var sender = SenderFactory.Create(new FakeTransport(), SenderFactory.Configured());
+
+        await Assert.ThrowsAsync<ArgumentNullException>(() => sender.SendAsync(null!, Ct));
+        await Assert.ThrowsAsync<ArgumentNullException>(() => sender.SendBatchAsync(null!, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => sender.SendBatchAsync([SenderFactory.Message(), null!], Ct));
+        await Assert.ThrowsAsync<ArgumentNullException>(() => sender.TestAsync(null!, Ct));
+    }
+
+    [Fact]
+    public async Task The_connection_test_succeeds_without_sending_and_closes_the_session()
+    {
+        var transport = new FakeTransport();
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+
+        var result = await sender.TestAsync(Ct);
+
+        Assert.Equal(new SmtpConnectionResult(SmtpConnectionStatus.Succeeded, null), result);
+        Assert.True(result.IsSuccess);
+        Assert.Empty(transport.Sent);
+        Assert.True(Assert.Single(transport.Sessions).Disposed);
+    }
+
+    [Fact]
+    public async Task The_connection_test_uses_the_settings_it_is_given()
+    {
+        var transport = new FakeTransport();
+        var sender = SenderFactory.Create(transport, new OmniMailOptions());
+        var candidate = SenderFactory.Configured(o => o.Host = "candidate.example.test");
+
+        var result = await sender.TestAsync(candidate, Ct);
+
+        Assert.True(result.IsSuccess);
+        Assert.Same(candidate, transport.LastOptions);
+    }
+
+    [Theory]
+    [MemberData(nameof(ConnectionFailures))]
+    public async Task The_connection_test_reports_why_the_connection_failed(Exception failure, SmtpConnectionStatus expected)
+    {
+        var transport = new FakeTransport().FailConnect(failure);
+        var logs = new CapturingLoggerProvider();
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured(), logs);
+
+        var result = await sender.TestAsync(Ct);
+
+        Assert.Equal(new SmtpConnectionResult(expected, failure.Message), result);
+        Assert.Equal(1, transport.Connections);
+        Assert.Contains(logs.Entries, e => e.EventId == 5 && e.Message.Contains(expected.ToString(), StringComparison.Ordinal));
+    }
+
+    public static TheoryData<Exception, SmtpConnectionStatus> ConnectionFailures() => new()
+    {
+        { new IOException("refused"), SmtpConnectionStatus.ConnectionFailed },
+        { new TimeoutException("slow"), SmtpConnectionStatus.TimedOut },
+        { new SslHandshakeException("untrusted"), SmtpConnectionStatus.TlsFailed },
+        { new AuthenticationException("bad password"), SmtpConnectionStatus.AuthenticationFailed },
+    };
+
+    [Fact]
+    public async Task The_connection_test_without_settings_says_not_configured()
+    {
+        var transport = new FakeTransport();
+        var sender = SenderFactory.Create(transport, new OmniMailOptions());
+
+        var result = await sender.TestAsync(Ct);
+
+        Assert.Equal(new SmtpConnectionResult(SmtpConnectionStatus.NotConfigured, SmtpEmailSender.NotConfiguredDetail), result);
+        Assert.Equal(0, transport.Connections);
+    }
+
+    [Fact]
+    public async Task The_connection_test_refuses_unusable_settings_without_connecting()
+    {
+        var transport = new FakeTransport();
+        var sender = SenderFactory.Create(transport, new OmniMailOptions());
+
+        var result = await sender.TestAsync(SenderFactory.Configured(o => o.Port = 0), Ct);
+
+        Assert.Equal(SmtpConnectionStatus.InvalidSettings, result.Status);
+        Assert.Equal("Smtp:Port must be between 1 and 65535, not 0.", result.Detail);
+        Assert.Equal(0, transport.Connections);
+    }
+
+    [Fact]
+    public void A_status_that_is_not_a_connection_failure_cannot_become_a_connection_status() =>
+        Assert.Throws<System.Diagnostics.UnreachableException>(() => SmtpEmailSender.ToConnectionStatus(EmailSendStatus.RecipientRejected));
+}
