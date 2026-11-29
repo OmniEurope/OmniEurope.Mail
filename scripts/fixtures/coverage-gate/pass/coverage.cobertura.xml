@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accepted: exactly on both floors; Covered.cs fully covered; Gapped.cs keeps 1 line and 1 branch outcome, under the maxima of its exception (2 and 1). The report under In/ is a raw input the gate ignores. -->
+<coverage lines-covered="95" lines-valid="100" branches-covered="85" branches-valid="100">
+  <packages>
+    <package name="Fixture">
+      <classes>
+        <class name="Fixture.Covered" filename="src/OmniEurope.Mail/Covered.cs">
+          <lines>
+            <line number="1" hits="1" branch="False" />
+            <line number="2" hits="1" branch="False" />
+            <line number="3" hits="1" branch="True" condition-coverage="100% (2/2)" />
+          </lines>
+        </class>
+        <class name="Fixture.Gapped" filename="src/OmniEurope.Mail/Gapped.cs">
+          <lines>
+            <line number="1" hits="1" branch="False" />
+            <line number="2" hits="0" branch="False" />
+            <line number="3" hits="1" branch="True" condition-coverage="50% (1/2)" />
+          </lines>
+        </class>
+      </classes>
+    </package>
+  </packages>
+</coverage>

@@ -1,0 +1,1 @@
+{ "exceptions": [], "excludedFiles": [ { "pattern": "Missing.cs", "reason": "Fixture: excluded on purpose." } ] }

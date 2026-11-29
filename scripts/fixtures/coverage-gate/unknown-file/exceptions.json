@@ -1,0 +1,1 @@
+{ "exceptions": [ { "file": "Gapped.cs", "lines": 2, "branches": 1, "reason": "Fixture: admitted on purpose." }, { "file": "Removed.cs", "lines": 1, "branches": 0, "reason": "Fixture: a file since deleted." } ] }

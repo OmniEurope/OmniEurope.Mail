@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rejected: 84.9 % of branches, under the 85 % floor (lines pass, the gaps of Gapped.cs are admitted). -->
+<coverage lines-covered="100" lines-valid="100" branches-covered="849" branches-valid="1000">
+  <packages>
+    <package name="Fixture">
+      <classes>
+        <class name="Fixture.Covered" filename="src/OmniEurope.Mail/Covered.cs">
+          <lines>
+            <line number="1" hits="1" branch="False" />
+            <line number="2" hits="1" branch="False" />
+            <line number="3" hits="1" branch="True" condition-coverage="100% (2/2)" />
+          </lines>
+        </class>
+        <class name="Fixture.Gapped" filename="src/OmniEurope.Mail/Gapped.cs">
+          <lines>
+            <line number="1" hits="1" branch="False" />
+            <line number="2" hits="0" branch="False" />
+            <line number="3" hits="1" branch="True" condition-coverage="50% (1/2)" />
+          </lines>
+        </class>
+      </classes>
+    </package>
+  </packages>
+</coverage>

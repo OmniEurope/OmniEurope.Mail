@@ -48,7 +48,9 @@ jobs:
             Sort-Object run_number -Descending |
             Select-Object -First 1
           if (-not $run) { throw "No successful push CI run found for release commit $releaseSha." }
+          "release_sha=$releaseSha" >> $env:GITHUB_OUTPUT
           "run_id=$($run.id)" >> $env:GITHUB_OUTPUT
+          "run_attempt=$($run.run_attempt)" >> $env:GITHUB_OUTPUT
       - name: Download the packages validated by CI
         # The CI job uploads the package and its symbols.
         shell: pwsh
@@ -59,6 +61,21 @@ jobs:
             gh run download '${{ steps.ci.outputs.run_id }}' --repo $env:GITHUB_REPOSITORY --name $artifact --dir artifacts/packages
             if ($LASTEXITCODE -ne 0) { throw "Downloading the artifact $artifact failed." }
           }
+      - name: Verify the provenance and the content of the packages
+        # The downloaded files must be the ones that CI run validated for the release commit, byte for byte, and
+        # still pass the package gate at the version of the release tag.
+        shell: pwsh
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          RELEASE_SHA: ${{ steps.ci.outputs.release_sha }}
+          RUN_ID: ${{ steps.ci.outputs.run_id }}
+          RUN_ATTEMPT: ${{ steps.ci.outputs.run_attempt }}
+        run: |
+          ./scripts/package-provenance-gate.ps1 -PackageDirectory artifacts/packages -ExpectedRepository $env:GITHUB_REPOSITORY -ExpectedCommit $env:RELEASE_SHA -ExpectedRunId $env:RUN_ID -ExpectedRunAttempt $env:RUN_ATTEMPT
+          $package = @(Get-ChildItem artifacts/packages -Filter '*.nupkg')
+          $symbols = @(Get-ChildItem artifacts/packages -Filter '*.snupkg')
+          if ($package.Count -ne 1 -or $symbols.Count -ne 1) { throw 'The validated package artifact is incomplete.' }
+          ./scripts/package-gate.ps1 -PackagePath $package[0].FullName -SymbolPackagePath $symbols[0].FullName -ExpectedVersion $env:TAG
       - name: Check the version against the release tag
         id: package
         shell: pwsh

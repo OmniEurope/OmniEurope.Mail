@@ -11,6 +11,25 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
   </ItemGroup>
+  <!-- Deterministic pack (Deterministic is on in Directory.Build.props): NuGet stamps every ZIP entry with
+       DeterministicTimestamp instead of the pack time, so two packs of one build are byte for byte identical
+       (scripts/deterministic-pack.ps1 proves it in CI). The value is a date string, not a boolean. It is the
+       commit time of HEAD, never a constant: the extracted files get that time, and a later release commit
+       always carries a later stamp. -->
+  <Target Name="_SetPackTimestampFromCommit" BeforeTargets="GenerateNuspec" Condition="'$(DeterministicTimestamp)' == ''">
+    <PropertyGroup>
+      <!-- Exec runs a .cmd batch on Windows, where a single % is swallowed. -->
+      <_CommitTimeFormat Condition="'$(OS)' == 'Windows_NT'">%25%25cI</_CommitTimeFormat>
+      <_CommitTimeFormat Condition="'$(OS)' != 'Windows_NT'">%25cI</_CommitTimeFormat>
+    </PropertyGroup>
+    <Exec Command="git log -1 --format=$(_CommitTimeFormat) HEAD" WorkingDirectory="$(MSBuildProjectDirectory)" ConsoleToMSBuild="true"
+          StandardOutputImportance="low" IgnoreExitCode="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="DeterministicTimestamp" />
+    </Exec>
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(DeterministicTimestamp)', '^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$'))"
+           Text="Pack needs the commit time of HEAD for DeterministicTimestamp (git log returned '$(DeterministicTimestamp)'). Pack from a git checkout or pass -p:DeterministicTimestamp=yyyy-MM-ddTHH:mm:ssZ." />
+  </Target>
+
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="/" />
     <InternalsVisibleTo Include="OmniEurope.Mail.Tests" />
