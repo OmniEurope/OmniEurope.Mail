@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-29",
+  "packages": {
+    "MailKit": {
+      "version": "5.0.0",
+      "status": "latest-stable",
+      "source": "https://www.nuget.org/packages/MailKit/"
+    },
+    "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions": {
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions/",
+      "frameworkVersions": {
+        "net10.0": {
+          "version": "10.0.15",
+          "status": "latest-stable-patch",
+          "reason": "The package also targets net10.0: its .NET 10 build references the latest stable 10.0 patch, so a .NET 10 consumer never pulls an 11.0 framework package."
+        },
+        "net11.0": {
+          "version": "11.0.0",
+          "status": "latest-stable"
+        }
+      }
+    },
+    "Microsoft.Extensions.Logging.Abstractions": {
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/",
+      "frameworkVersions": {
+        "net10.0": {
+          "version": "10.0.15",
+          "status": "latest-stable-patch",
+          "reason": "The package also targets net10.0: its .NET 10 build references the latest stable 10.0 patch, so a .NET 10 consumer never pulls an 11.0 framework package."
+        },
+        "net11.0": {
+          "version": "11.0.0",
+          "status": "latest-stable"
+        }
+      }
+    },
+    "Microsoft.Extensions.Options.ConfigurationExtensions": {
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Options.ConfigurationExtensions/",
+      "frameworkVersions": {
+        "net10.0": {
+          "version": "10.0.15",
+          "status": "latest-stable-patch",
+          "reason": "The package also targets net10.0: its .NET 10 build references the latest stable 10.0 patch, so a .NET 10 consumer never pulls an 11.0 framework package."
+        },
+        "net11.0": {
+          "version": "11.0.0",
+          "status": "latest-stable"
+        }
+      }
+    },
+    "Microsoft.Extensions.Configuration": {
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Configuration/",
+      "frameworkVersions": {
+        "net10.0": {
+          "version": "10.0.15",
+          "status": "latest-stable-patch",
+          "reason": "The package also targets net10.0: its .NET 10 build references the latest stable 10.0 patch, so a .NET 10 consumer never pulls an 11.0 framework package."
+        },
+        "net11.0": {
+          "version": "11.0.0",
+          "status": "latest-stable"
+        }
+      }
+    },
+    "Microsoft.Extensions.Logging": {
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Logging/",
+      "frameworkVersions": {
+        "net10.0": {
+          "version": "10.0.15",
+          "status": "latest-stable-patch",
+          "reason": "The package also targets net10.0: its .NET 10 build references the latest stable 10.0 patch, so a .NET 10 consumer never pulls an 11.0 framework package."
+        },
+        "net11.0": {
+          "version": "11.0.0",
+          "status": "latest-stable"
+        }
+      }
+    },
+    "Microsoft.Extensions.DependencyInjection": {
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection/",
+      "frameworkVersions": {
+        "net10.0": {
+          "version": "10.0.15",
+          "status": "latest-stable-patch",
+          "reason": "The package also targets net10.0: its .NET 10 build references the latest stable 10.0 patch, so a .NET 10 consumer never pulls an 11.0 framework package."
+        },
+        "net11.0": {
+          "version": "11.0.0",
+          "status": "latest-stable"
+        }
+      }
+    },
+    "Testcontainers": {
+      "version": "4.17.0",
+      "status": "latest-stable",
+      "source": "https://www.nuget.org/packages/Testcontainers/"
+    },
+    "coverlet.MTP": {
+      "version": "10.1.1",
+      "status": "latest-stable",
+      "source": "https://www.nuget.org/packages/coverlet.MTP/"
+    },
+    "Microsoft.Testing.Extensions.TrxReport": {
+      "version": "2.5.3",
+      "status": "latest-stable",
+      "source": "https://www.nuget.org/packages/Microsoft.Testing.Extensions.TrxReport/"
+    },
+    "xunit.v3": {
+      "version": "4.0.3",
+      "status": "latest-stable",
+      "source": "https://www.nuget.org/packages/xunit.v3/"
+    }
+  },
+  "tools": {
+    "dotnet-reportgenerator-globaltool": {
+      "version": "5.6.1",
+      "status": "latest-stable",
+      "source": "https://www.nuget.org/packages/dotnet-reportgenerator-globaltool/"
+    }
+  }
+}
