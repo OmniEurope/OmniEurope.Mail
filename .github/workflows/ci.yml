@@ -18,6 +18,14 @@ jobs:
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
           global-json-file: global.json
+      - name: Verify the SDK feature band
+        shell: pwsh
+        run: ./scripts/sdk-band.ps1
+      - name: Dependency and action policy
+        # Every package and tool is reviewed in .config/dependency-policy.json and is the latest stable version
+        # on nuget.org (or carries the reason why not); every action is pinned by a full commit SHA.
+        shell: pwsh
+        run: ./scripts/dependency-policy.ps1
       - name: Install the runtimes of the older targets
         # The SDK of global.json builds every target but ships only its own runtime: the .NET runtime of each
         # older target framework (read from Directory.Build.props) runs its tests.
@@ -39,7 +47,8 @@ jobs:
           }
           dotnet --list-runtimes
       - name: Restore
-        run: dotnet restore OmniEurope.Mail.slnx
+        # Locked mode: a dependency change without its updated packages.lock.json fails here.
+        run: dotnet restore OmniEurope.Mail.slnx --locked-mode
       - name: Build
         run: dotnet build OmniEurope.Mail.slnx --configuration Release --no-restore
       - name: Public API guard
