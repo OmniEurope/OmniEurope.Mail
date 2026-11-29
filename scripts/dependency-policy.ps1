@@ -113,7 +113,7 @@ foreach ($tool in @($tools.PSObject.Properties)) {
     if (-not $reviewedTools.ContainsKey($tool.Name)) { $failures.Add("Tool $($tool.Name) of .config/dotnet-tools.json is not reviewed in the policy.") }
 }
 
-# nuget.org: a 'latest-stable' entry is the newest stable version, a 'latest-stable-patch' entry the newest
+# nuget.org (warnings): a 'latest-stable' entry should be the newest stable version, a 'latest-stable-patch' entry the newest
 # stable patch of its own major.minor line. The flat container index lists the versions in ascending order.
 if ($SkipCatalogCheck) {
     Write-Host 'nuget.org check skipped (-SkipCatalogCheck).'
@@ -133,6 +133,7 @@ else {
         }
     )
     $catalogs = @{}
+    $catalogDrift = 0
     foreach ($check in $checks) {
         $status = [string]$check.Entry.status
         if ($status -notin 'latest-stable', 'latest-stable-patch') { continue }
@@ -150,7 +151,11 @@ else {
         }
         $latest = if ($stable.Count) { [string]$stable[-1] } else { '(none)' }
         if ($latest -cne $reviewed) {
-            $failures.Add("nuget.org has a newer version for $($check.Name): reviewed $reviewed ($status), latest stable $latest.")
+            # A new upstream release is a warning, not a failure: it calls for an update without turning red a
+            # build whose sources did not change.
+            $drift = "nuget.org has a newer version for $($check.Name): reviewed $reviewed ($status), latest stable $latest."
+            if ($env:GITHUB_ACTIONS -eq 'true') { Write-Host "::warning::$drift" } else { Write-Warning $drift }
+            $catalogDrift++
         }
     }
 }

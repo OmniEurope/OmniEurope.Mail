@@ -111,8 +111,8 @@ CI runs both suites on both targets, merges their coverage and fails under 95 % 
 (`scripts/coverage-gate.ps1`), or when a method scores above 30 on CRAP (`scripts/crap-gate.ps1`).
 
 Before building, CI checks that the SDK is on the line and above the floor of `global.json` (`scripts/sdk-band.ps1`),
-that every package and tool is reviewed in `.config/dependency-policy.json` and is the latest stable version on
-nuget.org, and that every workflow action is pinned by a commit SHA (`scripts/dependency-policy.ps1`, `-SkipCatalogCheck`
+that every package and tool is reviewed in `.config/dependency-policy.json` (a newer stable version on nuget.org is
+reported as a warning), and that every workflow action is pinned by a commit SHA (`scripts/dependency-policy.ps1`, `-SkipCatalogCheck`
 offline). Each project commits its `packages.lock.json` and CI restores with `--locked-mode`: after a dependency change,
 run `dotnet restore` and commit the updated lock files.
 
