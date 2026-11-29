@@ -7,8 +7,9 @@
 # The floors below are the only definition: the launcher and CI call the script without overriding them.
 #
 # Zero blind spot: a source file absent from the exceptions must have every line and every branch outcome run. An
-# exception gives a file's exact gaps (lines never run, branch outcomes never taken) and its reason; a file whose gaps
-# differ from its entry fails, so the list only shrinks to the truth.
+# exception gives the most gaps a file may keep (lines never run, branch outcomes never taken) and its reason: maxima,
+# since Debug and Release builds do not count the same sequence points. A file over its maxima fails, and so does an
+# entry whose file is now fully covered, so the list only shrinks.
 
 [CmdletBinding()]
 param(
@@ -89,8 +90,10 @@ foreach ($file in $gaps.Keys | Sort-Object) {
         if ($gap.Lines -gt 0 -or $gap.Branches -gt 0) {
             $failures.Add("$file leaves $($gap.Lines) line(s) and $($gap.Branches) branch outcome(s) unrun: cover them, or record an exception with its reason.")
         }
-    } elseif ($gap.Lines -ne [int]$exception.lines -or $gap.Branches -ne [int]$exception.branches) {
-        $failures.Add("$file leaves $($gap.Lines) line(s) and $($gap.Branches) branch outcome(s) unrun, its exception admits $($exception.lines) and $($exception.branches): update the exception to the truth.")
+    } elseif ($gap.Lines -gt [int]$exception.lines -or $gap.Branches -gt [int]$exception.branches) {
+        $failures.Add("$file leaves $($gap.Lines) line(s) and $($gap.Branches) branch outcome(s) unrun, its exception admits at most $($exception.lines) and $($exception.branches): cover the new gaps.")
+    } elseif ($gap.Lines -eq 0 -and $gap.Branches -eq 0) {
+        $failures.Add("$file is now fully covered: remove its coverage exception.")
     }
 }
 foreach ($file in $admitted.Keys | Where-Object { -not $gaps.ContainsKey($_) }) {

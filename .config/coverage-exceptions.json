@@ -1,5 +1,5 @@
 {
-  "$comment": "Coverage gaps admitted by scripts/coverage-gate.ps1: lines never run and branch outcomes never taken that no test can reach, with their reason. lines and branches are the exact gaps of the file; a gap admitted neither here nor anywhere else fails the gate, and an entry that no longer matches the measured gaps fails it too.",
+  "$comment": "Coverage gaps admitted by scripts/coverage-gate.ps1: lines never run and branch outcomes never taken that no test can reach, with their reason. lines and branches are the most gaps the file may keep (maxima: Debug and Release builds do not count the same sequence points); a file over them fails the gate, and so does an entry whose file is fully covered.",
   "exceptions": [
     {
       "file": "MailKitSmtpSession.cs",

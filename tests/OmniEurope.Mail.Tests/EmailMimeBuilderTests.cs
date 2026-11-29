@@ -97,6 +97,7 @@ public sealed class EmailMimeBuilderTests
             { new EmailMessage { Subject = "S", To = [new("not an address")], TextBody = "b" }, "1 address(es) of the message are not valid." },
             { new EmailMessage { Subject = "S", To = [new("nodomain")], TextBody = "b" }, "1 address(es) of the message are not valid." },
             { new EmailMessage { Subject = "S", To = [new("a@example.test", "Name\nBcc: x@example.test")], TextBody = "b" }, "1 address(es) of the message are not valid." },
+            { new EmailMessage { Subject = "S", To = [new("a@example.test\r\nBcc: x@example.test")], TextBody = "b" }, "1 address(es) of the message are not valid." },
             { new EmailMessage { Subject = "S", To = to, ReplyTo = [new("")], TextBody = "b" }, "1 address(es) of the message are not valid." },
             { new EmailMessage { Subject = "S", To = to, TextBody = "b", Attachments = [new("big.bin", "application/octet-stream", new byte[11])] }, "The attachments weigh 11 bytes, over the limit of 10." },
             { new EmailMessage { Subject = "S", To = to, TextBody = "b", Attachments = [new(" ", "text/plain", new byte[1])] }, "An attachment has no file name or no valid content type." },
