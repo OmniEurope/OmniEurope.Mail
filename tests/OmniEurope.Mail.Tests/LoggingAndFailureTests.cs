@@ -81,6 +81,8 @@ public sealed class LoggingAndFailureTests
         { new NotSupportedException("The SMTP server does not support the STARTTLS extension."), EmailSendStatus.TlsFailed, false },
         { new SmtpCommandException(SmtpErrorCode.UnexpectedStatusCode, SmtpStatusCode.ServiceNotAvailable, "421 busy"), EmailSendStatus.ConnectionFailed, true },
         { new SmtpCommandException(SmtpErrorCode.UnexpectedStatusCode, SmtpStatusCode.TransactionFailed, "554 go away"), EmailSendStatus.ConnectionFailed, false },
+        // A reply below 400 where another was expected is not a temporary refusal either.
+        { new SmtpCommandException(SmtpErrorCode.UnexpectedStatusCode, SmtpStatusCode.StartMailInput, "354 out of place"), EmailSendStatus.ConnectionFailed, false },
         { new SocketException((int)SocketError.ConnectionRefused), EmailSendStatus.ConnectionFailed, true },
         { new SmtpProtocolException("garbage"), EmailSendStatus.ConnectionFailed, true },
         { new ServiceNotConnectedException("closed"), EmailSendStatus.ConnectionFailed, true },
