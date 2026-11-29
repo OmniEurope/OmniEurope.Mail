@@ -1,0 +1,993 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "packages.lock.json",
+  "packages": [
+    {
+      "id": "BouncyCastle.Cryptography",
+      "version": "2.7.0",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "coverlet.MTP",
+      "version": "10.1.1",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Docker.DotNet.Enhanced",
+      "version": "4.3.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Docker.DotNet.Enhanced.Handler.Abstractions",
+      "version": "4.3.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Docker.DotNet.Enhanced.LegacyHttp",
+      "version": "4.3.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Docker.DotNet.Enhanced.NativeHttp",
+      "version": "4.3.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Docker.DotNet.Enhanced.NPipe",
+      "version": "4.3.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Docker.DotNet.Enhanced.Unix",
+      "version": "4.3.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Docker.DotNet.Enhanced.X509",
+      "version": "4.3.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "MailKit",
+      "version": "5.0.0",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net10.0",
+        "net11.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.ApplicationInsights",
+      "version": "2.23.0",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Bcl.AsyncInterfaces",
+      "version": "6.0.0",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Configuration",
+      "version": "10.0.15",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net10.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Configuration",
+      "version": "11.0.0",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net11.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Configuration.Abstractions",
+      "version": "10.0.15",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net10.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Configuration.Binder",
+      "version": "10.0.15",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net10.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Configuration.Binder",
+      "version": "11.0.0",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net11.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Configuration.FileExtensions",
+      "version": "10.0.14",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Configuration.Json",
+      "version": "10.0.14",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.DependencyInjection",
+      "version": "10.0.15",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.DependencyInjection",
+      "version": "11.0.0",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "version": "10.0.15",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net10.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
+      "version": "10.0.15",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net10.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
+      "version": "11.0.0",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net11.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.FileProviders.Abstractions",
+      "version": "10.0.14",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.FileProviders.Physical",
+      "version": "10.0.14",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.FileSystemGlobbing",
+      "version": "10.0.14",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Logging",
+      "version": "10.0.15",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Logging",
+      "version": "11.0.0",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "10.0.15",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net10.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "11.0.0",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net11.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Options",
+      "version": "10.0.15",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net10.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "version": "10.0.15",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net10.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "version": "11.0.0",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net11.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Primitives",
+      "version": "10.0.15",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net10.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Testing.Extensions.Telemetry",
+      "version": "2.5.2",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Testing.Extensions.TrxReport",
+      "version": "2.5.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Testing.Extensions.TrxReport.Abstractions",
+      "version": "2.5.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Testing.Platform",
+      "version": "2.5.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Testing.Platform.MSBuild",
+      "version": "2.5.2",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Win32.Registry",
+      "version": "5.0.0",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "MimeKit.Core",
+      "version": "5.0.0",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net10.0",
+        "net11.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/OmniEurope.Mail/packages.lock.json",
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "SharpZipLib",
+      "version": "1.4.2",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "SSH.NET",
+      "version": "2026.0.0",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "System.Security.AccessControl",
+      "version": "6.0.1",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Testcontainers",
+      "version": "4.17.0",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "xunit.analyzers",
+      "version": "2.3.0",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "Apache-2.0",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "xunit.v3",
+      "version": "4.0.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "Apache-2.0",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "xunit.v3.assert",
+      "version": "4.0.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "Apache-2.0",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "xunit.v3.common",
+      "version": "4.0.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "Apache-2.0",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "xunit.v3.core.mtp-v2",
+      "version": "4.0.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "Apache-2.0",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "xunit.v3.extensibility.core",
+      "version": "4.0.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "Apache-2.0",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "xunit.v3.mtp-v2",
+      "version": "4.0.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "Apache-2.0",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "xunit.v3.runner.common",
+      "version": "4.0.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "Apache-2.0",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "xunit.v3.runner.inproc.console",
+      "version": "4.0.3",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "Apache-2.0",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
+        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+      ]
+    }
+  ]
+}

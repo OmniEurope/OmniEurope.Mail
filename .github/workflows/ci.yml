@@ -49,6 +49,16 @@ jobs:
       - name: Restore
         # Locked mode: a dependency change without its updated packages.lock.json fails here.
         run: dotnet restore OmniEurope.Mail.slnx --locked-mode
+      - name: SBOM and license registry
+        # Regenerated from the lock files and the restored nuspecs: the licences of the runtime dependencies must be
+        # allowed by .config/license-policy.json, and the committed SBOM, registry and NOTICE.md must be up to date.
+        shell: pwsh
+        run: |
+          ./scripts/generate-sbom.ps1
+          ./scripts/test-sbom.ps1
+          # A licence text the generator added is untracked: intent-to-add makes the diff below see it.
+          if (Test-Path docs/third-party-licenses) { git add --intent-to-add --all -- docs/third-party-licenses }
+          git diff --exit-code -- NOTICE.md docs/sbom.cdx.json docs/third-party-packages.json docs/third-party-licenses
       - name: Build
         run: dotnet build OmniEurope.Mail.slnx --configuration Release --no-restore
       - name: Public API guard

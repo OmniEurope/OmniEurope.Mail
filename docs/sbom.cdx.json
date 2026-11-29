@@ -1,0 +1,1463 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "OmniEurope.Mail",
+      "version": "1.0.0",
+      "bom-ref": "pkg:nuget/OmniEurope.Mail@1.0.0",
+      "purl": "pkg:nuget/OmniEurope.Mail@1.0.0",
+      "licenses": [
+        {
+          "expression": "EUPL-1.2"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "omnieurope-mail:source",
+        "value": "packages.lock.json"
+      },
+      {
+        "name": "omnieurope-mail:generator",
+        "value": "scripts/generate-sbom.ps1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "BouncyCastle.Cryptography",
+      "version": "2.7.0",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/BouncyCastle.Cryptography@2.7.0",
+      "purl": "pkg:nuget/BouncyCastle.Cryptography@2.7.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "coverlet.MTP",
+      "version": "10.1.1",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/coverlet.MTP@10.1.1",
+      "purl": "pkg:nuget/coverlet.MTP@10.1.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Docker.DotNet.Enhanced",
+      "version": "4.3.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Docker.DotNet.Enhanced@4.3.3",
+      "purl": "pkg:nuget/Docker.DotNet.Enhanced@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Docker.DotNet.Enhanced.Handler.Abstractions",
+      "version": "4.3.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Docker.DotNet.Enhanced.Handler.Abstractions@4.3.3",
+      "purl": "pkg:nuget/Docker.DotNet.Enhanced.Handler.Abstractions@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Docker.DotNet.Enhanced.LegacyHttp",
+      "version": "4.3.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Docker.DotNet.Enhanced.LegacyHttp@4.3.3",
+      "purl": "pkg:nuget/Docker.DotNet.Enhanced.LegacyHttp@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Docker.DotNet.Enhanced.NativeHttp",
+      "version": "4.3.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Docker.DotNet.Enhanced.NativeHttp@4.3.3",
+      "purl": "pkg:nuget/Docker.DotNet.Enhanced.NativeHttp@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Docker.DotNet.Enhanced.NPipe",
+      "version": "4.3.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Docker.DotNet.Enhanced.NPipe@4.3.3",
+      "purl": "pkg:nuget/Docker.DotNet.Enhanced.NPipe@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Docker.DotNet.Enhanced.Unix",
+      "version": "4.3.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Docker.DotNet.Enhanced.Unix@4.3.3",
+      "purl": "pkg:nuget/Docker.DotNet.Enhanced.Unix@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Docker.DotNet.Enhanced.X509",
+      "version": "4.3.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Docker.DotNet.Enhanced.X509@4.3.3",
+      "purl": "pkg:nuget/Docker.DotNet.Enhanced.X509@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "MailKit",
+      "version": "5.0.0",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/MailKit@5.0.0",
+      "purl": "pkg:nuget/MailKit@5.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net10.0;net11.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.ApplicationInsights",
+      "version": "2.23.0",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.ApplicationInsights@2.23.0",
+      "purl": "pkg:nuget/Microsoft.ApplicationInsights@2.23.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Bcl.AsyncInterfaces",
+      "version": "6.0.0",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Bcl.AsyncInterfaces@6.0.0",
+      "purl": "pkg:nuget/Microsoft.Bcl.AsyncInterfaces@6.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Configuration",
+      "version": "10.0.15",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration@10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.Configuration@10.0.15",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net10.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Configuration",
+      "version": "11.0.0",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration@11.0.0",
+      "purl": "pkg:nuget/Microsoft.Extensions.Configuration@11.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net11.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Configuration.Abstractions",
+      "version": "10.0.15",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.15",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net10.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Configuration.Binder",
+      "version": "10.0.15",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.15",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net10.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Configuration.Binder",
+      "version": "11.0.0",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@11.0.0",
+      "purl": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@11.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net11.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Configuration.FileExtensions",
+      "version": "10.0.14",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration.FileExtensions@10.0.14",
+      "purl": "pkg:nuget/Microsoft.Extensions.Configuration.FileExtensions@10.0.14",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Configuration.Json",
+      "version": "10.0.14",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration.Json@10.0.14",
+      "purl": "pkg:nuget/Microsoft.Extensions.Configuration.Json@10.0.14",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.DependencyInjection",
+      "version": "10.0.15",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.15",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.DependencyInjection",
+      "version": "11.0.0",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection@11.0.0",
+      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection@11.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "version": "10.0.15",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.15",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net10.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
+      "version": "10.0.15",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.15",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net10.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
+      "version": "11.0.0",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.0",
+      "purl": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net11.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.FileProviders.Abstractions",
+      "version": "10.0.14",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.FileProviders.Abstractions@10.0.14",
+      "purl": "pkg:nuget/Microsoft.Extensions.FileProviders.Abstractions@10.0.14",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.FileProviders.Physical",
+      "version": "10.0.14",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.FileProviders.Physical@10.0.14",
+      "purl": "pkg:nuget/Microsoft.Extensions.FileProviders.Physical@10.0.14",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.FileSystemGlobbing",
+      "version": "10.0.14",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.FileSystemGlobbing@10.0.14",
+      "purl": "pkg:nuget/Microsoft.Extensions.FileSystemGlobbing@10.0.14",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Logging",
+      "version": "10.0.15",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging@10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging@10.0.15",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Logging",
+      "version": "11.0.0",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging@11.0.0",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging@11.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "10.0.15",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.15",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net10.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "11.0.0",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.0",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net11.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Options",
+      "version": "10.0.15",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Options@10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.Options@10.0.15",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net10.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "version": "10.0.15",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.15",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net10.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "version": "11.0.0",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@11.0.0",
+      "purl": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@11.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net11.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Primitives",
+      "version": "10.0.15",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net10.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Testing.Extensions.Telemetry",
+      "version": "2.5.2",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Testing.Extensions.Telemetry@2.5.2",
+      "purl": "pkg:nuget/Microsoft.Testing.Extensions.Telemetry@2.5.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Testing.Extensions.TrxReport",
+      "version": "2.5.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Testing.Extensions.TrxReport@2.5.3",
+      "purl": "pkg:nuget/Microsoft.Testing.Extensions.TrxReport@2.5.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Testing.Extensions.TrxReport.Abstractions",
+      "version": "2.5.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Testing.Extensions.TrxReport.Abstractions@2.5.3",
+      "purl": "pkg:nuget/Microsoft.Testing.Extensions.TrxReport.Abstractions@2.5.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Testing.Platform",
+      "version": "2.5.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Testing.Platform@2.5.3",
+      "purl": "pkg:nuget/Microsoft.Testing.Platform@2.5.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Testing.Platform.MSBuild",
+      "version": "2.5.2",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Testing.Platform.MSBuild@2.5.2",
+      "purl": "pkg:nuget/Microsoft.Testing.Platform.MSBuild@2.5.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Win32.Registry",
+      "version": "5.0.0",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Win32.Registry@5.0.0",
+      "purl": "pkg:nuget/Microsoft.Win32.Registry@5.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "MimeKit.Core",
+      "version": "5.0.0",
+      "scope": "required",
+      "bom-ref": "pkg:nuget/MimeKit.Core@5.0.0",
+      "purl": "pkg:nuget/MimeKit.Core@5.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+        },
+        {
+          "name": "omnieurope-mail:target-frameworks",
+          "value": "net10.0;net11.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "SharpZipLib",
+      "version": "1.4.2",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/SharpZipLib@1.4.2",
+      "purl": "pkg:nuget/SharpZipLib@1.4.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "SSH.NET",
+      "version": "2026.0.0",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/SSH.NET@2026.0.0",
+      "purl": "pkg:nuget/SSH.NET@2026.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "System.Security.AccessControl",
+      "version": "6.0.1",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/System.Security.AccessControl@6.0.1",
+      "purl": "pkg:nuget/System.Security.AccessControl@6.0.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Testcontainers",
+      "version": "4.17.0",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Testcontainers@4.17.0",
+      "purl": "pkg:nuget/Testcontainers@4.17.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xunit.analyzers",
+      "version": "2.3.0",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/xunit.analyzers@2.3.0",
+      "purl": "pkg:nuget/xunit.analyzers@2.3.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xunit.v3",
+      "version": "4.0.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/xunit.v3@4.0.3",
+      "purl": "pkg:nuget/xunit.v3@4.0.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xunit.v3.assert",
+      "version": "4.0.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/xunit.v3.assert@4.0.3",
+      "purl": "pkg:nuget/xunit.v3.assert@4.0.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xunit.v3.common",
+      "version": "4.0.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/xunit.v3.common@4.0.3",
+      "purl": "pkg:nuget/xunit.v3.common@4.0.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xunit.v3.core.mtp-v2",
+      "version": "4.0.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/xunit.v3.core.mtp-v2@4.0.3",
+      "purl": "pkg:nuget/xunit.v3.core.mtp-v2@4.0.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xunit.v3.extensibility.core",
+      "version": "4.0.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/xunit.v3.extensibility.core@4.0.3",
+      "purl": "pkg:nuget/xunit.v3.extensibility.core@4.0.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xunit.v3.mtp-v2",
+      "version": "4.0.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/xunit.v3.mtp-v2@4.0.3",
+      "purl": "pkg:nuget/xunit.v3.mtp-v2@4.0.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xunit.v3.runner.common",
+      "version": "4.0.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/xunit.v3.runner.common@4.0.3",
+      "purl": "pkg:nuget/xunit.v3.runner.common@4.0.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xunit.v3.runner.inproc.console",
+      "version": "4.0.3",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/xunit.v3.runner.inproc.console@4.0.3",
+      "purl": "pkg:nuget/xunit.v3.runner.inproc.console@4.0.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "omnieurope-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "omnieurope-mail:lock-files",
+          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:nuget/OmniEurope.Mail@1.0.0",
+      "dependsOn": [
+        "pkg:nuget/MailKit@5.0.0",
+        "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.15",
+        "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.0",
+        "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.15",
+        "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.0",
+        "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.15",
+        "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@11.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/MailKit@5.0.0",
+      "dependsOn": [
+        "pkg:nuget/MimeKit.Core@5.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Configuration@10.0.15",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.15",
+        "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Configuration@11.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.15",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.15",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.15",
+        "pkg:nuget/Microsoft.Extensions.Configuration@10.0.15"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@11.0.0",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.Extensions.Configuration@11.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.15",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.15"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Options@10.0.15",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.15",
+        "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.15",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.15",
+        "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.15",
+        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.15",
+        "pkg:nuget/Microsoft.Extensions.Options@10.0.15",
+        "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@11.0.0",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.Extensions.Configuration.Binder@11.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/MimeKit.Core@5.0.0",
+      "dependsOn": []
+    }
+  ]
+}
