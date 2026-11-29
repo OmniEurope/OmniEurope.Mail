@@ -1,0 +1,15 @@
+<!-- SPDX-License-Identifier: EUPL-1.2 -->
+# PLAN-001 - Acceptance
+
+Reserved acceptance file: everything requested that is not finished, item by item, with its state (`[ ]` to do,
+`[~]` in progress, `[x]` done with its proof, `[!]` blocked with the reason). A done item keeps its proof until the
+owner closes it.
+
+## Acceptance
+
+| No. | State | Request | Acceptance criterion |
+| --- | --- | --- | --- |
+| 1 | `[~]` in progress (fixed on develop, proven locally: with the setting, `git init` prints 0 hint lines instead of 10; CI proof pending the next push) | Zero warnings in CI (2026-11-29): `actions/checkout` runs `git init`, which prints a multi-line hint about the default branch name in every job log. Both workflows now name it (`init.defaultBranch=main` through `GIT_CONFIG_*`). | The checkout step of the CI and publish jobs prints no `hint:` line. |
+| 2 | `[!]` blocked (the fix belongs to the upstream copy of the local test launcher, which this repository keeps verbatim; the request to its owner was written on 2026-11-29 and is waiting to be delivered) | Zero warnings in the local test runs (2026-11-29): the local launcher gives each suite one TRX file name, so the two target frameworks of a test project write the same file. The test platform prints `Trx file ... already exists and will be overwritten`, and the launcher summary counts one target only (114 library tests and 13 integration tests instead of 228 and 26). CI is not affected: each target writes its own results directory. | A local coverage run prints no `already exists` warning, and its summary counts every target (228 library tests, 26 integration tests). |
+| 3 | `[ ]` to do | Provenance check before publishing (2026-11-29): `scripts/package-provenance-gate.ps1` and the package gate are proven on fixtures and run in every CI build, but the step that runs them in `publish-nuget.yml` has never run yet. | The first publish run after 2026-11-29 passes its step "Verify the provenance and the content of the packages" before pushing to NuGet.org. |
+| 4 | `[ ]` to do (outside this repository) | From [PLAN-002](PLAN-002-initial-smtp-package.md): the applications that send mail use the package and drop their local SMTP classes. | Each consuming application references `OmniEurope.Mail` and holds no SMTP client code of its own. |

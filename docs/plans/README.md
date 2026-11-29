@@ -15,6 +15,7 @@ describes a piece of work, not the state of the product.
 
 | Plan | Subject |
 |---|---|
+| [PLAN-001](PLAN-001-recette.md) | Acceptance: every open request, with its state and its proof (reserved number) |
 | [PLAN-002](PLAN-002-initial-smtp-package.md) | Initial SMTP package: sending, batches, retries, connection test, health check (1.0.0) |
 
 ## Archived plans

@@ -12,6 +12,13 @@ permissions:
   contents: read
   id-token: write
 
+# actions/checkout runs git init, which prints a hint about the default branch name when none is configured:
+# naming it keeps the job log free of warnings.
+env:
+  GIT_CONFIG_COUNT: 1
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
 jobs:
   publish:
     runs-on: ubuntu-24.04
