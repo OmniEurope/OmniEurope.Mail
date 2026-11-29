@@ -18,6 +18,14 @@ jobs:
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
           global-json-file: global.json
+      - name: Verify the SDK feature band
+        shell: pwsh
+        run: ./scripts/sdk-band.ps1
+      - name: Dependency and action policy
+        # Every package and tool is reviewed in .config/dependency-policy.json and is the latest stable version
+        # on nuget.org (or carries the reason why not); every action is pinned by a full commit SHA.
+        shell: pwsh
+        run: ./scripts/dependency-policy.ps1
       - name: Install the runtimes of the older targets
         # The SDK of global.json builds every target but ships only its own runtime: the .NET runtime of each
         # older target framework (read from Directory.Build.props) runs its tests.
@@ -39,9 +47,24 @@ jobs:
           }
           dotnet --list-runtimes
       - name: Restore
-        run: dotnet restore OmniEurope.Mail.slnx
+        # Locked mode: a dependency change without its updated packages.lock.json fails here.
+        run: dotnet restore OmniEurope.Mail.slnx --locked-mode
+      - name: SBOM and license registry
+        # Regenerated from the lock files and the restored nuspecs: the licences of the runtime dependencies must be
+        # allowed by .config/license-policy.json, and the committed SBOM, registry and NOTICE.md must be up to date.
+        shell: pwsh
+        run: |
+          ./scripts/generate-sbom.ps1
+          ./scripts/test-sbom.ps1
+          # A licence text the generator added is untracked: intent-to-add makes the diff below see it.
+          if (Test-Path docs/third-party-licenses) { git add --intent-to-add --all -- docs/third-party-licenses }
+          git diff --exit-code -- NOTICE.md docs/sbom.cdx.json docs/third-party-packages.json docs/third-party-licenses
       - name: Build
         run: dotnet build OmniEurope.Mail.slnx --configuration Release --no-restore
+      - name: Public API guard
+        # The public surface of both targets must equal docs/public-api.txt.
+        shell: pwsh
+        run: ./scripts/public-api.ps1 -NoBuild
       - name: Unit tests and coverage (net10.0)
         # global.json runs dotnet test on Microsoft.Testing.Platform: xunit.v3 runs the suite, TrxReport writes the
         # TRX and coverlet.MTP one Cobertura report, restricted to the package.

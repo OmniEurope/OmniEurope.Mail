@@ -111,6 +111,16 @@ public sealed class SmtpServerTests(MailpitFixture mailpit)
     }
 
     [Fact]
+    public async Task A_user_name_without_a_password_authenticates_with_an_empty_one_and_is_refused()
+    {
+        await using var services = Services(mailpit.Options(mailpit.StartTls, o => o.Password = null));
+
+        var test = await services.Tester.TestAsync(Ct);
+
+        Assert.Equal(SmtpConnectionStatus.AuthenticationFailed, test.Status);
+    }
+
+    [Fact]
     public async Task An_untrusted_certificate_is_reported_as_a_tls_failure()
     {
         await using var services = Services(mailpit.Options(mailpit.StartTls, o => o.TrustedCertificateFingerprints.Clear()));

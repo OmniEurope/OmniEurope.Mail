@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Built once per target framework of the package (inherited from Directory.Build.props): each build loads
+         the matching lib of OmniEurope.Mail, and scripts/public-api.ps1 checks both against docs/public-api.txt.
+         A development tool only: never packed, never published. -->
+    <IsPackable>false</IsPackable>
+    <IsPublishable>false</IsPublishable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/OmniEurope.Mail/OmniEurope.Mail.csproj" />
+  </ItemGroup>
+</Project>

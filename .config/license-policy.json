@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "description": "Licences accepted for a runtime dependency of the published package: compatible with EUPL-1.2 and free for commercial use. Read by scripts/test-sbom.ps1.",
+  "allowed": [
+    { "id": "MIT", "reason": "Permissive." },
+    { "id": "MIT-0", "reason": "Permissive, no attribution required." },
+    { "id": "Apache-2.0", "reason": "Permissive with a patent grant." },
+    { "id": "BSD-2-Clause", "reason": "Permissive." },
+    { "id": "BSD-3-Clause", "reason": "Permissive." },
+    { "id": "ISC", "reason": "Permissive, equivalent to MIT." },
+    { "id": "Zlib", "reason": "Permissive." },
+    { "id": "0BSD", "reason": "Permissive, no attribution required." }
+  ],
+  "reviewed": []
+}

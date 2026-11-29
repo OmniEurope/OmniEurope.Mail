@@ -1,0 +1,11 @@
+{
+  "$comment": "Coverage gaps admitted by scripts/coverage-gate.ps1: lines never run and branch outcomes never taken that no test can reach, with their reason. lines and branches are the most gaps the file may keep (maxima: Debug and Release builds do not count the same sequence points); a file over them fails the gate, and so does an entry whose file is fully covered.",
+  "exceptions": [
+    {
+      "file": "MailKitSmtpSession.cs",
+      "lines": 4,
+      "branches": 0,
+      "reason": "The catch of DisposeAsync logs a failed QUIT. MailKit 5 swallows the I/O and protocol errors of QUIT itself, as a server that resets the connection on QUIT shows (ScriptedServerTests), so no test reaches it. The guard stays so that a later MailKit that rethrows cannot turn messages already sent into an exception of the caller."
+    }
+  ]
+}

@@ -6,4 +6,7 @@
     <Project Path="tests/OmniEurope.Mail.Tests/OmniEurope.Mail.Tests.csproj" />
     <Project Path="tests/OmniEurope.Mail.IntegrationTests/OmniEurope.Mail.IntegrationTests.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/PublicApiGuard/PublicApiGuard.csproj" />
+  </Folder>
 </Solution>

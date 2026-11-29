@@ -2,6 +2,14 @@
 <!-- Ignored: a raw input under In/, which the gate must not count as a second report. -->
 <coverage lines-covered="0" lines-valid="100" branches-covered="0" branches-valid="100">
   <packages>
-    <package name="Fixture" />
+    <package name="Fixture">
+      <classes>
+        <class name="Fixture.Covered" filename="src/OmniEurope.Mail/Covered.cs">
+          <lines>
+            <line number="1" hits="0" branch="False" />
+          </lines>
+        </class>
+      </classes>
+    </package>
   </packages>
 </coverage>
