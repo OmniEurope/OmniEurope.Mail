@@ -1,0 +1,1 @@
+{ "exceptions": [ { "method": "Fixture.Table::LoadAsync", "complexity": 40, "reason": "Fixture: admitted on purpose." } ], "excludedFiles": [ { "pattern": "Vendored.cs", "reason": "Fixture: excluded on purpose." } ] }

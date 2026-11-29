@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rejected with the other report of this fixture: two reports are refused, never summed. -->
+<coverage lines-covered="100" lines-valid="100" branches-covered="100" branches-valid="100">
+  <packages>
+    <package name="Fixture" />
+  </packages>
+</coverage>

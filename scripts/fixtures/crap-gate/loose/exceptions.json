@@ -1,0 +1,1 @@
+{ "exceptions": [ { "method": "Fixture.Table::Load", "complexity": 50, "reason": "Fixture: admitted on purpose." } ], "excludedFiles": [] }

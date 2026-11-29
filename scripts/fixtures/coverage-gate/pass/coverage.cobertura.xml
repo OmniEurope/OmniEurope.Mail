@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accepted: exactly on both floors, 95 % of lines and 85 % of branches. The report under In/ is a raw input the gate ignores. -->
+<coverage lines-covered="95" lines-valid="100" branches-covered="85" branches-valid="100">
+  <packages>
+    <package name="Fixture" />
+  </packages>
+</coverage>

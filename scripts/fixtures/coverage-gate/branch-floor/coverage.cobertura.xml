@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rejected: 84.9 % of branches, under the 85 % floor (lines pass). -->
+<coverage lines-covered="100" lines-valid="100" branches-covered="849" branches-valid="1000">
+  <packages>
+    <package name="Fixture" />
+  </packages>
+</coverage>

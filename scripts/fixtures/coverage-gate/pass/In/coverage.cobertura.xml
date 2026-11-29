@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ignored: a raw input under In/, which the gate must not count as a second report. -->
+<coverage lines-covered="0" lines-valid="100" branches-covered="0" branches-valid="100">
+  <packages>
+    <package name="Fixture" />
+  </packages>
+</coverage>

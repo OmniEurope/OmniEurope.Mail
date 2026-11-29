@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rejected: a report without any class, the trace of a coverage collection that failed. -->
+<coverage line-rate="0" branch-rate="0">
+  <packages />
+</coverage>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rejected: a report that measures no line. -->
+<coverage lines-covered="0" lines-valid="0" branches-covered="0" branches-valid="0">
+  <packages>
+    <package name="Fixture" />
+  </packages>
+</coverage>
