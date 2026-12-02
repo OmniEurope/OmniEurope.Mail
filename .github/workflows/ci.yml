@@ -122,7 +122,8 @@ jobs:
       - name: Package content, determinism and provenance
         # What a consumer receives, checked against the project (scripts/package-gate.ps1); the gate proven on
         # contaminated copies of the real package; a second pack of the same build byte for byte identical; then
-        # the provenance of the validated files, which the publish workflow checks before pushing them.
+        # the provenance of the validated files, which the publish workflow checks before pushing them, and the
+        # provenance gate proven on faulty copies (a changed byte, an extra package, another commit or run attempt).
         shell: pwsh
         run: |
           $id = 'OmniEurope.Mail'
@@ -134,6 +135,7 @@ jobs:
           ./scripts/deterministic-pack.ps1 -PackagePath $package[0].FullName -SymbolPackagePath $symbols[0].FullName
           ./scripts/write-package-provenance.ps1 -PackageDirectory artifacts/packages -Repository $env:GITHUB_REPOSITORY -Commit $env:GITHUB_SHA -RunId $env:GITHUB_RUN_ID -RunAttempt $env:GITHUB_RUN_ATTEMPT
           ./scripts/package-provenance-gate.ps1 -PackageDirectory artifacts/packages -ExpectedRepository $env:GITHUB_REPOSITORY -ExpectedCommit $env:GITHUB_SHA -ExpectedRunId $env:GITHUB_RUN_ID -ExpectedRunAttempt $env:GITHUB_RUN_ATTEMPT
+          ./scripts/package-provenance-gate-fixtures.ps1 -PackagePath $package[0].FullName -SymbolPackagePath $symbols[0].FullName
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: nuget-package

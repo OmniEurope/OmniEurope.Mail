@@ -116,8 +116,9 @@ reason (`scripts/coverage-gate.ps1`), or when a method scores above 30 on CRAP (
 first proven on the fixtures of `scripts/fixtures`, and `scripts/test-count-gate.ps1` fails a suite that ran fewer
 tests than its minimum. The package is checked against the project by `scripts/package-gate.ps1` (also proven on
 contaminated copies), packed a second time to require identical bytes (the pack time is the HEAD commit time), and
-recorded with its SHA-256, commit and CI run in `provenance.json`, which the publish workflow verifies before pushing
-to NuGet.org.
+recorded with its SHA-256, commit and CI run in `provenance.json`
+(`scripts/package-provenance-gate.ps1`, proven on faulty copies by `scripts/package-provenance-gate-fixtures.ps1`),
+which the publish workflow verifies before pushing to NuGet.org.
 It also fails when the public surface of either target differs from `docs/public-api.txt`
 (`scripts/public-api.ps1`; after an intended API change, run it with `-Update` and commit the baseline).
 
