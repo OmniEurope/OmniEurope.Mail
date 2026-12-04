@@ -12,6 +12,7 @@ Notable changes to this project are documented here, following the Keep a Change
 - The connection test and the health check no longer log a warning when SMTP is not configured, a supported mode.
 - A sender name (`Smtp:FromName`) holding a line break is now reported at startup as a `Smtp:FromName` problem
   instead of an invalid `Smtp:FromAddress`.
+- The package page links to `NOTICE.md` and the licence by absolute URL, so both links work on nuget.org.
 
 ## [1.0.0] - 2026-11-29
 
