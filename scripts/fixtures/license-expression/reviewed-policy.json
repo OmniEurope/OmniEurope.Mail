@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "description": "Fixture policy for scripts/license-expression-fixtures.ps1: the reviewed entries of a dependency whose licence is a file or a URL.",
+  "allowed": [
+    { "id": "MIT", "reason": "Permissive." }
+  ],
+  "reviewed": [
+    { "id": "Reviewed.Package", "version": "1.0.0", "license": "MIT", "reason": "Fixture: licence text read and found to be MIT." },
+    { "id": "Copyleft.Package", "version": "1.0.0", "license": "GPL-3.0-only", "reason": "Fixture: reviewed, but the licence is not allowed." },
+    { "id": "Unexplained.Package", "version": "1.0.0", "license": "MIT" },
+    { "id": "Twice.Package", "version": "1.0.0", "license": "MIT", "reason": "Fixture: first of two entries." },
+    { "id": "Twice.Package", "version": "1.0.0", "license": "MIT", "reason": "Fixture: second of two entries." }
+  ]
+}

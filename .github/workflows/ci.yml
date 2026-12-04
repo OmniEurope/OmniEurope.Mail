@@ -59,8 +59,10 @@ jobs:
       - name: SBOM and license registry
         # Regenerated from the lock files and the restored nuspecs: the licences of the runtime dependencies must be
         # allowed by .config/license-policy.json, and the committed SBOM, registry and NOTICE.md must be up to date.
+        # The licence evaluation is first proven both ways on fixture expressions and reviewed entries.
         shell: pwsh
         run: |
+          ./scripts/license-expression-fixtures.ps1
           ./scripts/generate-sbom.ps1
           ./scripts/test-sbom.ps1
           # A licence text the generator added is untracked: intent-to-add makes the diff below see it.

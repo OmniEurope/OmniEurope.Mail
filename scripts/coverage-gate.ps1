@@ -2,8 +2,9 @@
 # line or a branch outcome unrun that .config/coverage-exceptions.json does not admit.
 #
 # Reads exactly one Cobertura report under -CoverageRoot: the merged report of the launcher
-# (TestResults/CoverageReport/Cobertura.xml) or the single suite's report in CI. Several reports are refused
-# rather than summed, since two suites covering the same library would count its lines twice.
+# (TestResults/CoverageReport/Cobertura.xml) locally, or in CI the report merged from the unit and integration suites
+# (artifacts/coverage-merged). Several reports are refused rather than summed, since two suites covering the same library
+# would count its lines twice.
 # The floors below are the only definition: the launcher and CI call the script without overriding them.
 #
 # Zero blind spot: a source file absent from the exceptions must have every line and every branch outcome run. An
