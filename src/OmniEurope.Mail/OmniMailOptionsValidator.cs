@@ -19,6 +19,14 @@ internal sealed class OmniMailOptionsValidator : IValidateOptions<OmniMailOption
     {
         ArgumentNullException.ThrowIfNull(options);
         var errors = new List<string>();
+        CheckLimits(options, errors);
+        CheckSender(options, errors);
+        CheckFingerprints(options, errors);
+        return errors;
+    }
+
+    private static void CheckLimits(OmniMailOptions options, List<string> errors)
+    {
         if (options.Port is < 1 or > 65535)
         {
             errors.Add($"Smtp:Port must be between 1 and 65535, not {options.Port}.");
@@ -43,7 +51,10 @@ internal sealed class OmniMailOptionsValidator : IValidateOptions<OmniMailOption
         {
             errors.Add($"Smtp:MaxAttachmentBytes cannot be negative, not {options.MaxAttachmentBytes}.");
         }
+    }
 
+    private static void CheckSender(OmniMailOptions options, List<string> errors)
+    {
         if (!string.IsNullOrWhiteSpace(options.FromAddress) && !EmailMimeBuilder.TryParseMailbox(options.FromAddress, displayName: null, out _))
         {
             errors.Add("Smtp:FromAddress is not a valid address.");
@@ -53,7 +64,10 @@ internal sealed class OmniMailOptionsValidator : IValidateOptions<OmniMailOption
         {
             errors.Add("Smtp:FromName must hold a single line.");
         }
+    }
 
+    private static void CheckFingerprints(OmniMailOptions options, List<string> errors)
+    {
         foreach (var fingerprint in options.TrustedCertificateFingerprints)
         {
             if (NormalizeFingerprint(fingerprint) is not { Length: 64 } normalized || !normalized.All(Uri.IsHexDigit))
@@ -61,8 +75,6 @@ internal sealed class OmniMailOptionsValidator : IValidateOptions<OmniMailOption
                 errors.Add("Smtp:TrustedCertificateFingerprints holds an entry that is not a SHA-256 fingerprint (64 hexadecimal digits).");
             }
         }
-
-        return errors;
     }
 
     /// <summary>Upper-case hexadecimal, colons, dashes and spaces removed.</summary>
