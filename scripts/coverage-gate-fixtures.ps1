@@ -29,16 +29,18 @@ if ($pass.Code -ne 0 -or $pass.Output -notmatch 'Coverage gate passed: 2 source 
 Write-Host "Accepted, pass: $($pass.Output -replace "`n", ' | ')"
 
 $faults = [ordered]@{
-    'unadmitted-gap'    = 'Covered\.cs leaves 1 line\(s\) and 0 branch outcome\(s\) unrun: cover them'
-    'over-maxima'       = 'Gapped\.cs leaves 2 line\(s\) and 0 branch outcome\(s\) unrun, its exception admits at most 1 and 1'
-    'covered-exception' = 'Gapped\.cs is now fully covered: remove its coverage exception'
-    'no-reason'         = 'The coverage exception of Gapped\.cs gives no reason'
-    'unknown-file'      = 'The coverage exception of Removed\.cs names no file of the report'
-    'line-floor'        = 'Line coverage: 94[.,]90% \(949/1000\), floor 95%: FAILED'
-    'branch-floor'      = 'Branch coverage: 84[.,]90% \(849/1000\), floor 85%: FAILED'
-    'two-reports'       = 'Expected one Cobertura report under .*found 2'
-    'no-report'         = 'Expected one Cobertura report under .*found 0'
-    'no-lines'          = 'The report has no measurable line'
+    'unadmitted-gap'     = 'Covered\.cs leaves 1 line\(s\) and 0 branch outcome\(s\) unrun: cover them'
+    'over-maxima'        = 'Gapped\.cs leaves 2 line\(s\) and 0 branch outcome\(s\) unrun, its exception admits at most 1 and 1'
+    'unadmitted-branch'  = 'Covered\.cs leaves 0 line\(s\) and 1 branch outcome\(s\) unrun: cover them'
+    'over-branch-maxima' = 'Gapped\.cs leaves 1 line\(s\) and 2 branch outcome\(s\) unrun, its exception admits at most 2 and 1'
+    'covered-exception'  = 'Gapped\.cs is now fully covered: remove its coverage exception'
+    'no-reason'          = 'The coverage exception of Gapped\.cs gives no reason'
+    'unknown-file'       = 'The coverage exception of Removed\.cs names no file of the report'
+    'line-floor'         = 'Line coverage: 94[.,]90% \(949/1000\), floor 95%: FAILED'
+    'branch-floor'       = 'Branch coverage: 84[.,]90% \(849/1000\), floor 85%: FAILED'
+    'two-reports'        = 'Expected one Cobertura report under .*found 2'
+    'no-report'          = 'Expected one Cobertura report under .*found 0'
+    'no-lines'           = 'The report has no measurable line'
 }
 foreach ($fault in $faults.Keys) {
     $result = Invoke-Gate $fault

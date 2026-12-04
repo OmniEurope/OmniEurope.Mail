@@ -13,6 +13,7 @@ param()
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'sbom-inventory.ps1')
+. (Join-Path $PSScriptRoot 'license-expression.ps1')
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $registryPath = Join-Path $repoRoot 'docs/third-party-packages.json'
 $sbomPath = Join-Path $repoRoot 'docs/sbom.cdx.json'
@@ -23,56 +24,9 @@ foreach ($path in @($registryPath, $sbomPath, $noticePath, $policyPath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing file: $(Get-SbomRelativePath $repoRoot $path)" }
 }
 
-$policy = Get-Content -LiteralPath $policyPath -Raw | ConvertFrom-Json
-if ([int]$policy.schemaVersion -ne 1) { throw 'Unsupported licence policy schema.' }
-$allowed = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
-foreach ($entry in @($policy.allowed)) {
-    if (-not $entry.id -or -not $entry.reason) { throw 'Every allowed licence needs an id and a reason.' }
-    [void]$allowed.Add([string]$entry.id)
-}
-
-function Test-LicenseExpression([string]$Expression) {
-    # SPDX expression: AND binds tighter than OR; an exception (WITH) is never accepted automatically.
-    $tokens = [Collections.Generic.List[string]]::new()
-    foreach ($match in [regex]::Matches($Expression, '\(|\)|[^\s()]+')) { $tokens.Add($match.Value) }
-    $script:position = 0
-    function Read-Or {
-        $value = Read-And
-        while ($script:position -lt $tokens.Count -and $tokens[$script:position] -ceq 'OR') {
-            $script:position++
-            $right = Read-And
-            $value = $value -or $right
-        }
-        return $value
-    }
-    function Read-And {
-        $value = Read-Term
-        while ($script:position -lt $tokens.Count -and $tokens[$script:position] -ceq 'AND') {
-            $script:position++
-            $right = Read-Term
-            $value = $value -and $right
-        }
-        return $value
-    }
-    function Read-Term {
-        if ($script:position -ge $tokens.Count) { throw "Incomplete licence expression: $Expression" }
-        $token = $tokens[$script:position++]
-        if ($token -eq '(') {
-            $value = Read-Or
-            if ($script:position -ge $tokens.Count -or $tokens[$script:position++] -ne ')') { throw "Unbalanced licence expression: $Expression" }
-            return $value
-        }
-        if ($token -in @(')', 'AND', 'OR', 'WITH')) { throw "Malformed licence expression: $Expression" }
-        if ($script:position -lt $tokens.Count -and $tokens[$script:position] -ceq 'WITH') {
-            $script:position += 2
-            return $false
-        }
-        return $allowed.Contains($token)
-    }
-    $result = Read-Or
-    if ($script:position -ne $tokens.Count) { throw "Malformed licence expression: $Expression" }
-    return [bool]$result
-}
+$licensePolicy = Read-LicensePolicy $policyPath
+$policy = $licensePolicy.Policy
+$allowed = $licensePolicy.Allowed
 
 $root = Get-SbomRootComponent $repoRoot
 $inventory = Get-SbomInventory $repoRoot
@@ -120,11 +74,9 @@ foreach ($package in @($registry.packages)) {
     }
     if ($expectedScope -eq 'shipped') {
         if ($kind -eq 'expression') {
-            if (-not (Test-LicenseExpression $value)) { $failures.Add("Licence not allowed for the shipped dependency ${key}: $value") }
+            if (-not (Test-LicenseExpression $value $allowed)) { $failures.Add("Licence not allowed for the shipped dependency ${key}: $value") }
         } else {
-            # A licence file or URL cannot be classified automatically: it needs a reviewed entry with an allowed licence.
-            $review = @($policy.reviewed | Where-Object { $_.id -ieq $package.id -and $_.version -ieq $package.version })
-            if ($review.Count -ne 1 -or -not $review[0].reason -or -not (Test-LicenseExpression ([string]$review[0].license))) {
+            if (-not (Test-ReviewedLicense $policy ([string]$package.id) ([string]$package.version) $allowed)) {
                 $failures.Add("Shipped dependency $key declares its licence as a $kind; it needs a reviewed entry in .config/license-policy.json.")
             }
         }
