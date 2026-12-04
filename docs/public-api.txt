@@ -38,11 +38,11 @@ method public OmniEurope.Mail.EmailSendResult.Equals(OmniEurope.Mail.EmailSendRe
 method public OmniEurope.Mail.SmtpConnectionResult.<Clone>$() : OmniEurope.Mail.SmtpConnectionResult
 method public OmniEurope.Mail.SmtpConnectionResult.Deconstruct(out OmniEurope.Mail.SmtpConnectionStatus Status, out System.String? Detail) : System.Void
 method public OmniEurope.Mail.SmtpConnectionResult.Equals(OmniEurope.Mail.SmtpConnectionResult? other) : System.Boolean
-method public OmniEurope.Mail.SmtpHealthCheck.CheckHealthAsync(Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckContext context, System.Threading.CancellationToken cancellationToken = null) : System.Threading.Tasks.Task<Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckResult>
-method public abstract OmniEurope.Mail.IEmailSender.SendAsync(OmniEurope.Mail.EmailMessage message, System.Threading.CancellationToken cancellationToken = null) : System.Threading.Tasks.Task<OmniEurope.Mail.EmailSendResult>
-method public abstract OmniEurope.Mail.IEmailSender.SendBatchAsync(System.Collections.Generic.IReadOnlyList<OmniEurope.Mail.EmailMessage> messages, System.Threading.CancellationToken cancellationToken = null) : System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<OmniEurope.Mail.EmailSendResult>>
-method public abstract OmniEurope.Mail.ISmtpConnectionTester.TestAsync(OmniEurope.Mail.OmniMailOptions options, System.Threading.CancellationToken cancellationToken = null) : System.Threading.Tasks.Task<OmniEurope.Mail.SmtpConnectionResult>
-method public abstract OmniEurope.Mail.ISmtpConnectionTester.TestAsync(System.Threading.CancellationToken cancellationToken = null) : System.Threading.Tasks.Task<OmniEurope.Mail.SmtpConnectionResult>
+method public OmniEurope.Mail.SmtpHealthCheck.CheckHealthAsync(Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckContext context, System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckResult>
+method public abstract OmniEurope.Mail.IEmailSender.SendAsync(OmniEurope.Mail.EmailMessage message, System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<OmniEurope.Mail.EmailSendResult>
+method public abstract OmniEurope.Mail.IEmailSender.SendBatchAsync(System.Collections.Generic.IReadOnlyList<OmniEurope.Mail.EmailMessage> messages, System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<OmniEurope.Mail.EmailSendResult>>
+method public abstract OmniEurope.Mail.ISmtpConnectionTester.TestAsync(OmniEurope.Mail.OmniMailOptions options, System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<OmniEurope.Mail.SmtpConnectionResult>
+method public abstract OmniEurope.Mail.ISmtpConnectionTester.TestAsync(System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<OmniEurope.Mail.SmtpConnectionResult>
 method public override OmniEurope.Mail.EmailAddress.Equals(System.Object? obj) : System.Boolean
 method public override OmniEurope.Mail.EmailAddress.GetHashCode() : System.Int32
 method public override OmniEurope.Mail.EmailAddress.ToString() : System.String

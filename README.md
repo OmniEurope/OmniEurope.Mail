@@ -98,7 +98,7 @@ application's secret store or an environment variable, never in a committed file
 | `Microsoft.Extensions.Options.ConfigurationExtensions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions` | MIT | Settings binding, logging and the health check contract, without any ASP.NET Core framework. |
 
 Their transitive Microsoft.Extensions packages (configuration, options, primitives, dependency injection abstractions)
-are MIT too. [NOTICE.md](NOTICE.md) lists every runtime dependency with its version and licence for each target.
+are MIT too. [NOTICE.md](https://github.com/OmniEurope/OmniEurope.Mail/blob/main/NOTICE.md) lists every runtime dependency with its version and licence for each target.
 
 The tests use xUnit v3 (Apache-2.0), Testcontainers (MIT) and the Mailpit SMTP server image (MIT).
 
@@ -136,4 +136,4 @@ reaches the logs.
 
 ## Licence
 
-[EUPL-1.2](LICENSE).
+[EUPL-1.2](https://github.com/OmniEurope/OmniEurope.Mail/blob/main/LICENSE).

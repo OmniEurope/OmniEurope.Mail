@@ -9,8 +9,3 @@ TestResults/
 coverage/
 *.nupkg
 *.snupkg
-
-.ylaunch.local
-
-# Local rule-checker settings, not part of the published repository
-/.config/verify-rules.json

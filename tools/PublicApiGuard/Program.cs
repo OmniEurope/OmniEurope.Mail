@@ -167,7 +167,7 @@ internal static class ApiSurfaceExtractor
 
     private static string FieldSignature(string typeName, FieldInfo field)
     {
-        var modifier = field.IsLiteral ? $" const = {DefaultValue(field.GetRawConstantValue())}" : field.IsInitOnly ? " readonly" : string.Empty;
+        var modifier = field.IsLiteral ? $" const = {DefaultValue(field.GetRawConstantValue(), field.FieldType)}" : field.IsInitOnly ? " readonly" : string.Empty;
         return $"field {Access(field)}{(field.IsStatic ? " static" : string.Empty)} {typeName}.{field.Name} : {TypeName(field.FieldType, Nullability.Create(field), NullableFlags.For(field, field))}{modifier}";
     }
 
@@ -185,12 +185,14 @@ internal static class ApiSurfaceExtractor
     {
         var modifier = parameter.IsOut ? "out " : parameter.IsIn && parameter.ParameterType.IsByRef ? "in " : parameter.ParameterType.IsByRef ? "ref " : parameter.GetCustomAttribute<ParamArrayAttribute>() is null ? string.Empty : "params ";
         var type = parameter.ParameterType.IsByRef ? parameter.ParameterType.GetElementType()! : parameter.ParameterType;
-        var optional = parameter.HasDefaultValue ? $" = {DefaultValue(parameter.DefaultValue)}" : string.Empty;
+        var optional = parameter.HasDefaultValue ? $" = {DefaultValue(parameter.DefaultValue, type)}" : string.Empty;
         return $"{modifier}{TypeName(type, Nullability.Create(parameter), NullableFlags.For(parameter))} {parameter.Name}{optional}";
     }));
 
-    private static string DefaultValue(object? value) => value switch
+    // A value type parameter declared "= default" has a null DefaultValue: C# writes it "default", never "null".
+    private static string DefaultValue(object? value, Type type) => value switch
     {
+        null when type.IsValueType && Nullable.GetUnderlyingType(type) is null => "default",
         null => "null",
         string text => $"\"{text}\"",
         char character => $"'{character}'",
@@ -343,7 +345,8 @@ internal static class ApiSurfaceExtractor
             "property public required ApiFixture<T>.Name : System.String? {get(public);init(public)}",
             "property public ApiFixture<T>.Matrix : System.Int32[,] {get(public);set(public)}",
             "property public ApiFixture<T>.Value : T {get(public);set(public)}",
-            "property public ApiFixture<T>.Fallback : T? {get(public);set(public)}"
+            "property public ApiFixture<T>.Fallback : T? {get(public);set(public)}",
+            "method public ApiFixture<T>.Wait(System.Threading.CancellationToken cancellationToken = default, System.Int32? limit = null) : System.Void"
         };
         foreach (var signature in required)
         {
@@ -373,5 +376,6 @@ public class ApiFixture<T> where T : class, new()
     public TResult Convert<TResult>(Func<T, TResult> converter) where TResult : struct => converter(Value);
     protected virtual string? Transform(string? value) => value;
     public void RaiseChanged() => Changed?.Invoke(this, EventArgs.Empty);
+    public void Wait(CancellationToken cancellationToken = default, int? limit = null) => cancellationToken.ThrowIfCancellationRequested();
 }
 public enum ApiMode { None = 0, Active = 4 }

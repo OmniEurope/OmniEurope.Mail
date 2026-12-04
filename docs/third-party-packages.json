@@ -649,7 +649,7 @@
     },
     {
       "id": "Microsoft.Testing.Extensions.Telemetry",
-      "version": "2.5.2",
+      "version": "2.5.3",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -717,7 +717,7 @@
     },
     {
       "id": "Microsoft.Testing.Platform.MSBuild",
-      "version": "2.5.2",
+      "version": "2.5.3",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -838,7 +838,7 @@
     },
     {
       "id": "xunit.analyzers",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -855,7 +855,7 @@
     },
     {
       "id": "xunit.v3",
-      "version": "4.0.3",
+      "version": "4.0.4",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -872,7 +872,7 @@
     },
     {
       "id": "xunit.v3.assert",
-      "version": "4.0.3",
+      "version": "4.0.4",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -889,7 +889,7 @@
     },
     {
       "id": "xunit.v3.common",
-      "version": "4.0.3",
+      "version": "4.0.4",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -906,7 +906,7 @@
     },
     {
       "id": "xunit.v3.core.mtp-v2",
-      "version": "4.0.3",
+      "version": "4.0.4",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -923,7 +923,7 @@
     },
     {
       "id": "xunit.v3.extensibility.core",
-      "version": "4.0.3",
+      "version": "4.0.4",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -940,7 +940,7 @@
     },
     {
       "id": "xunit.v3.mtp-v2",
-      "version": "4.0.3",
+      "version": "4.0.4",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -957,7 +957,7 @@
     },
     {
       "id": "xunit.v3.runner.common",
-      "version": "4.0.3",
+      "version": "4.0.4",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -974,7 +974,7 @@
     },
     {
       "id": "xunit.v3.runner.inproc.console",
-      "version": "4.0.3",
+      "version": "4.0.4",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {

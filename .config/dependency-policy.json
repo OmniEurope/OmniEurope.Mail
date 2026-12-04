@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-29",
+  "reviewedAt": "2026-12-04",
   "packages": {
     "MailKit": {
       "version": "5.0.0",
@@ -107,14 +107,14 @@
       "source": "https://www.nuget.org/packages/Microsoft.Testing.Extensions.TrxReport/"
     },
     "xunit.v3": {
-      "version": "4.0.3",
+      "version": "4.0.4",
       "status": "latest-stable",
       "source": "https://www.nuget.org/packages/xunit.v3/"
     }
   },
   "tools": {
     "dotnet-reportgenerator-globaltool": {
-      "version": "5.6.1",
+      "version": "5.6.2",
       "status": "latest-stable",
       "source": "https://www.nuget.org/packages/dotnet-reportgenerator-globaltool/"
     }
