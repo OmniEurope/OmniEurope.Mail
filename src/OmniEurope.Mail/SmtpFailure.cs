@@ -7,12 +7,20 @@ namespace OmniEurope.Mail;
 
 /// <summary>
 /// A failure of the SMTP exchange, classified. <see cref="Transient"/> failures are retried;
-/// <see cref="ConnectionLevel"/> failures close the session, and the next message reconnects.
+/// <see cref="ConnectionLevel"/> failures close the session, and the next message reconnects. Only a failure
+/// <see cref="AtConnect"/> means the connection itself cannot be made; a network failure while a message is sent is
+/// connection level too, but the connection was made and the next message tries again.
 /// </summary>
 internal readonly record struct SmtpFailure(EmailSendStatus Status, string Detail, bool Transient, bool ConnectionLevel, int? SmtpStatusCode = null)
 {
+    /// <summary>The failure happened while connecting (network, TLS or authentication), not while a message was sent.</summary>
+    public bool AtConnect { get; init; }
+
     /// <summary>Classifies a failure of the connection, the TLS negotiation or the authentication; <c>null</c> for an exception that is not an SMTP failure (it propagates).</summary>
-    public static SmtpFailure? FromConnect(Exception exception, CancellationToken cancellationToken) => exception switch
+    public static SmtpFailure? FromConnect(Exception exception, CancellationToken cancellationToken) =>
+        ClassifyConnect(exception, cancellationToken) is { } failure ? failure with { AtConnect = true } : null;
+
+    private static SmtpFailure? ClassifyConnect(Exception exception, CancellationToken cancellationToken) => exception switch
     {
         AuthenticationException => new(EmailSendStatus.AuthenticationFailed, exception.Message, Transient: false, ConnectionLevel: true),
         SslHandshakeException => new(EmailSendStatus.TlsFailed, exception.Message, Transient: false, ConnectionLevel: true),

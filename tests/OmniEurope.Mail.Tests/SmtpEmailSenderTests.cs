@@ -1,5 +1,6 @@
 using MailKit.Net.Smtp;
 using MailKit.Security;
+using Microsoft.Extensions.Logging;
 using MimeKit;
 
 namespace OmniEurope.Mail.Tests;
@@ -105,6 +106,27 @@ public sealed class SmtpEmailSenderTests
         Assert.Equal(new EmailSendResult(EmailSendStatus.ConnectionFailed, "refused", 0), results[1]);
         Assert.Equal(2, transport.Connections);
     }
+
+    [Theory]
+    [MemberData(nameof(SendFailures))]
+    public async Task A_send_failure_that_outlasts_the_retries_fails_that_message_only_and_the_next_one_is_sent(Exception failure, EmailSendStatus expected)
+    {
+        var transport = new FakeTransport().ScriptSends(failure, failure);
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured(o => o.MaxRetries = 1));
+
+        var results = await sender.SendBatchAsync([SenderFactory.Message("1"), SenderFactory.Message("2")], Ct);
+
+        Assert.Equal(new EmailSendResult(expected, failure.Message, 2), results[0]);
+        Assert.Equal(new EmailSendResult(EmailSendStatus.Sent, null, 1), results[1]);
+        Assert.Equal("2", Assert.Single(transport.Sent).Subject);
+        Assert.Equal(3, transport.Connections);
+    }
+
+    public static TheoryData<Exception, EmailSendStatus> SendFailures() => new()
+    {
+        { new IOException("connection reset"), EmailSendStatus.ConnectionFailed },
+        { new TimeoutException("timed out"), EmailSendStatus.TimedOut },
+    };
 
     [Fact]
     public async Task Refused_credentials_are_not_retried_and_fail_the_whole_batch()
@@ -272,7 +294,19 @@ public sealed class SmtpEmailSenderTests
 
         Assert.Equal(new SmtpConnectionResult(expected, failure.Message), result);
         Assert.Equal(1, transport.Connections);
-        Assert.Contains(logs.Entries, e => e.EventId == 5 && e.Message.Contains(expected.ToString(), StringComparison.Ordinal));
+        Assert.Contains(logs.Entries, e => e.EventId == 5 && e.Level == LogLevel.Warning && e.Message.Contains(expected.ToString(), StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task The_connection_test_without_settings_logs_no_warning()
+    {
+        var logs = new CapturingLoggerProvider();
+        var sender = SenderFactory.Create(new FakeTransport(), new OmniMailOptions(), logs);
+
+        var result = await sender.TestAsync(Ct);
+
+        Assert.Equal(SmtpConnectionStatus.NotConfigured, result.Status);
+        Assert.DoesNotContain(logs.Entries, e => e.Level >= LogLevel.Warning);
     }
 
     public static TheoryData<Exception, SmtpConnectionStatus> ConnectionFailures() => new()

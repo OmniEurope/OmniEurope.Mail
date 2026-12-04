@@ -49,7 +49,8 @@ internal sealed class SmtpEmailSender(
     {
         ArgumentNullException.ThrowIfNull(options);
         var result = await TestCoreAsync(options, cancellationToken).ConfigureAwait(false);
-        if (!result.IsSuccess)
+        // Running without SMTP is a supported mode, not a problem worth a warning at every health probe.
+        if (result.Status is not (SmtpConnectionStatus.Succeeded or SmtpConnectionStatus.NotConfigured))
         {
             OmniMailLog.TestFailed(logger, result.Status, options.Host, options.Port);
         }

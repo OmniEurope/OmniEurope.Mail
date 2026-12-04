@@ -44,9 +44,14 @@ internal sealed class OmniMailOptionsValidator : IValidateOptions<OmniMailOption
             errors.Add($"Smtp:MaxAttachmentBytes cannot be negative, not {options.MaxAttachmentBytes}.");
         }
 
-        if (!string.IsNullOrWhiteSpace(options.FromAddress) && !EmailMimeBuilder.TryParseMailbox(options.FromAddress, options.FromName, out _))
+        if (!string.IsNullOrWhiteSpace(options.FromAddress) && !EmailMimeBuilder.TryParseMailbox(options.FromAddress, displayName: null, out _))
         {
             errors.Add("Smtp:FromAddress is not a valid address.");
+        }
+
+        if (EmailMimeBuilder.HasLineBreak(options.FromName))
+        {
+            errors.Add("Smtp:FromName must hold a single line.");
         }
 
         foreach (var fingerprint in options.TrustedCertificateFingerprints)

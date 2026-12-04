@@ -97,7 +97,8 @@ internal static class EmailMimeBuilder
         }
     }
 
-    private static bool HasLineBreak(string? text) => text is not null && text.AsSpan().IndexOfAny('\r', '\n') >= 0;
+    /// <summary>Whether the text holds a carriage return or a line feed, which would split a header in two.</summary>
+    public static bool HasLineBreak(string? text) => text is not null && text.AsSpan().IndexOfAny('\r', '\n') >= 0;
 
     private static ParserOptions CreateStrictParser()
     {
