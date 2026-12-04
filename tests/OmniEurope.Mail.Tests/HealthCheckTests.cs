@@ -34,6 +34,17 @@ public sealed class HealthCheckTests
     public async Task A_null_context_is_refused() =>
         await Assert.ThrowsAsync<ArgumentNullException>(() => new SmtpHealthCheck(new StubTester(new(SmtpConnectionStatus.Succeeded, null))).CheckHealthAsync(null!, TestContext.Current.CancellationToken));
 
+    [Fact]
+    public async Task The_cancellation_token_reaches_the_connection_test()
+    {
+        var tester = new StubTester(new(SmtpConnectionStatus.Succeeded, null));
+        using var source = new CancellationTokenSource();
+
+        await new SmtpHealthCheck(tester).CheckHealthAsync(Context(HealthStatus.Unhealthy), source.Token);
+
+        Assert.Equal(source.Token, tester.LastToken);
+    }
+
     private static HealthCheckContext Context(HealthStatus failureStatus) => new()
     {
         Registration = new HealthCheckRegistration("smtp", _ => throw new InvalidOperationException("not used"), failureStatus, tags: null),
@@ -41,7 +52,13 @@ public sealed class HealthCheckTests
 
     private sealed class StubTester(SmtpConnectionResult result) : ISmtpConnectionTester
     {
-        public Task<SmtpConnectionResult> TestAsync(CancellationToken cancellationToken = default) => Task.FromResult(result);
+        public CancellationToken LastToken { get; private set; }
+
+        public Task<SmtpConnectionResult> TestAsync(CancellationToken cancellationToken = default)
+        {
+            LastToken = cancellationToken;
+            return Task.FromResult(result);
+        }
 
         public Task<SmtpConnectionResult> TestAsync(OmniMailOptions options, CancellationToken cancellationToken = default) => Task.FromResult(result);
     }

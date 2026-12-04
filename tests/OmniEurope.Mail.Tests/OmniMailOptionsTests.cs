@@ -52,6 +52,8 @@ public sealed class OmniMailOptionsTests
         { o => o.RetryDelay = TimeSpan.FromMinutes(6), "Smtp:RetryDelay must be between 0 and 5 minutes, not 00:06:00." },
         { o => o.MaxAttachmentBytes = -1, "Smtp:MaxAttachmentBytes cannot be negative, not -1." },
         { o => o.FromAddress = "not an address", "Smtp:FromAddress is not a valid address." },
+        { o => o.FromName = "Example\r\nBcc: someone@example.test", "Smtp:FromName must hold a single line." },
+        { o => o.FromName = "Example\nSender", "Smtp:FromName must hold a single line." },
         { o => o.TrustedCertificateFingerprints.Add("ABCD"), "Smtp:TrustedCertificateFingerprints holds an entry that is not a SHA-256 fingerprint (64 hexadecimal digits)." },
         { o => o.TrustedCertificateFingerprints.Add(new string('Z', 64)), "Smtp:TrustedCertificateFingerprints holds an entry that is not a SHA-256 fingerprint (64 hexadecimal digits)." },
     };

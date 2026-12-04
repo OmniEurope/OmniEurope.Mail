@@ -5,8 +5,9 @@ namespace OmniEurope.Mail;
 
 /// <summary>
 /// One SMTP session shared by the messages of a batch: it connects on the first message, reconnects after a lost
-/// connection, retries transient failures and, once the connection itself has failed for good, gives every later
-/// message that same failure without trying again.
+/// connection, retries transient failures and, once connecting has failed for good, gives every later message that
+/// same failure without trying again. A failure while a message is sent fails that message only, even when it lost
+/// the connection: the next message reconnects and is tried.
 /// </summary>
 internal sealed class SmtpBatch(OmniMailOptions settings, ISmtpTransport transport, TimeProvider timeProvider, ILogger logger) : IAsyncDisposable
 {
@@ -40,7 +41,7 @@ internal sealed class SmtpBatch(OmniMailOptions settings, ISmtpTransport transpo
                 continue;
             }
 
-            if (failure.ConnectionLevel)
+            if (failure.AtConnect)
             {
                 _broken = failure;
             }

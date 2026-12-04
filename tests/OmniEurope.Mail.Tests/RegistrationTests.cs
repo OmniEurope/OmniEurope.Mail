@@ -70,6 +70,42 @@ public sealed class RegistrationTests
     }
 
     [Fact]
+    public async Task Unusable_settings_stop_the_application_at_startup_with_every_problem()
+    {
+        using var provider = new ServiceCollection().AddLogging().AddOmniMail(section: null, o =>
+        {
+            o.Port = 0;
+            o.MaxRetries = 11;
+        }).BuildServiceProvider();
+
+        var exception = await Assert.ThrowsAsync<OptionsValidationException>(() => ValidateAtStartupAsync(provider));
+        Assert.Contains("Smtp:Port must be between 1 and 65535, not 0.", exception.Failures);
+        Assert.Contains("Smtp:MaxRetries must be between 0 and 10, not 11.", exception.Failures);
+    }
+
+    [Fact]
+    public async Task Without_smtp_settings_the_application_still_starts()
+    {
+        using var provider = new ServiceCollection().AddLogging().AddOmniMail(new ConfigurationBuilder().Build()).BuildServiceProvider();
+
+        await ValidateAtStartupAsync(provider);
+
+        Assert.False(provider.GetRequiredService<IOptions<OmniMailOptions>>().Value.IsConfigured);
+    }
+
+    /// <summary>Runs the validation the host runs when it starts, through the validator the target framework offers.</summary>
+#if NET11_0_OR_GREATER
+    private static async Task ValidateAtStartupAsync(ServiceProvider provider) =>
+        await provider.GetRequiredService<IAsyncStartupValidator>().ValidateAsync(TestContext.Current.CancellationToken);
+#else
+    private static Task ValidateAtStartupAsync(ServiceProvider provider)
+    {
+        provider.GetRequiredService<IStartupValidator>().Validate();
+        return Task.CompletedTask;
+    }
+#endif
+
+    [Fact]
     public void Null_arguments_are_refused()
     {
         Assert.Throws<ArgumentNullException>(() => new ServiceCollection().AddOmniMail((IConfiguration)null!));

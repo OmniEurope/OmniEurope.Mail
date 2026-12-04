@@ -4,6 +4,15 @@ Notable changes to this project are documented here, following the Keep a Change
 
 ## [Unreleased]
 
+### Fixed
+
+- In a batch, a message whose connection drops or times out while it is sent, after its retries, no longer fails
+  the rest of the batch: the next message reconnects and is sent. Only a connection that cannot be made
+  (unreachable server, TLS, credentials) still fails the remaining messages without trying them.
+- The connection test and the health check no longer log a warning when SMTP is not configured, a supported mode.
+- A sender name (`Smtp:FromName`) holding a line break is now reported at startup as a `Smtp:FromName` problem
+  instead of an invalid `Smtp:FromAddress`.
+
 ## [1.0.0] - 2026-11-29
 
 ### Added
