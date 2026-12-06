@@ -19,8 +19,8 @@ internal sealed class FakeTransport : ISmtpTransport
 
     public OmniMailOptions? LastOptions { get; private set; }
 
-    /// <summary>Makes the next connections fail with these exceptions, in order; later ones succeed.</summary>
-    public FakeTransport FailConnect(params Exception[] exceptions)
+    /// <summary>Makes the next connections fail with these exceptions (<c>null</c> = succeed), in order; later ones succeed.</summary>
+    public FakeTransport FailConnect(params Exception?[] exceptions)
     {
         foreach (var exception in exceptions)
         {

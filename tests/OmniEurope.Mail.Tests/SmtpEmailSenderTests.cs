@@ -122,6 +122,23 @@ public sealed class SmtpEmailSenderTests
         Assert.Equal(3, transport.Connections);
     }
 
+    [Fact]
+    public async Task When_reconnecting_after_a_send_failure_fails_the_rest_of_the_batch_is_not_attempted()
+    {
+        var transport = new FakeTransport()
+            .ScriptSends(new IOException("connection reset"))
+            .FailConnect(null, new AuthenticationException("535 Authentication failed"));
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured(o => o.MaxRetries = 0));
+
+        var results = await sender.SendBatchAsync([SenderFactory.Message("1"), SenderFactory.Message("2"), SenderFactory.Message("3")], Ct);
+
+        Assert.Equal(new EmailSendResult(EmailSendStatus.ConnectionFailed, "connection reset", 1), results[0]);
+        Assert.Equal(new EmailSendResult(EmailSendStatus.AuthenticationFailed, "535 Authentication failed", 1), results[1]);
+        Assert.Equal(new EmailSendResult(EmailSendStatus.AuthenticationFailed, "535 Authentication failed", 0), results[2]);
+        Assert.Empty(transport.Sent);
+        Assert.Equal(2, transport.Connections);
+    }
+
     public static TheoryData<Exception, EmailSendStatus> SendFailures() => new()
     {
         { new IOException("connection reset"), EmailSendStatus.ConnectionFailed },
