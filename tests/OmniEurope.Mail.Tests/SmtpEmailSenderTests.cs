@@ -9,6 +9,19 @@ public sealed class SmtpEmailSenderTests
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
+    private static async Task<IReadOnlyList<EmailSendResult>> SendTwoMessagesWithOneRetryAsync(FakeTransport transport)
+    {
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured(o => o.MaxRetries = 1));
+        return await sender.SendBatchAsync([SenderFactory.Message(), SenderFactory.Message()], Ct);
+    }
+
+    private static async Task<(EmailSendResult Result, FakeTransport Transport)> SendOneMessageAfterOneSendFailureAsync(Exception failure)
+    {
+        var transport = new FakeTransport().ScriptSends(failure);
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+        return (await sender.SendAsync(SenderFactory.Message(), Ct), transport);
+    }
+
     [Fact]
     public async Task A_message_is_sent_over_one_connection_and_reported_sent()
     {
@@ -98,9 +111,8 @@ public sealed class SmtpEmailSenderTests
     public async Task Once_retries_are_exhausted_the_connection_failure_is_reported_and_the_rest_of_the_batch_is_not_attempted()
     {
         var transport = new FakeTransport().FailConnect(new IOException("refused"), new IOException("refused"));
-        var sender = SenderFactory.Create(transport, SenderFactory.Configured(o => o.MaxRetries = 1));
 
-        var results = await sender.SendBatchAsync([SenderFactory.Message(), SenderFactory.Message()], Ct);
+        var results = await SendTwoMessagesWithOneRetryAsync(transport);
 
         Assert.Equal(new EmailSendResult(EmailSendStatus.ConnectionFailed, "refused", 2), results[0]);
         Assert.Equal(new EmailSendResult(EmailSendStatus.ConnectionFailed, "refused", 0), results[1]);
@@ -194,10 +206,7 @@ public sealed class SmtpEmailSenderTests
     [Fact]
     public async Task A_temporary_refusal_is_retried_on_the_same_connection()
     {
-        var transport = new FakeTransport().ScriptSends(new SmtpCommandException(SmtpErrorCode.MessageNotAccepted, SmtpStatusCode.MailboxBusy, "450 Try again later"));
-        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
-
-        var result = await sender.SendAsync(SenderFactory.Message(), Ct);
+        var (result, transport) = await SendOneMessageAfterOneSendFailureAsync(new SmtpCommandException(SmtpErrorCode.MessageNotAccepted, SmtpStatusCode.MailboxBusy, "450 Try again later"));
 
         Assert.Equal(new EmailSendResult(EmailSendStatus.Sent, null, 2), result);
         Assert.Equal(1, transport.Connections);
@@ -208,9 +217,8 @@ public sealed class SmtpEmailSenderTests
     {
         var busy = new SmtpCommandException(SmtpErrorCode.MessageNotAccepted, SmtpStatusCode.MailboxBusy, "450 Busy");
         var transport = new FakeTransport().ScriptSends(busy, busy);
-        var sender = SenderFactory.Create(transport, SenderFactory.Configured(o => o.MaxRetries = 1));
 
-        var results = await sender.SendBatchAsync([SenderFactory.Message(), SenderFactory.Message()], Ct);
+        var results = await SendTwoMessagesWithOneRetryAsync(transport);
 
         Assert.Equal(new EmailSendResult(EmailSendStatus.MessageRejected, "450 Busy", 2, 450), results[0]);
         Assert.Equal(EmailSendStatus.Sent, results[1].Status);
@@ -219,10 +227,7 @@ public sealed class SmtpEmailSenderTests
     [Fact]
     public async Task A_connection_lost_during_a_send_reconnects_for_the_retry()
     {
-        var transport = new FakeTransport().ScriptSends(new IOException("connection reset"));
-        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
-
-        var result = await sender.SendAsync(SenderFactory.Message(), Ct);
+        var (result, transport) = await SendOneMessageAfterOneSendFailureAsync(new IOException("connection reset"));
 
         Assert.Equal(new EmailSendResult(EmailSendStatus.Sent, null, 2), result);
         Assert.Equal(2, transport.Connections);
