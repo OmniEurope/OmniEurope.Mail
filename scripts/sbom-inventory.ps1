@@ -1,7 +1,7 @@
 # Shared by generate-sbom.ps1 and test-sbom.ps1 (dot-sourced): the package inventory of every committed
 # packages.lock.json and the runtime closure of the shipped library.
 
-$script:ShippedProject = 'src/OmniEurope.Mail/OmniEurope.Mail.csproj'
+$script:ShippedProject = 'src/LyraEuropa.Mail/LyraEuropa.Mail.csproj'
 
 function Get-SbomRelativePath([string]$RepoRoot, [string]$Path) {
     return [IO.Path]::GetRelativePath($RepoRoot, $Path).Replace('\', '/')

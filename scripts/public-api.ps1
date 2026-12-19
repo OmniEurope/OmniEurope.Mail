@@ -30,7 +30,7 @@ foreach ($framework in $frameworks) {
 
     $tool = Join-Path $PSScriptRoot "..\tools\PublicApiGuard\bin\$Configuration\$framework\PublicApiGuard.dll"
     if (-not (Test-Path -LiteralPath $tool)) {
-        throw "Public API guard binary for $framework is missing: build OmniEurope.Mail.slnx in $Configuration first."
+        throw "Public API guard binary for $framework is missing: build LyraEuropa.Mail.slnx in $Configuration first."
     }
 }
 

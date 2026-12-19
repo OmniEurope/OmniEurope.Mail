@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
-# OmniEurope.Mail
+# LyraEuropa.Mail
 
 SMTP sending for .NET applications, for alerts and notifications: text and HTML messages, attachments, batches over
 one connection, bounded retries of transient failures, **a typed result for every message**, a connection test for
@@ -9,11 +9,11 @@ Licensed under EUPL-1.2, one NuGet package for `net10.0` and `net11.0`.
 ## Usage
 
 ```powershell
-dotnet add package OmniEurope.Mail
+dotnet add package LyraEuropa.Mail
 ```
 
 ```csharp
-builder.Services.AddOmniMail(builder.Configuration);          // reads the "Smtp" section
+builder.Services.AddLyraMail(builder.Configuration);          // reads the "Smtp" section
 
 // anywhere, through dependency injection
 var result = await sender.SendAsync(new EmailMessage
@@ -36,7 +36,7 @@ asked for, a null argument or a programming error propagates.
 ## Settings
 
 The `Smtp` section of the host configuration (appsettings, `Smtp__Host` environment variables, a secret store
-provider...), then `AddOmniMail(section, o => ...)`, which has the last word:
+provider...), then `AddLyraMail(section, o => ...)`, which has the last word:
 
 | Setting | Default | Purpose |
 |---|---|---|
@@ -98,16 +98,16 @@ application's secret store or an environment variable, never in a committed file
 | `Microsoft.Extensions.Options.ConfigurationExtensions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions` | MIT | Settings binding, logging and the health check contract, without any ASP.NET Core framework. |
 
 Their transitive Microsoft.Extensions packages (configuration, options, primitives, dependency injection abstractions)
-are MIT too. [NOTICE.md](https://github.com/OmniEurope/OmniEurope.Mail/blob/main/NOTICE.md) lists every runtime dependency with its version and licence for each target.
+are MIT too. [NOTICE.md](https://github.com/LyraEuropa/LyraEuropa.Mail/blob/main/NOTICE.md) lists every runtime dependency with its version and licence for each target.
 
 The tests use xUnit v3 (Apache-2.0), Testcontainers (MIT) and the Mailpit SMTP server image (MIT).
 
 ## Build and test
 
 ```powershell
-dotnet build OmniEurope.Mail.slnx
-dotnet test --project tests/OmniEurope.Mail.Tests/OmniEurope.Mail.Tests.csproj                          # unit tests
-dotnet test --project tests/OmniEurope.Mail.IntegrationTests/OmniEurope.Mail.IntegrationTests.csproj    # real SMTP servers, Docker required
+dotnet build LyraEuropa.Mail.slnx
+dotnet test --project tests/LyraEuropa.Mail.Tests/LyraEuropa.Mail.Tests.csproj                          # unit tests
+dotnet test --project tests/LyraEuropa.Mail.IntegrationTests/LyraEuropa.Mail.IntegrationTests.csproj    # real SMTP servers, Docker required
 ```
 
 CI runs both suites on both targets, merges their coverage and fails under 95 % of lines or 85 % of branches, or
@@ -136,4 +136,4 @@ reaches the logs.
 
 ## Licence
 
-[EUPL-1.2](https://github.com/OmniEurope/OmniEurope.Mail/blob/main/LICENSE).
+[EUPL-1.2](https://github.com/LyraEuropa/LyraEuropa.Mail/blob/main/LICENSE).

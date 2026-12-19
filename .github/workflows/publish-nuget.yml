@@ -90,7 +90,7 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: |
           $version = $env:TAG -replace '^v', ''
-          $paths = foreach ($id in @('OmniEurope.Mail')) {
+          $paths = foreach ($id in @('LyraEuropa.Mail')) {
             $expected = "artifacts/packages/$id.$version.nupkg"
             if (-not (Test-Path $expected)) { throw "Expected $id.$version.nupkg for tag $env:TAG, found $((Get-ChildItem artifacts/packages/*.nupkg).Name -join ', ')." }
             if (-not (Test-Path "artifacts/packages/$id.$version.snupkg")) { throw "The symbol package of $id is missing." }

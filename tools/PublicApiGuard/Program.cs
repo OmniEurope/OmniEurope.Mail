@@ -1,7 +1,7 @@
 using System.Reflection;
-using OmniEurope.Mail;
+using LyraEuropa.Mail;
 
-// Writes the public surface of the OmniEurope.Mail library this build references (public and protected types and
+// Writes the public surface of the LyraEuropa.Mail library this build references (public and protected types and
 // members, one signature per line, ordinal order) and compares it with the baseline, or rewrites it with --update.
 var arguments = args.ToHashSet(StringComparer.OrdinalIgnoreCase);
 var baselineOption = Array.FindIndex(args, value => value.Equals("--baseline", StringComparison.OrdinalIgnoreCase));

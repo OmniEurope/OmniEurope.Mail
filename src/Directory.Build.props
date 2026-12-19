@@ -3,13 +3,13 @@
   <!-- What the published package carries: one version, one set of NuGet metadata. -->
   <PropertyGroup>
     <Version>1.0.0</Version>
-    <Authors>OmniEurope contributors</Authors>
-    <Company>OmniEurope</Company>
+    <Authors>LyraEuropa contributors</Authors>
+    <Company>LyraEuropa</Company>
     <PackageLicenseExpression>EUPL-1.2</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryType>git</RepositoryType>
-    <RepositoryUrl>https://github.com/OmniEurope/OmniEurope.Mail</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/OmniEurope/OmniEurope.Mail</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/LyraEuropa/LyraEuropa.Mail</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/LyraEuropa/LyraEuropa.Mail</PackageProjectUrl>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
     <IsPackable>true</IsPackable>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>

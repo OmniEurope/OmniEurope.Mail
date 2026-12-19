@@ -119,12 +119,12 @@ foreach ($package in $inventory.Packages) {
         [ordered]@{ license = $license }
     }
     $properties = [Collections.Generic.List[object]]::new()
-    $properties.Add([ordered]@{ name = 'omnieurope-mail:license-kind'; value = $licenseKind })
-    $properties.Add([ordered]@{ name = 'omnieurope-mail:lock-files'; value = ($lockFiles -join ';') })
-    if ($isShipped) { $properties.Add([ordered]@{ name = 'omnieurope-mail:target-frameworks'; value = ($frameworks -join ';') }) }
+    $properties.Add([ordered]@{ name = 'lyraeuropa-mail:license-kind'; value = $licenseKind })
+    $properties.Add([ordered]@{ name = 'lyraeuropa-mail:lock-files'; value = ($lockFiles -join ';') })
+    if ($isShipped) { $properties.Add([ordered]@{ name = 'lyraeuropa-mail:target-frameworks'; value = ($frameworks -join ';') }) }
     if ($localLicense) {
-        $properties.Add([ordered]@{ name = 'omnieurope-mail:license-file'; value = $localLicense })
-        $properties.Add([ordered]@{ name = 'omnieurope-mail:license-file-sha256'; value = $localLicenseHash })
+        $properties.Add([ordered]@{ name = 'lyraeuropa-mail:license-file'; value = $localLicense })
+        $properties.Add([ordered]@{ name = 'lyraeuropa-mail:license-file-sha256'; value = $localLicenseHash })
     }
     $purl = Get-SbomPurl $package.Id $package.Version
     # CycloneDX "required": part of what consumers receive; "excluded": used to build and test, never shipped.
@@ -175,8 +175,8 @@ $sbom = [ordered]@{
             licenses = @([ordered]@{ expression = $root.License })
         }
         properties = @(
-            [ordered]@{ name = 'omnieurope-mail:source'; value = 'packages.lock.json' },
-            [ordered]@{ name = 'omnieurope-mail:generator'; value = 'scripts/generate-sbom.ps1' }
+            [ordered]@{ name = 'lyraeuropa-mail:source'; value = 'packages.lock.json' },
+            [ordered]@{ name = 'lyraeuropa-mail:generator'; value = 'scripts/generate-sbom.ps1' }
         )
     }
     components = @($components)

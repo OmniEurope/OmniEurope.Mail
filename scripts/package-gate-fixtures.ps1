@@ -67,10 +67,10 @@ try {
     $cases = @(
         @{ Name = 'an extra file'; Expected = 'unexpected files: lib/net10\.0/payload\.pdb'; Package = {
                 param($a) Set-EntryText $a 'lib/net10.0/payload.pdb' 'BSJB' } },
-        @{ Name = 'a missing documentation file'; Expected = 'Package entry missing: lib/net11\.0/OmniEurope\.Mail\.xml'; Package = {
-                param($a) $a.GetEntry('lib/net11.0/OmniEurope.Mail.xml').Delete() } },
-        @{ Name = 'an extra target framework folder'; Expected = 'unexpected files: lib/net9\.0/OmniEurope\.Mail\.dll'; Package = {
-                param($a) Set-EntryText $a 'lib/net9.0/OmniEurope.Mail.dll' 'MZ' } },
+        @{ Name = 'a missing documentation file'; Expected = 'Package entry missing: lib/net11\.0/LyraEuropa\.Mail\.xml'; Package = {
+                param($a) $a.GetEntry('lib/net11.0/LyraEuropa.Mail.xml').Delete() } },
+        @{ Name = 'an extra target framework folder'; Expected = 'unexpected files: lib/net9\.0/LyraEuropa\.Mail\.dll'; Package = {
+                param($a) Set-EntryText $a 'lib/net9.0/LyraEuropa.Mail.dll' 'MZ' } },
         @{ Name = 'another licence'; Expected = 'not the expression EUPL-1\.2'; Package = {
                 param($a) Edit-Nuspec $a '>EUPL-1\.2</license>' '>MIT</license>' } },
         @{ Name = 'no repository commit'; Expected = 'names no commit'; Package = {
@@ -83,8 +83,8 @@ try {
                 param($a) Edit-Nuspec $a '(?<=<group targetFramework="net11\.0">)' '<dependency id="Newtonsoft.Json" version="13.0.3" />' } },
         @{ Name = 'another version'; Expected = 'Package version mismatch'; Package = {
                 param($a) Edit-Nuspec $a '<version>[^<]+</version>' '<version>0.0.1</version>' } },
-        @{ Name = 'a symbol package without the net11.0 pdb'; Expected = 'Symbol package entry missing: lib/net11\.0/OmniEurope\.Mail\.pdb'; Symbols = {
-                param($a) $a.GetEntry('lib/net11.0/OmniEurope.Mail.pdb').Delete() } }
+        @{ Name = 'a symbol package without the net11.0 pdb'; Expected = 'Symbol package entry missing: lib/net11\.0/LyraEuropa\.Mail\.pdb'; Symbols = {
+                param($a) $a.GetEntry('lib/net11.0/LyraEuropa.Mail.pdb').Delete() } }
     )
     $index = 0
     foreach ($case in $cases) {

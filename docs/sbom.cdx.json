@@ -5,10 +5,10 @@
   "metadata": {
     "component": {
       "type": "library",
-      "name": "OmniEurope.Mail",
+      "name": "LyraEuropa.Mail",
       "version": "1.0.0",
-      "bom-ref": "pkg:nuget/OmniEurope.Mail@1.0.0",
-      "purl": "pkg:nuget/OmniEurope.Mail@1.0.0",
+      "bom-ref": "pkg:nuget/LyraEuropa.Mail@1.0.0",
+      "purl": "pkg:nuget/LyraEuropa.Mail@1.0.0",
       "licenses": [
         {
           "expression": "EUPL-1.2"
@@ -17,11 +17,11 @@
     },
     "properties": [
       {
-        "name": "omnieurope-mail:source",
+        "name": "lyraeuropa-mail:source",
         "value": "packages.lock.json"
       },
       {
-        "name": "omnieurope-mail:generator",
+        "name": "lyraeuropa-mail:generator",
         "value": "scripts/generate-sbom.ps1"
       }
     ]
@@ -41,12 +41,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
         }
       ]
     },
@@ -64,12 +64,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -87,12 +87,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
         }
       ]
     },
@@ -110,12 +110,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
         }
       ]
     },
@@ -133,12 +133,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
         }
       ]
     },
@@ -156,12 +156,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
         }
       ]
     },
@@ -179,12 +179,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
         }
       ]
     },
@@ -202,12 +202,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
         }
       ]
     },
@@ -225,12 +225,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
         }
       ]
     },
@@ -248,15 +248,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net10.0;net11.0"
         }
       ]
@@ -275,12 +275,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -298,12 +298,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -321,15 +321,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net10.0"
         }
       ]
@@ -348,15 +348,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net11.0"
         }
       ]
@@ -375,15 +375,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net10.0"
         }
       ]
@@ -402,15 +402,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net10.0"
         }
       ]
@@ -429,15 +429,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net11.0"
         }
       ]
@@ -456,12 +456,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -479,12 +479,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -502,12 +502,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -525,12 +525,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -548,15 +548,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net10.0"
         }
       ]
@@ -575,15 +575,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net10.0"
         }
       ]
@@ -602,15 +602,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net11.0"
         }
       ]
@@ -629,12 +629,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -652,12 +652,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -675,12 +675,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -698,12 +698,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -721,12 +721,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -744,15 +744,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net10.0"
         }
       ]
@@ -771,15 +771,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net11.0"
         }
       ]
@@ -798,15 +798,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net10.0"
         }
       ]
@@ -825,15 +825,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net10.0"
         }
       ]
@@ -852,15 +852,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net11.0"
         }
       ]
@@ -879,15 +879,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net10.0"
         }
       ]
@@ -906,12 +906,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -929,12 +929,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -952,12 +952,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -975,12 +975,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -998,12 +998,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -1021,12 +1021,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -1044,15 +1044,15 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "src/OmniEurope.Mail/packages.lock.json;tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "src/LyraEuropa.Mail/packages.lock.json;tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json;tools/PublicApiGuard/packages.lock.json"
         },
         {
-          "name": "omnieurope-mail:target-frameworks",
+          "name": "lyraeuropa-mail:target-frameworks",
           "value": "net10.0;net11.0"
         }
       ]
@@ -1071,12 +1071,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
         }
       ]
     },
@@ -1094,12 +1094,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
         }
       ]
     },
@@ -1117,12 +1117,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -1140,12 +1140,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
         }
       ]
     },
@@ -1163,12 +1163,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -1186,12 +1186,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -1209,12 +1209,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -1232,12 +1232,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -1255,12 +1255,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -1278,12 +1278,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -1301,12 +1301,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -1324,12 +1324,12 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -1347,19 +1347,19 @@
       ],
       "properties": [
         {
-          "name": "omnieurope-mail:license-kind",
+          "name": "lyraeuropa-mail:license-kind",
           "value": "expression"
         },
         {
-          "name": "omnieurope-mail:lock-files",
-          "value": "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json;tests/OmniEurope.Mail.Tests/packages.lock.json"
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     }
   ],
   "dependencies": [
     {
-      "ref": "pkg:nuget/OmniEurope.Mail@1.0.0",
+      "ref": "pkg:nuget/LyraEuropa.Mail@1.0.0",
       "dependsOn": [
         "pkg:nuget/MailKit@5.0.0",
         "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.15",

@@ -4,7 +4,7 @@
   <packages>
     <package name="Fixture">
       <classes>
-        <class name="Fixture.Covered" filename="src/OmniEurope.Mail/Covered.cs">
+        <class name="Fixture.Covered" filename="src/LyraEuropa.Mail/Covered.cs">
           <lines>
             <line number="1" hits="0" branch="False" />
           </lines>

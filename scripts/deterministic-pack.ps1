@@ -13,7 +13,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$project = Join-Path $repoRoot 'src/OmniEurope.Mail/OmniEurope.Mail.csproj'
+$project = Join-Path $repoRoot 'src/LyraEuropa.Mail/LyraEuropa.Mail.csproj'
 $second = Join-Path ([IO.Path]::GetTempPath()) ('deterministic-pack-' + [Guid]::NewGuid().ToString('N'))
 try {
     # Two packs within the two-second resolution of ZIP times could match by chance on a time-stamped archive:

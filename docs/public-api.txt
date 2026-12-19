@@ -1,121 +1,121 @@
-ctor public OmniEurope.Mail.EmailAddress(System.String Address, System.String? DisplayName = null)
-ctor public OmniEurope.Mail.EmailAttachment(System.String FileName, System.String ContentType, System.ReadOnlyMemory<System.Byte> Content)
-ctor public OmniEurope.Mail.EmailMessage()
-ctor public OmniEurope.Mail.EmailSendResult(OmniEurope.Mail.EmailSendStatus Status, System.String? Detail, System.Int32 Attempts, System.Int32? SmtpStatusCode = null)
-ctor public OmniEurope.Mail.OmniMailOptions()
-ctor public OmniEurope.Mail.SmtpConnectionResult(OmniEurope.Mail.SmtpConnectionStatus Status, System.String? Detail)
-ctor public OmniEurope.Mail.SmtpHealthCheck(OmniEurope.Mail.ISmtpConnectionTester tester)
-field public static OmniEurope.Mail.EmailSendStatus.AuthenticationFailed : OmniEurope.Mail.EmailSendStatus const = 6
-field public static OmniEurope.Mail.EmailSendStatus.ConnectionFailed : OmniEurope.Mail.EmailSendStatus const = 3
-field public static OmniEurope.Mail.EmailSendStatus.InvalidMessage : OmniEurope.Mail.EmailSendStatus const = 2
-field public static OmniEurope.Mail.EmailSendStatus.MessageRejected : OmniEurope.Mail.EmailSendStatus const = 9
-field public static OmniEurope.Mail.EmailSendStatus.NotConfigured : OmniEurope.Mail.EmailSendStatus const = 1
-field public static OmniEurope.Mail.EmailSendStatus.RecipientRejected : OmniEurope.Mail.EmailSendStatus const = 8
-field public static OmniEurope.Mail.EmailSendStatus.SenderRejected : OmniEurope.Mail.EmailSendStatus const = 7
-field public static OmniEurope.Mail.EmailSendStatus.Sent : OmniEurope.Mail.EmailSendStatus const = 0
-field public static OmniEurope.Mail.EmailSendStatus.TimedOut : OmniEurope.Mail.EmailSendStatus const = 4
-field public static OmniEurope.Mail.EmailSendStatus.TlsFailed : OmniEurope.Mail.EmailSendStatus const = 5
-field public static OmniEurope.Mail.OmniMailOptions.SectionName : System.String const = "Smtp"
-field public static OmniEurope.Mail.SmtpConnectionStatus.AuthenticationFailed : OmniEurope.Mail.SmtpConnectionStatus const = 6
-field public static OmniEurope.Mail.SmtpConnectionStatus.ConnectionFailed : OmniEurope.Mail.SmtpConnectionStatus const = 3
-field public static OmniEurope.Mail.SmtpConnectionStatus.InvalidSettings : OmniEurope.Mail.SmtpConnectionStatus const = 1
-field public static OmniEurope.Mail.SmtpConnectionStatus.NotConfigured : OmniEurope.Mail.SmtpConnectionStatus const = 2
-field public static OmniEurope.Mail.SmtpConnectionStatus.Succeeded : OmniEurope.Mail.SmtpConnectionStatus const = 0
-field public static OmniEurope.Mail.SmtpConnectionStatus.TimedOut : OmniEurope.Mail.SmtpConnectionStatus const = 4
-field public static OmniEurope.Mail.SmtpConnectionStatus.TlsFailed : OmniEurope.Mail.SmtpConnectionStatus const = 5
-field public static OmniEurope.Mail.SmtpSecurity.None : OmniEurope.Mail.SmtpSecurity const = 0
-field public static OmniEurope.Mail.SmtpSecurity.SslOnConnect : OmniEurope.Mail.SmtpSecurity const = 2
-field public static OmniEurope.Mail.SmtpSecurity.StartTls : OmniEurope.Mail.SmtpSecurity const = 1
-method public OmniEurope.Mail.EmailAddress.<Clone>$() : OmniEurope.Mail.EmailAddress
-method public OmniEurope.Mail.EmailAddress.Deconstruct(out System.String Address, out System.String? DisplayName) : System.Void
-method public OmniEurope.Mail.EmailAddress.Equals(OmniEurope.Mail.EmailAddress? other) : System.Boolean
-method public OmniEurope.Mail.EmailAttachment.<Clone>$() : OmniEurope.Mail.EmailAttachment
-method public OmniEurope.Mail.EmailAttachment.Deconstruct(out System.String FileName, out System.String ContentType, out System.ReadOnlyMemory<System.Byte> Content) : System.Void
-method public OmniEurope.Mail.EmailAttachment.Equals(OmniEurope.Mail.EmailAttachment? other) : System.Boolean
-method public OmniEurope.Mail.EmailSendResult.<Clone>$() : OmniEurope.Mail.EmailSendResult
-method public OmniEurope.Mail.EmailSendResult.Deconstruct(out OmniEurope.Mail.EmailSendStatus Status, out System.String? Detail, out System.Int32 Attempts, out System.Int32? SmtpStatusCode) : System.Void
-method public OmniEurope.Mail.EmailSendResult.Equals(OmniEurope.Mail.EmailSendResult? other) : System.Boolean
-method public OmniEurope.Mail.SmtpConnectionResult.<Clone>$() : OmniEurope.Mail.SmtpConnectionResult
-method public OmniEurope.Mail.SmtpConnectionResult.Deconstruct(out OmniEurope.Mail.SmtpConnectionStatus Status, out System.String? Detail) : System.Void
-method public OmniEurope.Mail.SmtpConnectionResult.Equals(OmniEurope.Mail.SmtpConnectionResult? other) : System.Boolean
-method public OmniEurope.Mail.SmtpHealthCheck.CheckHealthAsync(Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckContext context, System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckResult>
-method public abstract OmniEurope.Mail.IEmailSender.SendAsync(OmniEurope.Mail.EmailMessage message, System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<OmniEurope.Mail.EmailSendResult>
-method public abstract OmniEurope.Mail.IEmailSender.SendBatchAsync(System.Collections.Generic.IReadOnlyList<OmniEurope.Mail.EmailMessage> messages, System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<OmniEurope.Mail.EmailSendResult>>
-method public abstract OmniEurope.Mail.ISmtpConnectionTester.TestAsync(OmniEurope.Mail.OmniMailOptions options, System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<OmniEurope.Mail.SmtpConnectionResult>
-method public abstract OmniEurope.Mail.ISmtpConnectionTester.TestAsync(System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<OmniEurope.Mail.SmtpConnectionResult>
-method public override OmniEurope.Mail.EmailAddress.Equals(System.Object? obj) : System.Boolean
-method public override OmniEurope.Mail.EmailAddress.GetHashCode() : System.Int32
-method public override OmniEurope.Mail.EmailAddress.ToString() : System.String
-method public override OmniEurope.Mail.EmailAttachment.Equals(System.Object? obj) : System.Boolean
-method public override OmniEurope.Mail.EmailAttachment.GetHashCode() : System.Int32
-method public override OmniEurope.Mail.EmailAttachment.ToString() : System.String
-method public override OmniEurope.Mail.EmailSendResult.Equals(System.Object? obj) : System.Boolean
-method public override OmniEurope.Mail.EmailSendResult.GetHashCode() : System.Int32
-method public override OmniEurope.Mail.EmailSendResult.ToString() : System.String
-method public override OmniEurope.Mail.SmtpConnectionResult.Equals(System.Object? obj) : System.Boolean
-method public override OmniEurope.Mail.SmtpConnectionResult.GetHashCode() : System.Int32
-method public override OmniEurope.Mail.SmtpConnectionResult.ToString() : System.String
-method public static OmniEurope.Mail.EmailAddress.op_Equality(OmniEurope.Mail.EmailAddress? left, OmniEurope.Mail.EmailAddress? right) : System.Boolean
-method public static OmniEurope.Mail.EmailAddress.op_Inequality(OmniEurope.Mail.EmailAddress? left, OmniEurope.Mail.EmailAddress? right) : System.Boolean
-method public static OmniEurope.Mail.EmailAttachment.op_Equality(OmniEurope.Mail.EmailAttachment? left, OmniEurope.Mail.EmailAttachment? right) : System.Boolean
-method public static OmniEurope.Mail.EmailAttachment.op_Inequality(OmniEurope.Mail.EmailAttachment? left, OmniEurope.Mail.EmailAttachment? right) : System.Boolean
-method public static OmniEurope.Mail.EmailHtmlLayout.Wrap(System.String title, System.String bodyHtml, System.String? footerHtml = null, System.String language = "en") : System.String
-method public static OmniEurope.Mail.EmailSendResult.op_Equality(OmniEurope.Mail.EmailSendResult? left, OmniEurope.Mail.EmailSendResult? right) : System.Boolean
-method public static OmniEurope.Mail.EmailSendResult.op_Inequality(OmniEurope.Mail.EmailSendResult? left, OmniEurope.Mail.EmailSendResult? right) : System.Boolean
-method public static OmniEurope.Mail.EmailTemplate.Fill(System.String template, System.Collections.Generic.IReadOnlyDictionary<System.String,System.String?> fields) : System.String
-method public static OmniEurope.Mail.EmailTemplate.FillHtml(System.String template, System.Collections.Generic.IReadOnlyDictionary<System.String,System.String?> fields) : System.String
-method public static OmniEurope.Mail.OmniMailServiceCollectionExtensions.AddOmniMail(Microsoft.Extensions.DependencyInjection.IServiceCollection services, Microsoft.Extensions.Configuration.IConfiguration configuration) : Microsoft.Extensions.DependencyInjection.IServiceCollection
-method public static OmniEurope.Mail.OmniMailServiceCollectionExtensions.AddOmniMail(Microsoft.Extensions.DependencyInjection.IServiceCollection services, Microsoft.Extensions.Configuration.IConfiguration? section, System.Action<OmniEurope.Mail.OmniMailOptions>? configure) : Microsoft.Extensions.DependencyInjection.IServiceCollection
-method public static OmniEurope.Mail.SmtpConnectionResult.op_Equality(OmniEurope.Mail.SmtpConnectionResult? left, OmniEurope.Mail.SmtpConnectionResult? right) : System.Boolean
-method public static OmniEurope.Mail.SmtpConnectionResult.op_Inequality(OmniEurope.Mail.SmtpConnectionResult? left, OmniEurope.Mail.SmtpConnectionResult? right) : System.Boolean
-property public OmniEurope.Mail.EmailAddress.Address : System.String {get(public);init(public)}
-property public OmniEurope.Mail.EmailAddress.DisplayName : System.String? {get(public);init(public)}
-property public OmniEurope.Mail.EmailAttachment.Content : System.ReadOnlyMemory<System.Byte> {get(public);init(public)}
-property public OmniEurope.Mail.EmailAttachment.ContentType : System.String {get(public);init(public)}
-property public OmniEurope.Mail.EmailAttachment.FileName : System.String {get(public);init(public)}
-property public OmniEurope.Mail.EmailMessage.Attachments : System.Collections.Generic.IReadOnlyList<OmniEurope.Mail.EmailAttachment> {get(public);init(public)}
-property public OmniEurope.Mail.EmailMessage.Bcc : System.Collections.Generic.IReadOnlyList<OmniEurope.Mail.EmailAddress> {get(public);init(public)}
-property public OmniEurope.Mail.EmailMessage.Cc : System.Collections.Generic.IReadOnlyList<OmniEurope.Mail.EmailAddress> {get(public);init(public)}
-property public OmniEurope.Mail.EmailMessage.HtmlBody : System.String? {get(public);init(public)}
-property public OmniEurope.Mail.EmailMessage.ReplyTo : System.Collections.Generic.IReadOnlyList<OmniEurope.Mail.EmailAddress> {get(public);init(public)}
-property public OmniEurope.Mail.EmailMessage.TextBody : System.String? {get(public);init(public)}
-property public OmniEurope.Mail.EmailMessage.To : System.Collections.Generic.IReadOnlyList<OmniEurope.Mail.EmailAddress> {get(public);init(public)}
-property public OmniEurope.Mail.EmailSendResult.Attempts : System.Int32 {get(public);init(public)}
-property public OmniEurope.Mail.EmailSendResult.Detail : System.String? {get(public);init(public)}
-property public OmniEurope.Mail.EmailSendResult.IsSuccess : System.Boolean {get(public)}
-property public OmniEurope.Mail.EmailSendResult.SmtpStatusCode : System.Int32? {get(public);init(public)}
-property public OmniEurope.Mail.EmailSendResult.Status : OmniEurope.Mail.EmailSendStatus {get(public);init(public)}
-property public OmniEurope.Mail.OmniMailOptions.EffectiveSecurity : OmniEurope.Mail.SmtpSecurity {get(public)}
-property public OmniEurope.Mail.OmniMailOptions.FromAddress : System.String? {get(public);set(public)}
-property public OmniEurope.Mail.OmniMailOptions.FromName : System.String? {get(public);set(public)}
-property public OmniEurope.Mail.OmniMailOptions.Host : System.String? {get(public);set(public)}
-property public OmniEurope.Mail.OmniMailOptions.IsConfigured : System.Boolean {get(public)}
-property public OmniEurope.Mail.OmniMailOptions.MaxAttachmentBytes : System.Int64 {get(public);set(public)}
-property public OmniEurope.Mail.OmniMailOptions.MaxRetries : System.Int32 {get(public);set(public)}
-property public OmniEurope.Mail.OmniMailOptions.Password : System.String? {get(public);set(public)}
-property public OmniEurope.Mail.OmniMailOptions.Port : System.Int32 {get(public);set(public)}
-property public OmniEurope.Mail.OmniMailOptions.RetryDelay : System.TimeSpan {get(public);set(public)}
-property public OmniEurope.Mail.OmniMailOptions.Security : OmniEurope.Mail.SmtpSecurity? {get(public);set(public)}
-property public OmniEurope.Mail.OmniMailOptions.Timeout : System.TimeSpan {get(public);set(public)}
-property public OmniEurope.Mail.OmniMailOptions.TrustedCertificateFingerprints : System.Collections.Generic.IList<System.String> {get(public)}
-property public OmniEurope.Mail.OmniMailOptions.UseStartTls : System.Boolean? {get(public);set(public)}
-property public OmniEurope.Mail.OmniMailOptions.UserName : System.String? {get(public);set(public)}
-property public OmniEurope.Mail.SmtpConnectionResult.Detail : System.String? {get(public);init(public)}
-property public OmniEurope.Mail.SmtpConnectionResult.IsSuccess : System.Boolean {get(public)}
-property public OmniEurope.Mail.SmtpConnectionResult.Status : OmniEurope.Mail.SmtpConnectionStatus {get(public);init(public)}
-property public required OmniEurope.Mail.EmailMessage.Subject : System.String {get(public);init(public)}
-type public OmniEurope.Mail.EmailAddress [class, sealed] : System.IEquatable<OmniEurope.Mail.EmailAddress>
-type public OmniEurope.Mail.EmailAttachment [class, sealed] : System.IEquatable<OmniEurope.Mail.EmailAttachment>
-type public OmniEurope.Mail.EmailHtmlLayout [static-class, static]
-type public OmniEurope.Mail.EmailMessage [class, sealed]
-type public OmniEurope.Mail.EmailSendResult [class, sealed] : System.IEquatable<OmniEurope.Mail.EmailSendResult>
-type public OmniEurope.Mail.EmailSendStatus [enum, sealed] : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable, System.Int32
-type public OmniEurope.Mail.EmailTemplate [static-class, static]
-type public OmniEurope.Mail.IEmailSender [interface, abstract]
-type public OmniEurope.Mail.ISmtpConnectionTester [interface, abstract]
-type public OmniEurope.Mail.OmniMailOptions [class, sealed]
-type public OmniEurope.Mail.OmniMailServiceCollectionExtensions [static-class, static]
-type public OmniEurope.Mail.SmtpConnectionResult [class, sealed] : System.IEquatable<OmniEurope.Mail.SmtpConnectionResult>
-type public OmniEurope.Mail.SmtpConnectionStatus [enum, sealed] : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable, System.Int32
-type public OmniEurope.Mail.SmtpHealthCheck [class, sealed] : Microsoft.Extensions.Diagnostics.HealthChecks.IHealthCheck
-type public OmniEurope.Mail.SmtpSecurity [enum, sealed] : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable, System.Int32
+ctor public LyraEuropa.Mail.EmailAddress(System.String Address, System.String? DisplayName = null)
+ctor public LyraEuropa.Mail.EmailAttachment(System.String FileName, System.String ContentType, System.ReadOnlyMemory<System.Byte> Content)
+ctor public LyraEuropa.Mail.EmailMessage()
+ctor public LyraEuropa.Mail.EmailSendResult(LyraEuropa.Mail.EmailSendStatus Status, System.String? Detail, System.Int32 Attempts, System.Int32? SmtpStatusCode = null)
+ctor public LyraEuropa.Mail.LyraMailOptions()
+ctor public LyraEuropa.Mail.SmtpConnectionResult(LyraEuropa.Mail.SmtpConnectionStatus Status, System.String? Detail)
+ctor public LyraEuropa.Mail.SmtpHealthCheck(LyraEuropa.Mail.ISmtpConnectionTester tester)
+field public static LyraEuropa.Mail.EmailSendStatus.AuthenticationFailed : LyraEuropa.Mail.EmailSendStatus const = 6
+field public static LyraEuropa.Mail.EmailSendStatus.ConnectionFailed : LyraEuropa.Mail.EmailSendStatus const = 3
+field public static LyraEuropa.Mail.EmailSendStatus.InvalidMessage : LyraEuropa.Mail.EmailSendStatus const = 2
+field public static LyraEuropa.Mail.EmailSendStatus.MessageRejected : LyraEuropa.Mail.EmailSendStatus const = 9
+field public static LyraEuropa.Mail.EmailSendStatus.NotConfigured : LyraEuropa.Mail.EmailSendStatus const = 1
+field public static LyraEuropa.Mail.EmailSendStatus.RecipientRejected : LyraEuropa.Mail.EmailSendStatus const = 8
+field public static LyraEuropa.Mail.EmailSendStatus.SenderRejected : LyraEuropa.Mail.EmailSendStatus const = 7
+field public static LyraEuropa.Mail.EmailSendStatus.Sent : LyraEuropa.Mail.EmailSendStatus const = 0
+field public static LyraEuropa.Mail.EmailSendStatus.TimedOut : LyraEuropa.Mail.EmailSendStatus const = 4
+field public static LyraEuropa.Mail.EmailSendStatus.TlsFailed : LyraEuropa.Mail.EmailSendStatus const = 5
+field public static LyraEuropa.Mail.LyraMailOptions.SectionName : System.String const = "Smtp"
+field public static LyraEuropa.Mail.SmtpConnectionStatus.AuthenticationFailed : LyraEuropa.Mail.SmtpConnectionStatus const = 6
+field public static LyraEuropa.Mail.SmtpConnectionStatus.ConnectionFailed : LyraEuropa.Mail.SmtpConnectionStatus const = 3
+field public static LyraEuropa.Mail.SmtpConnectionStatus.InvalidSettings : LyraEuropa.Mail.SmtpConnectionStatus const = 1
+field public static LyraEuropa.Mail.SmtpConnectionStatus.NotConfigured : LyraEuropa.Mail.SmtpConnectionStatus const = 2
+field public static LyraEuropa.Mail.SmtpConnectionStatus.Succeeded : LyraEuropa.Mail.SmtpConnectionStatus const = 0
+field public static LyraEuropa.Mail.SmtpConnectionStatus.TimedOut : LyraEuropa.Mail.SmtpConnectionStatus const = 4
+field public static LyraEuropa.Mail.SmtpConnectionStatus.TlsFailed : LyraEuropa.Mail.SmtpConnectionStatus const = 5
+field public static LyraEuropa.Mail.SmtpSecurity.None : LyraEuropa.Mail.SmtpSecurity const = 0
+field public static LyraEuropa.Mail.SmtpSecurity.SslOnConnect : LyraEuropa.Mail.SmtpSecurity const = 2
+field public static LyraEuropa.Mail.SmtpSecurity.StartTls : LyraEuropa.Mail.SmtpSecurity const = 1
+method public LyraEuropa.Mail.EmailAddress.<Clone>$() : LyraEuropa.Mail.EmailAddress
+method public LyraEuropa.Mail.EmailAddress.Deconstruct(out System.String Address, out System.String? DisplayName) : System.Void
+method public LyraEuropa.Mail.EmailAddress.Equals(LyraEuropa.Mail.EmailAddress? other) : System.Boolean
+method public LyraEuropa.Mail.EmailAttachment.<Clone>$() : LyraEuropa.Mail.EmailAttachment
+method public LyraEuropa.Mail.EmailAttachment.Deconstruct(out System.String FileName, out System.String ContentType, out System.ReadOnlyMemory<System.Byte> Content) : System.Void
+method public LyraEuropa.Mail.EmailAttachment.Equals(LyraEuropa.Mail.EmailAttachment? other) : System.Boolean
+method public LyraEuropa.Mail.EmailSendResult.<Clone>$() : LyraEuropa.Mail.EmailSendResult
+method public LyraEuropa.Mail.EmailSendResult.Deconstruct(out LyraEuropa.Mail.EmailSendStatus Status, out System.String? Detail, out System.Int32 Attempts, out System.Int32? SmtpStatusCode) : System.Void
+method public LyraEuropa.Mail.EmailSendResult.Equals(LyraEuropa.Mail.EmailSendResult? other) : System.Boolean
+method public LyraEuropa.Mail.SmtpConnectionResult.<Clone>$() : LyraEuropa.Mail.SmtpConnectionResult
+method public LyraEuropa.Mail.SmtpConnectionResult.Deconstruct(out LyraEuropa.Mail.SmtpConnectionStatus Status, out System.String? Detail) : System.Void
+method public LyraEuropa.Mail.SmtpConnectionResult.Equals(LyraEuropa.Mail.SmtpConnectionResult? other) : System.Boolean
+method public LyraEuropa.Mail.SmtpHealthCheck.CheckHealthAsync(Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckContext context, System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckResult>
+method public abstract LyraEuropa.Mail.IEmailSender.SendAsync(LyraEuropa.Mail.EmailMessage message, System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<LyraEuropa.Mail.EmailSendResult>
+method public abstract LyraEuropa.Mail.IEmailSender.SendBatchAsync(System.Collections.Generic.IReadOnlyList<LyraEuropa.Mail.EmailMessage> messages, System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<LyraEuropa.Mail.EmailSendResult>>
+method public abstract LyraEuropa.Mail.ISmtpConnectionTester.TestAsync(LyraEuropa.Mail.LyraMailOptions options, System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<LyraEuropa.Mail.SmtpConnectionResult>
+method public abstract LyraEuropa.Mail.ISmtpConnectionTester.TestAsync(System.Threading.CancellationToken cancellationToken = default) : System.Threading.Tasks.Task<LyraEuropa.Mail.SmtpConnectionResult>
+method public override LyraEuropa.Mail.EmailAddress.Equals(System.Object? obj) : System.Boolean
+method public override LyraEuropa.Mail.EmailAddress.GetHashCode() : System.Int32
+method public override LyraEuropa.Mail.EmailAddress.ToString() : System.String
+method public override LyraEuropa.Mail.EmailAttachment.Equals(System.Object? obj) : System.Boolean
+method public override LyraEuropa.Mail.EmailAttachment.GetHashCode() : System.Int32
+method public override LyraEuropa.Mail.EmailAttachment.ToString() : System.String
+method public override LyraEuropa.Mail.EmailSendResult.Equals(System.Object? obj) : System.Boolean
+method public override LyraEuropa.Mail.EmailSendResult.GetHashCode() : System.Int32
+method public override LyraEuropa.Mail.EmailSendResult.ToString() : System.String
+method public override LyraEuropa.Mail.SmtpConnectionResult.Equals(System.Object? obj) : System.Boolean
+method public override LyraEuropa.Mail.SmtpConnectionResult.GetHashCode() : System.Int32
+method public override LyraEuropa.Mail.SmtpConnectionResult.ToString() : System.String
+method public static LyraEuropa.Mail.EmailAddress.op_Equality(LyraEuropa.Mail.EmailAddress? left, LyraEuropa.Mail.EmailAddress? right) : System.Boolean
+method public static LyraEuropa.Mail.EmailAddress.op_Inequality(LyraEuropa.Mail.EmailAddress? left, LyraEuropa.Mail.EmailAddress? right) : System.Boolean
+method public static LyraEuropa.Mail.EmailAttachment.op_Equality(LyraEuropa.Mail.EmailAttachment? left, LyraEuropa.Mail.EmailAttachment? right) : System.Boolean
+method public static LyraEuropa.Mail.EmailAttachment.op_Inequality(LyraEuropa.Mail.EmailAttachment? left, LyraEuropa.Mail.EmailAttachment? right) : System.Boolean
+method public static LyraEuropa.Mail.EmailHtmlLayout.Wrap(System.String title, System.String bodyHtml, System.String? footerHtml = null, System.String language = "en") : System.String
+method public static LyraEuropa.Mail.EmailSendResult.op_Equality(LyraEuropa.Mail.EmailSendResult? left, LyraEuropa.Mail.EmailSendResult? right) : System.Boolean
+method public static LyraEuropa.Mail.EmailSendResult.op_Inequality(LyraEuropa.Mail.EmailSendResult? left, LyraEuropa.Mail.EmailSendResult? right) : System.Boolean
+method public static LyraEuropa.Mail.EmailTemplate.Fill(System.String template, System.Collections.Generic.IReadOnlyDictionary<System.String,System.String?> fields) : System.String
+method public static LyraEuropa.Mail.EmailTemplate.FillHtml(System.String template, System.Collections.Generic.IReadOnlyDictionary<System.String,System.String?> fields) : System.String
+method public static LyraEuropa.Mail.LyraMailServiceCollectionExtensions.AddLyraMail(Microsoft.Extensions.DependencyInjection.IServiceCollection services, Microsoft.Extensions.Configuration.IConfiguration configuration) : Microsoft.Extensions.DependencyInjection.IServiceCollection
+method public static LyraEuropa.Mail.LyraMailServiceCollectionExtensions.AddLyraMail(Microsoft.Extensions.DependencyInjection.IServiceCollection services, Microsoft.Extensions.Configuration.IConfiguration? section, System.Action<LyraEuropa.Mail.LyraMailOptions>? configure) : Microsoft.Extensions.DependencyInjection.IServiceCollection
+method public static LyraEuropa.Mail.SmtpConnectionResult.op_Equality(LyraEuropa.Mail.SmtpConnectionResult? left, LyraEuropa.Mail.SmtpConnectionResult? right) : System.Boolean
+method public static LyraEuropa.Mail.SmtpConnectionResult.op_Inequality(LyraEuropa.Mail.SmtpConnectionResult? left, LyraEuropa.Mail.SmtpConnectionResult? right) : System.Boolean
+property public LyraEuropa.Mail.EmailAddress.Address : System.String {get(public);init(public)}
+property public LyraEuropa.Mail.EmailAddress.DisplayName : System.String? {get(public);init(public)}
+property public LyraEuropa.Mail.EmailAttachment.Content : System.ReadOnlyMemory<System.Byte> {get(public);init(public)}
+property public LyraEuropa.Mail.EmailAttachment.ContentType : System.String {get(public);init(public)}
+property public LyraEuropa.Mail.EmailAttachment.FileName : System.String {get(public);init(public)}
+property public LyraEuropa.Mail.EmailMessage.Attachments : System.Collections.Generic.IReadOnlyList<LyraEuropa.Mail.EmailAttachment> {get(public);init(public)}
+property public LyraEuropa.Mail.EmailMessage.Bcc : System.Collections.Generic.IReadOnlyList<LyraEuropa.Mail.EmailAddress> {get(public);init(public)}
+property public LyraEuropa.Mail.EmailMessage.Cc : System.Collections.Generic.IReadOnlyList<LyraEuropa.Mail.EmailAddress> {get(public);init(public)}
+property public LyraEuropa.Mail.EmailMessage.HtmlBody : System.String? {get(public);init(public)}
+property public LyraEuropa.Mail.EmailMessage.ReplyTo : System.Collections.Generic.IReadOnlyList<LyraEuropa.Mail.EmailAddress> {get(public);init(public)}
+property public LyraEuropa.Mail.EmailMessage.TextBody : System.String? {get(public);init(public)}
+property public LyraEuropa.Mail.EmailMessage.To : System.Collections.Generic.IReadOnlyList<LyraEuropa.Mail.EmailAddress> {get(public);init(public)}
+property public LyraEuropa.Mail.EmailSendResult.Attempts : System.Int32 {get(public);init(public)}
+property public LyraEuropa.Mail.EmailSendResult.Detail : System.String? {get(public);init(public)}
+property public LyraEuropa.Mail.EmailSendResult.IsSuccess : System.Boolean {get(public)}
+property public LyraEuropa.Mail.EmailSendResult.SmtpStatusCode : System.Int32? {get(public);init(public)}
+property public LyraEuropa.Mail.EmailSendResult.Status : LyraEuropa.Mail.EmailSendStatus {get(public);init(public)}
+property public LyraEuropa.Mail.LyraMailOptions.EffectiveSecurity : LyraEuropa.Mail.SmtpSecurity {get(public)}
+property public LyraEuropa.Mail.LyraMailOptions.FromAddress : System.String? {get(public);set(public)}
+property public LyraEuropa.Mail.LyraMailOptions.FromName : System.String? {get(public);set(public)}
+property public LyraEuropa.Mail.LyraMailOptions.Host : System.String? {get(public);set(public)}
+property public LyraEuropa.Mail.LyraMailOptions.IsConfigured : System.Boolean {get(public)}
+property public LyraEuropa.Mail.LyraMailOptions.MaxAttachmentBytes : System.Int64 {get(public);set(public)}
+property public LyraEuropa.Mail.LyraMailOptions.MaxRetries : System.Int32 {get(public);set(public)}
+property public LyraEuropa.Mail.LyraMailOptions.Password : System.String? {get(public);set(public)}
+property public LyraEuropa.Mail.LyraMailOptions.Port : System.Int32 {get(public);set(public)}
+property public LyraEuropa.Mail.LyraMailOptions.RetryDelay : System.TimeSpan {get(public);set(public)}
+property public LyraEuropa.Mail.LyraMailOptions.Security : LyraEuropa.Mail.SmtpSecurity? {get(public);set(public)}
+property public LyraEuropa.Mail.LyraMailOptions.Timeout : System.TimeSpan {get(public);set(public)}
+property public LyraEuropa.Mail.LyraMailOptions.TrustedCertificateFingerprints : System.Collections.Generic.IList<System.String> {get(public)}
+property public LyraEuropa.Mail.LyraMailOptions.UseStartTls : System.Boolean? {get(public);set(public)}
+property public LyraEuropa.Mail.LyraMailOptions.UserName : System.String? {get(public);set(public)}
+property public LyraEuropa.Mail.SmtpConnectionResult.Detail : System.String? {get(public);init(public)}
+property public LyraEuropa.Mail.SmtpConnectionResult.IsSuccess : System.Boolean {get(public)}
+property public LyraEuropa.Mail.SmtpConnectionResult.Status : LyraEuropa.Mail.SmtpConnectionStatus {get(public);init(public)}
+property public required LyraEuropa.Mail.EmailMessage.Subject : System.String {get(public);init(public)}
+type public LyraEuropa.Mail.EmailAddress [class, sealed] : System.IEquatable<LyraEuropa.Mail.EmailAddress>
+type public LyraEuropa.Mail.EmailAttachment [class, sealed] : System.IEquatable<LyraEuropa.Mail.EmailAttachment>
+type public LyraEuropa.Mail.EmailHtmlLayout [static-class, static]
+type public LyraEuropa.Mail.EmailMessage [class, sealed]
+type public LyraEuropa.Mail.EmailSendResult [class, sealed] : System.IEquatable<LyraEuropa.Mail.EmailSendResult>
+type public LyraEuropa.Mail.EmailSendStatus [enum, sealed] : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable, System.Int32
+type public LyraEuropa.Mail.EmailTemplate [static-class, static]
+type public LyraEuropa.Mail.IEmailSender [interface, abstract]
+type public LyraEuropa.Mail.ISmtpConnectionTester [interface, abstract]
+type public LyraEuropa.Mail.LyraMailOptions [class, sealed]
+type public LyraEuropa.Mail.LyraMailServiceCollectionExtensions [static-class, static]
+type public LyraEuropa.Mail.SmtpConnectionResult [class, sealed] : System.IEquatable<LyraEuropa.Mail.SmtpConnectionResult>
+type public LyraEuropa.Mail.SmtpConnectionStatus [enum, sealed] : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable, System.Int32
+type public LyraEuropa.Mail.SmtpHealthCheck [class, sealed] : Microsoft.Extensions.Diagnostics.HealthChecks.IHealthCheck
+type public LyraEuropa.Mail.SmtpSecurity [enum, sealed] : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable, System.Int32
