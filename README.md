@@ -1,4 +1,14 @@
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
+```text
+          ███╗   ███╗ █████╗ ██╗██╗
+          ████╗ ████║██╔══██╗██║██║
+          ██╔████╔██║███████║██║██║
+          ██║╚██╔╝██║██╔══██║██║██║
+          ██║ ╚═╝ ██║██║  ██║██║███████╗
+          ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝╚══════╝
+SMTP  ·  Typed results  ·  Retries  ·  Health check
+```
+
 # LyraEuropa.Mail
 
 SMTP sending for .NET applications, for alerts and notifications: text and HTML messages, attachments, batches over
