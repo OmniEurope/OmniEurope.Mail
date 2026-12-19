@@ -55,7 +55,7 @@ jobs:
           dotnet --list-runtimes
       - name: Restore
         # Locked mode: a dependency change without its updated packages.lock.json fails here.
-        run: dotnet restore OmniEurope.Mail.slnx --locked-mode
+        run: dotnet restore LyraEuropa.Mail.slnx --locked-mode
       - name: SBOM and license registry
         # Regenerated from the lock files and the restored nuspecs: the licences of the runtime dependencies must be
         # allowed by .config/license-policy.json, and the committed SBOM, registry and NOTICE.md must be up to date.
@@ -69,7 +69,7 @@ jobs:
           if (Test-Path docs/third-party-licenses) { git add --intent-to-add --all -- docs/third-party-licenses }
           git diff --exit-code -- NOTICE.md docs/sbom.cdx.json docs/third-party-packages.json docs/third-party-licenses
       - name: Build
-        run: dotnet build OmniEurope.Mail.slnx --configuration Release --no-restore
+        run: dotnet build LyraEuropa.Mail.slnx --configuration Release --no-restore
       - name: Public API guard
         # The public surface of both targets must equal docs/public-api.txt.
         shell: pwsh
@@ -78,21 +78,21 @@ jobs:
         # global.json runs dotnet test on Microsoft.Testing.Platform: xunit.v3 runs the suite, TrxReport writes the
         # TRX and coverlet.MTP one Cobertura report, restricted to the package.
         run: >-
-          dotnet test --project tests/OmniEurope.Mail.Tests/OmniEurope.Mail.Tests.csproj
+          dotnet test --project tests/LyraEuropa.Mail.Tests/LyraEuropa.Mail.Tests.csproj
           --configuration Release --no-build --no-progress --framework net10.0
           --report-trx --report-trx-filename tests.trx --results-directory artifacts/coverage/unit
-          --coverlet --coverlet-output-format cobertura --coverlet-include "[OmniEurope.Mail]*"
+          --coverlet --coverlet-output-format cobertura --coverlet-include "[LyraEuropa.Mail]*"
       - name: Integration tests and coverage (net10.0)
         # Real SMTP servers (Mailpit) in Docker containers limited to half a CPU and 256 MiB each.
         run: >-
-          dotnet test --project tests/OmniEurope.Mail.IntegrationTests/OmniEurope.Mail.IntegrationTests.csproj
+          dotnet test --project tests/LyraEuropa.Mail.IntegrationTests/LyraEuropa.Mail.IntegrationTests.csproj
           --configuration Release --no-build --no-progress --framework net10.0
           --report-trx --report-trx-filename tests.trx --results-directory artifacts/coverage/integration
-          --coverlet --coverlet-output-format cobertura --coverlet-include "[OmniEurope.Mail]*"
+          --coverlet --coverlet-output-format cobertura --coverlet-include "[LyraEuropa.Mail]*"
       - name: Unit and integration tests (net11.0)
         run: |
-          dotnet test --project tests/OmniEurope.Mail.Tests/OmniEurope.Mail.Tests.csproj --configuration Release --no-build --no-progress --framework net11.0 --report-trx --report-trx-filename tests.trx --results-directory artifacts/tests-net11/unit
-          dotnet test --project tests/OmniEurope.Mail.IntegrationTests/OmniEurope.Mail.IntegrationTests.csproj --configuration Release --no-build --no-progress --framework net11.0 --report-trx --report-trx-filename tests.trx --results-directory artifacts/tests-net11/integration
+          dotnet test --project tests/LyraEuropa.Mail.Tests/LyraEuropa.Mail.Tests.csproj --configuration Release --no-build --no-progress --framework net11.0 --report-trx --report-trx-filename tests.trx --results-directory artifacts/tests-net11/unit
+          dotnet test --project tests/LyraEuropa.Mail.IntegrationTests/LyraEuropa.Mail.IntegrationTests.csproj --configuration Release --no-build --no-progress --framework net11.0 --report-trx --report-trx-filename tests.trx --results-directory artifacts/tests-net11/integration
       - name: Test counts
         # A run that wrote no result file, or ran fewer tests than its suite's minimum, is a failure, whatever its
         # exit code.
@@ -112,7 +112,7 @@ jobs:
         # The MailKit adapter is only exercised against a real server: the floors measure both suites together.
         run: |
           dotnet tool restore
-          dotnet tool run reportgenerator "-reports:artifacts/coverage/**/coverage.cobertura*.xml" -targetdir:artifacts/coverage-merged -reporttypes:Cobertura "-assemblyfilters:+OmniEurope.Mail"
+          dotnet tool run reportgenerator "-reports:artifacts/coverage/**/coverage.cobertura*.xml" -targetdir:artifacts/coverage-merged -reporttypes:Cobertura "-assemblyfilters:+LyraEuropa.Mail"
       - name: Coverage floors
         shell: pwsh
         run: ./scripts/coverage-gate.ps1 -CoverageRoot artifacts/coverage-merged
@@ -120,7 +120,7 @@ jobs:
         shell: pwsh
         run: ./scripts/crap-gate.ps1 -CoverageRoot artifacts/coverage
       - name: Pack
-        run: dotnet pack src/OmniEurope.Mail/OmniEurope.Mail.csproj --configuration Release --no-build --output artifacts/packages
+        run: dotnet pack src/LyraEuropa.Mail/LyraEuropa.Mail.csproj --configuration Release --no-build --output artifacts/packages
       - name: Package content, determinism and provenance
         # What a consumer receives, checked against the project (scripts/package-gate.ps1); the gate proven on
         # contaminated copies of the real package; a second pack of the same build byte for byte identical; then
@@ -128,7 +128,7 @@ jobs:
         # provenance gate proven on faulty copies (a changed byte, an extra package, another commit or run attempt).
         shell: pwsh
         run: |
-          $id = 'OmniEurope.Mail'
+          $id = 'LyraEuropa.Mail'
           $package = @(Get-ChildItem artifacts/packages -Filter "$id.*.nupkg" | Where-Object { $_.Name -match "^$([regex]::Escape($id))\.\d" })
           $symbols = @(Get-ChildItem artifacts/packages -Filter "$id.*.snupkg" | Where-Object { $_.Name -match "^$([regex]::Escape($id))\.\d" })
           if ($package.Count -ne 1 -or $symbols.Count -ne 1) { throw "Expected one package $id and one symbol package, found $($package.Count) and $($symbols.Count)." }

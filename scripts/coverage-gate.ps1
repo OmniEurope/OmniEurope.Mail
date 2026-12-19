@@ -47,12 +47,12 @@ foreach ($result in $results | Where-Object { -not $_.Passed }) {
     $failures.Add("$($result.Name) coverage is under its floor.")
 }
 
-# Gaps per source file, keyed by the path under src/OmniEurope.Mail/ so that local and CI reports agree. A line is
+# Gaps per source file, keyed by the path under src/LyraEuropa.Mail/ so that local and CI reports agree. A line is
 # counted once even when several classes (nested or compiler-generated) report it.
 $lines = @{}
 foreach ($class in @($coverage.packages.package.classes.class)) {
     $path = ([string]$class.filename).Replace('\', '/')
-    if ($path -match 'src/OmniEurope\.Mail/(.+)$') { $path = $Matches[1] }
+    if ($path -match 'src/LyraEuropa\.Mail/(.+)$') { $path = $Matches[1] }
     foreach ($line in @($class.lines.line)) {
         $key = "$path|$($line.number)"
         $missedBranches = 0

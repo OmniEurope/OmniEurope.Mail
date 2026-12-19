@@ -15,7 +15,7 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
       ]
     },
     {
@@ -31,8 +31,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -48,7 +48,7 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
       ]
     },
     {
@@ -64,7 +64,7 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
       ]
     },
     {
@@ -80,7 +80,7 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
       ]
     },
     {
@@ -96,7 +96,7 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
       ]
     },
     {
@@ -112,7 +112,7 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
       ]
     },
     {
@@ -128,7 +128,7 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
       ]
     },
     {
@@ -144,7 +144,7 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
       ]
     },
     {
@@ -163,9 +163,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -182,8 +182,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -199,8 +199,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -218,9 +218,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -239,9 +239,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -260,9 +260,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -281,9 +281,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -302,9 +302,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -321,8 +321,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -338,8 +338,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -355,8 +355,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -372,8 +372,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -391,9 +391,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -412,9 +412,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -433,9 +433,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -452,8 +452,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -469,8 +469,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -486,8 +486,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -503,8 +503,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -520,8 +520,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -539,9 +539,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -560,7 +560,7 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json"
+        "src/LyraEuropa.Mail/packages.lock.json"
       ]
     },
     {
@@ -578,9 +578,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -599,9 +599,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -620,9 +620,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -641,9 +641,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -660,8 +660,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -677,8 +677,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -694,8 +694,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -711,8 +711,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -728,8 +728,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -745,8 +745,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -765,9 +765,9 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "src/OmniEurope.Mail/packages.lock.json",
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json",
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
         "tools/PublicApiGuard/packages.lock.json"
       ]
     },
@@ -784,7 +784,7 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
       ]
     },
     {
@@ -800,7 +800,7 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
       ]
     },
     {
@@ -816,8 +816,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -833,7 +833,7 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
       ]
     },
     {
@@ -849,8 +849,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -866,8 +866,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -883,8 +883,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -900,8 +900,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -917,8 +917,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -934,8 +934,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -951,8 +951,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -968,8 +968,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
     {
@@ -985,8 +985,8 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/OmniEurope.Mail.IntegrationTests/packages.lock.json",
-        "tests/OmniEurope.Mail.Tests/packages.lock.json"
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     }
   ]

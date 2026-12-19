@@ -1,7 +1,7 @@
 # Package gate: what a consumer receives from NuGet, checked against the library project.
 #
 # The expectations are read from MSBuild, never repeated here: the package id, the version, the repository URL
-# and the target frameworks of src/OmniEurope.Mail/OmniEurope.Mail.csproj, and for each target framework its
+# and the target frameworks of src/LyraEuropa.Mail/LyraEuropa.Mail.csproj, and for each target framework its
 # PackageReference items at the central version Directory.Packages.props gives that framework. A reference the
 # target framework itself provides (a PrunePackageReference of the SDK at that version or above) is pruned from
 # the package by NuGet and must therefore be absent from that group.
@@ -23,7 +23,7 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$project = Join-Path $repoRoot 'src/OmniEurope.Mail/OmniEurope.Mail.csproj'
+$project = Join-Path $repoRoot 'src/LyraEuropa.Mail/LyraEuropa.Mail.csproj'
 
 function Invoke-MSBuildQuery([string[]]$Arguments) {
     $output = & dotnet msbuild $project -nologo @Arguments

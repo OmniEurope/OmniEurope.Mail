@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using Microsoft.Extensions.Logging;
 
-namespace OmniEurope.Mail.Tests;
+namespace LyraEuropa.Mail.Tests;
 
 /// <summary>Keeps every log entry, formatted message and structured values, so a test can read what was written.</summary>
 internal sealed class CapturingLoggerProvider : ILoggerProvider
