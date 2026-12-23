@@ -310,10 +310,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Configuration",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration@10.0.15",
-      "purl": "pkg:nuget/Microsoft.Extensions.Configuration@10.0.15",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.Configuration@10.0.16",
       "licenses": [
         {
           "expression": "MIT"
@@ -337,10 +337,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Configuration",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration@11.0.0",
-      "purl": "pkg:nuget/Microsoft.Extensions.Configuration@11.0.0",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration@11.0.1",
+      "purl": "pkg:nuget/Microsoft.Extensions.Configuration@11.0.1",
       "licenses": [
         {
           "expression": "MIT"
@@ -364,10 +364,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Configuration.Abstractions",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.15",
-      "purl": "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.15",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.16",
       "licenses": [
         {
           "expression": "MIT"
@@ -391,10 +391,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Configuration.Binder",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.15",
-      "purl": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.15",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.16",
       "licenses": [
         {
           "expression": "MIT"
@@ -418,10 +418,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Configuration.Binder",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@11.0.0",
-      "purl": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@11.0.0",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@11.0.1",
+      "purl": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@11.0.1",
       "licenses": [
         {
           "expression": "MIT"
@@ -491,10 +491,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.DependencyInjection",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "excluded",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.15",
-      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.15",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.16",
       "licenses": [
         {
           "expression": "MIT"
@@ -514,10 +514,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.DependencyInjection",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "excluded",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection@11.0.0",
-      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection@11.0.0",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection@11.0.1",
+      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection@11.0.1",
       "licenses": [
         {
           "expression": "MIT"
@@ -537,10 +537,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.15",
-      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.15",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.16",
       "licenses": [
         {
           "expression": "MIT"
@@ -564,10 +564,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.15",
-      "purl": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.15",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.16",
       "licenses": [
         {
           "expression": "MIT"
@@ -591,10 +591,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.0",
-      "purl": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.0",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.1",
+      "purl": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.1",
       "licenses": [
         {
           "expression": "MIT"
@@ -687,10 +687,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Logging",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "excluded",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging@10.0.15",
-      "purl": "pkg:nuget/Microsoft.Extensions.Logging@10.0.15",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging@10.0.16",
       "licenses": [
         {
           "expression": "MIT"
@@ -710,10 +710,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Logging",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "excluded",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging@11.0.0",
-      "purl": "pkg:nuget/Microsoft.Extensions.Logging@11.0.0",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging@11.0.1",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging@11.0.1",
       "licenses": [
         {
           "expression": "MIT"
@@ -733,10 +733,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Logging.Abstractions",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.15",
-      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.15",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.16",
       "licenses": [
         {
           "expression": "MIT"
@@ -760,10 +760,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Logging.Abstractions",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.0",
-      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.0",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.1",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.1",
       "licenses": [
         {
           "expression": "MIT"
@@ -787,10 +787,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Options",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Options@10.0.15",
-      "purl": "pkg:nuget/Microsoft.Extensions.Options@10.0.15",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Options@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.Options@10.0.16",
       "licenses": [
         {
           "expression": "MIT"
@@ -814,10 +814,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Options.ConfigurationExtensions",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.15",
-      "purl": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.15",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.16",
       "licenses": [
         {
           "expression": "MIT"
@@ -841,10 +841,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Options.ConfigurationExtensions",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@11.0.0",
-      "purl": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@11.0.0",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@11.0.1",
+      "purl": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@11.0.1",
       "licenses": [
         {
           "expression": "MIT"
@@ -868,10 +868,10 @@
     {
       "type": "library",
       "name": "Microsoft.Extensions.Primitives",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "required",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15",
-      "purl": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.16",
       "licenses": [
         {
           "expression": "MIT"
@@ -1362,12 +1362,12 @@
       "ref": "pkg:nuget/LyraEuropa.Mail@1.1.0",
       "dependsOn": [
         "pkg:nuget/MailKit@5.2.0",
-        "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.15",
-        "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.0",
-        "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.15",
-        "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.0",
-        "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.15",
-        "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@11.0.0"
+        "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.16",
+        "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.1",
+        "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.16",
+        "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.1",
+        "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.16",
+        "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@11.0.1"
       ]
     },
     {
@@ -1377,82 +1377,82 @@
       ]
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Configuration@10.0.15",
+      "ref": "pkg:nuget/Microsoft.Extensions.Configuration@10.0.16",
       "dependsOn": [
-        "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.15",
-        "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15"
+        "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.16",
+        "pkg:nuget/Microsoft.Extensions.Primitives@10.0.16"
       ]
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Configuration@11.0.0",
+      "ref": "pkg:nuget/Microsoft.Extensions.Configuration@11.0.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.15",
+      "ref": "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.16",
       "dependsOn": [
-        "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15"
+        "pkg:nuget/Microsoft.Extensions.Primitives@10.0.16"
       ]
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.15",
+      "ref": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.16",
       "dependsOn": [
-        "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.15",
-        "pkg:nuget/Microsoft.Extensions.Configuration@10.0.15"
+        "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.16",
+        "pkg:nuget/Microsoft.Extensions.Configuration@10.0.16"
       ]
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@11.0.0",
+      "ref": "pkg:nuget/Microsoft.Extensions.Configuration.Binder@11.0.1",
       "dependsOn": [
-        "pkg:nuget/Microsoft.Extensions.Configuration@11.0.0"
+        "pkg:nuget/Microsoft.Extensions.Configuration@11.0.1"
       ]
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.15",
+      "ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.16",
       "dependsOn": []
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.15",
+      "ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.16",
       "dependsOn": []
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.0",
+      "ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.15",
+      "ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.16",
       "dependsOn": [
-        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.15"
+        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.16"
       ]
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.0",
+      "ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Options@10.0.15",
+      "ref": "pkg:nuget/Microsoft.Extensions.Options@10.0.16",
       "dependsOn": [
-        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.15",
-        "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15"
+        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.16",
+        "pkg:nuget/Microsoft.Extensions.Primitives@10.0.16"
       ]
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.15",
+      "ref": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@10.0.16",
       "dependsOn": [
-        "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.15",
-        "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.15",
-        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.15",
-        "pkg:nuget/Microsoft.Extensions.Options@10.0.15",
-        "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15"
+        "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.16",
+        "pkg:nuget/Microsoft.Extensions.Configuration.Binder@10.0.16",
+        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.16",
+        "pkg:nuget/Microsoft.Extensions.Options@10.0.16",
+        "pkg:nuget/Microsoft.Extensions.Primitives@10.0.16"
       ]
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@11.0.0",
+      "ref": "pkg:nuget/Microsoft.Extensions.Options.ConfigurationExtensions@11.0.1",
       "dependsOn": [
-        "pkg:nuget/Microsoft.Extensions.Configuration.Binder@11.0.0"
+        "pkg:nuget/Microsoft.Extensions.Configuration.Binder@11.0.1"
       ]
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.15",
+      "ref": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.16",
       "dependsOn": []
     },
     {

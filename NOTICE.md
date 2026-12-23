@@ -13,20 +13,20 @@ CycloneDX SBOM is `docs/sbom.cdx.json`. A licence shipped as a file by a package
 | Package | Version | Licence | Kind | Target frameworks | Local licence text |
 |---|---:|---|---|---|---|
 | `MailKit` | `5.2.0` | MIT | `expression` | net10.0, net11.0 | - |
-| `Microsoft.Extensions.Configuration` | `10.0.15` | MIT | `expression` | net10.0 | - |
-| `Microsoft.Extensions.Configuration` | `11.0.0` | MIT | `expression` | net11.0 | - |
-| `Microsoft.Extensions.Configuration.Abstractions` | `10.0.15` | MIT | `expression` | net10.0 | - |
-| `Microsoft.Extensions.Configuration.Binder` | `10.0.15` | MIT | `expression` | net10.0 | - |
-| `Microsoft.Extensions.Configuration.Binder` | `11.0.0` | MIT | `expression` | net11.0 | - |
-| `Microsoft.Extensions.DependencyInjection.Abstractions` | `10.0.15` | MIT | `expression` | net10.0 | - |
-| `Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions` | `10.0.15` | MIT | `expression` | net10.0 | - |
-| `Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions` | `11.0.0` | MIT | `expression` | net11.0 | - |
-| `Microsoft.Extensions.Logging.Abstractions` | `10.0.15` | MIT | `expression` | net10.0 | - |
-| `Microsoft.Extensions.Logging.Abstractions` | `11.0.0` | MIT | `expression` | net11.0 | - |
-| `Microsoft.Extensions.Options` | `10.0.15` | MIT | `expression` | net10.0 | - |
-| `Microsoft.Extensions.Options.ConfigurationExtensions` | `10.0.15` | MIT | `expression` | net10.0 | - |
-| `Microsoft.Extensions.Options.ConfigurationExtensions` | `11.0.0` | MIT | `expression` | net11.0 | - |
-| `Microsoft.Extensions.Primitives` | `10.0.15` | MIT | `expression` | net10.0 | - |
+| `Microsoft.Extensions.Configuration` | `10.0.16` | MIT | `expression` | net10.0 | - |
+| `Microsoft.Extensions.Configuration` | `11.0.1` | MIT | `expression` | net11.0 | - |
+| `Microsoft.Extensions.Configuration.Abstractions` | `10.0.16` | MIT | `expression` | net10.0 | - |
+| `Microsoft.Extensions.Configuration.Binder` | `10.0.16` | MIT | `expression` | net10.0 | - |
+| `Microsoft.Extensions.Configuration.Binder` | `11.0.1` | MIT | `expression` | net11.0 | - |
+| `Microsoft.Extensions.DependencyInjection.Abstractions` | `10.0.16` | MIT | `expression` | net10.0 | - |
+| `Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions` | `10.0.16` | MIT | `expression` | net10.0 | - |
+| `Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions` | `11.0.1` | MIT | `expression` | net11.0 | - |
+| `Microsoft.Extensions.Logging.Abstractions` | `10.0.16` | MIT | `expression` | net10.0 | - |
+| `Microsoft.Extensions.Logging.Abstractions` | `11.0.1` | MIT | `expression` | net11.0 | - |
+| `Microsoft.Extensions.Options` | `10.0.16` | MIT | `expression` | net10.0 | - |
+| `Microsoft.Extensions.Options.ConfigurationExtensions` | `10.0.16` | MIT | `expression` | net10.0 | - |
+| `Microsoft.Extensions.Options.ConfigurationExtensions` | `11.0.1` | MIT | `expression` | net11.0 | - |
+| `Microsoft.Extensions.Primitives` | `10.0.16` | MIT | `expression` | net10.0 | - |
 | `MimeKit.Core` | `5.2.0` | MIT | `expression` | net10.0, net11.0 | - |
 
 ## Build and test packages
