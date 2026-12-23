@@ -4,7 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- SMTP client and MIME builder, MIT licence. -->
-    <PackageVersion Include="MailKit" Version="5.0.0" />
+    <PackageVersion Include="MailKit" Version="5.2.0" />
     <!-- The Microsoft.Extensions packages follow the target framework's .NET version. -->
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions" Version="10.0.15" Condition="'$(TargetFramework)' == 'net10.0'" />
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />

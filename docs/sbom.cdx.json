@@ -237,10 +237,10 @@
     {
       "type": "library",
       "name": "MailKit",
-      "version": "5.0.0",
+      "version": "5.2.0",
       "scope": "required",
-      "bom-ref": "pkg:nuget/MailKit@5.0.0",
-      "purl": "pkg:nuget/MailKit@5.0.0",
+      "bom-ref": "pkg:nuget/MailKit@5.2.0",
+      "purl": "pkg:nuget/MailKit@5.2.0",
       "licenses": [
         {
           "expression": "MIT"
@@ -1033,10 +1033,10 @@
     {
       "type": "library",
       "name": "MimeKit.Core",
-      "version": "5.0.0",
+      "version": "5.2.0",
       "scope": "required",
-      "bom-ref": "pkg:nuget/MimeKit.Core@5.0.0",
-      "purl": "pkg:nuget/MimeKit.Core@5.0.0",
+      "bom-ref": "pkg:nuget/MimeKit.Core@5.2.0",
+      "purl": "pkg:nuget/MimeKit.Core@5.2.0",
       "licenses": [
         {
           "expression": "MIT"
@@ -1361,7 +1361,7 @@
     {
       "ref": "pkg:nuget/LyraEuropa.Mail@1.1.0",
       "dependsOn": [
-        "pkg:nuget/MailKit@5.0.0",
+        "pkg:nuget/MailKit@5.2.0",
         "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.15",
         "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@11.0.0",
         "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.15",
@@ -1371,9 +1371,9 @@
       ]
     },
     {
-      "ref": "pkg:nuget/MailKit@5.0.0",
+      "ref": "pkg:nuget/MailKit@5.2.0",
       "dependsOn": [
-        "pkg:nuget/MimeKit.Core@5.0.0"
+        "pkg:nuget/MimeKit.Core@5.2.0"
       ]
     },
     {
@@ -1456,7 +1456,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:nuget/MimeKit.Core@5.0.0",
+      "ref": "pkg:nuget/MimeKit.Core@5.2.0",
       "dependsOn": []
     }
   ]

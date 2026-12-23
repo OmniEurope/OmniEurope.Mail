@@ -149,7 +149,7 @@
     },
     {
       "id": "MailKit",
-      "version": "5.0.0",
+      "version": "5.2.0",
       "scope": "shipped",
       "shippedFrameworks": [
         "net10.0",
@@ -751,7 +751,7 @@
     },
     {
       "id": "MimeKit.Core",
-      "version": "5.0.0",
+      "version": "5.2.0",
       "scope": "shipped",
       "shippedFrameworks": [
         "net10.0",

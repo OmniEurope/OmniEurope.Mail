@@ -12,7 +12,7 @@ CycloneDX SBOM is `docs/sbom.cdx.json`. A licence shipped as a file by a package
 
 | Package | Version | Licence | Kind | Target frameworks | Local licence text |
 |---|---:|---|---|---|---|
-| `MailKit` | `5.0.0` | MIT | `expression` | net10.0, net11.0 | - |
+| `MailKit` | `5.2.0` | MIT | `expression` | net10.0, net11.0 | - |
 | `Microsoft.Extensions.Configuration` | `10.0.15` | MIT | `expression` | net10.0 | - |
 | `Microsoft.Extensions.Configuration` | `11.0.0` | MIT | `expression` | net11.0 | - |
 | `Microsoft.Extensions.Configuration.Abstractions` | `10.0.15` | MIT | `expression` | net10.0 | - |
@@ -27,7 +27,7 @@ CycloneDX SBOM is `docs/sbom.cdx.json`. A licence shipped as a file by a package
 | `Microsoft.Extensions.Options.ConfigurationExtensions` | `10.0.15` | MIT | `expression` | net10.0 | - |
 | `Microsoft.Extensions.Options.ConfigurationExtensions` | `11.0.0` | MIT | `expression` | net11.0 | - |
 | `Microsoft.Extensions.Primitives` | `10.0.15` | MIT | `expression` | net10.0 | - |
-| `MimeKit.Core` | `5.0.0` | MIT | `expression` | net10.0, net11.0 | - |
+| `MimeKit.Core` | `5.2.0` | MIT | `expression` | net10.0, net11.0 | - |
 
 ## Build and test packages
 

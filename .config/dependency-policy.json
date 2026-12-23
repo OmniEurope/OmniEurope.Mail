@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-06",
+  "reviewedAt": "2026-12-23",
   "packages": {
     "MailKit": {
-      "version": "5.0.0",
+      "version": "5.2.0",
       "status": "latest-stable",
       "source": "https://www.nuget.org/packages/MailKit/"
     },
