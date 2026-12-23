@@ -117,13 +117,14 @@ application's secret store or an environment variable, never in a committed file
   address, a line break in a header value or attachments over the limit is refused as `InvalidMessage` before any
   connection.
 - **Batches**: `SendBatchAsync` sends several messages over one connection, in order, one result per message at
-  the same index. A refused recipient fails its own message only; when the connection itself cannot be made
-  (unreachable server, TLS, credentials) the remaining messages get that same failure without further attempts.
+  the same index. A refused recipient, even one among several, fails its whole message, which then reaches nobody, and
+  no other message; when the connection itself cannot be made (unreachable server, TLS, credentials) the remaining
+  messages get that same failure without further attempts.
 - **Retries**: a transient failure (connection refused or lost, including during the TLS handshake, timeout, 4xx reply,
   also to the authentication) is retried `MaxRetries` times with a doubling delay, reconnecting when needed; a permanent
   one (5xx reply, refused credentials, refused certificate, a server that demands authentication) is never retried, and
-  neither is a message whose end was handed to the network and whose answer was not received (`DeliveryUnknown`). Retries happen in memory: a
-  message that must survive a restart belongs in the application's own outbox.
+  neither is a message whose end was handed to the network and whose answer was not received (`DeliveryUnknown`).
+  Retries happen in memory: a message that must survive a restart belongs in the application's own outbox.
 - **Connection test**: `ISmtpConnectionTester.TestAsync()` connects, secures and authenticates without sending
   anything; `TestAsync(options)` tests settings a page has not saved yet.
 - **Health check**: `services.AddHealthChecks().AddCheck<SmtpHealthCheck>("smtp")`. Healthy when the server
