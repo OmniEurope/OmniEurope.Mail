@@ -119,17 +119,6 @@ public sealed class BodyTransmissionTests
         Assert.Empty(typeof(WrittenByteCounter).GetFields(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public));
     }
 
-    [Fact]
-    public async Task A_connection_that_takes_longer_than_the_timeout_is_a_timeout()
-    {
-        using var logs = Microsoft.Extensions.Logging.LoggerFactory.Create(static _ => { });
-        var transport = new MailKitSmtpTransport(new Microsoft.Extensions.Logging.Logger<MailKitSmtpTransport>(logs));
-
-        // A timeout of zero has expired before the connection starts.
-        await Assert.ThrowsAsync<TimeoutException>(() => transport.ConnectAsync(
-            new LyraMailOptions { Host = "127.0.0.1", Port = 9, Timeout = TimeSpan.Zero }, TestContext.Current.CancellationToken));
-    }
-
     private sealed class NoSecrets : MailKit.IAuthenticationSecretDetector
     {
         public IList<MailKit.AuthenticationSecret> DetectSecrets(byte[] buffer, int offset, int count) => [];

@@ -8,7 +8,7 @@ param(
     [Parameter(Mandatory = $true)][string[]]$UnitResults,
     # The --results-directory of each integration test run (one per target framework).
     [Parameter(Mandatory = $true)][string[]]$IntegrationResults,
-    [int]$MinimumUnitTests = 144,
+    [int]$MinimumUnitTests = 146,
     [int]$MinimumIntegrationTests = 50
 )
 
