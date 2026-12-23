@@ -136,7 +136,7 @@ application's secret store or an environment variable, never in a committed file
   footer) without theme or stylesheet.
 - **Logs**: one entry per message with the subject, the masked recipients (`s***@example.com`), the status, the
   attempts and the SMTP code. Never a body, a password, a full address or the server's reply text (which may quote an
-  address).
+  address). Control characters and line separators of a subject or an address are written as spaces.
 
 ## What it does not do
 

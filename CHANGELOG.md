@@ -58,6 +58,8 @@ What an application must check when it updates:
   description of `SmtpHealthCheck`.
 - An attachment declared `message/rfc822` that does not hold a message gives an `InvalidMessage` result instead of a
   `FormatException` that interrupted the batch.
+- A line break or another control character of a subject, a recipient or a tested host name no longer starts a new
+  line in the logs.
 
 ## [1.0.0]
 
