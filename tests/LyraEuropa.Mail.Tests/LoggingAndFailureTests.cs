@@ -91,6 +91,12 @@ public sealed class LoggingAndFailureTests
         Assert.Equal(expected, LyraMailLog.Mask(address));
 
     [Theory]
+    [InlineData(null, null)]
+    [InlineData("Disk almost full: caf\u00e9", "Disk almost full: caf\u00e9")]
+    [InlineData("a\r\nb\tc\u2028d\u2029e", "a  b c d e")]
+    public void A_text_is_written_on_one_line(string? text, string? expected) => Assert.Equal(expected, LyraMailLog.OneLine(text));
+
+    [Theory]
     [MemberData(nameof(ConnectFailures))]
     public void Connection_failures_are_classified(Exception exception, EmailSendStatus status, bool transient)
     {
