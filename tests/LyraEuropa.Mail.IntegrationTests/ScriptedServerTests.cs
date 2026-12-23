@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
@@ -225,6 +226,21 @@ public sealed class ScriptedServerTests
         Assert.Contains("private.person", test.Detail, StringComparison.Ordinal);
         Assert.Equal((HealthStatus.Unhealthy, "SMTP connection test failed: ConnectionFailed."), (health.Status, health.Description));
         Assert.DoesNotContain("private.person", logs.AllText, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task A_silent_server_is_given_up_after_the_configured_timeout()
+    {
+        await using var server = new ScriptedSmtpServer(script: line => line.StartsWith("EHLO", StringComparison.Ordinal) ? ScriptedReply.Silence : null);
+        var (provider, _) = Services(server, userName: null, options => options.Timeout = TimeSpan.FromSeconds(1));
+        await using var _ = provider;
+        var clock = Stopwatch.StartNew();
+
+        var result = await provider.GetRequiredService<IEmailSender>().SendAsync(Message("Alert"), Ct);
+
+        Assert.Equal((EmailSendStatus.TimedOut, 1), (result.Status, result.Attempts));
+        // Far under the two minutes MailKit allows each operation when the setting does not reach it.
+        Assert.InRange(clock.Elapsed, TimeSpan.Zero, TimeSpan.FromSeconds(30));
     }
 
     private static void Retrying(LyraMailOptions options)
