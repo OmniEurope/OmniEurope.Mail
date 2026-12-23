@@ -2,6 +2,45 @@
 
 Notable changes to this project are documented here, following the Keep a Changelog format.
 
+## [Unreleased]
+
+## [1.1.0]
+
+### Added
+
+- `EmailSendStatus.DeliveryUnknown`: the end of the message was handed to the network but the server's answer was not
+  received, so the server may have accepted the message.
+- `EmailSendCanceledException`, an `OperationCanceledException` whose `Results` holds the outcome of the messages
+  processed before a send or a batch was cancelled.
+
+### Changed
+
+What an application must check when it updates:
+
+- A `switch` over `EmailSendStatus` with a default (`_`) arm compiles without a warning and treats `DeliveryUnknown`
+  like any other failure: give it its own arm. An application that resends every message that is not `Sent` must not
+  resend this one automatically.
+- A cancellation that arrives once the end of the message is handed to the network returns a result (`DeliveryUnknown`,
+  or the server's answer when it was received first) instead of throwing. In a batch, the exception that stops the next
+  message carries that result.
+- A cancelled send throws `EmailSendCanceledException`. `catch (OperationCanceledException)` still matches it, but
+  `catch (TaskCanceledException)` no longer matches a cancellation during the delay before a retry.
+- A cancellation that arrives while the end of the message is being written takes effect once that write finishes, at
+  most `Timeout` later: stopping it halfway would not tell whether the message left.
+- Messages are always sent with `DATA`; `BDAT` is not used even when the server offers `BINARYMIME` and `CHUNKING`.
+
+### Fixed
+
+- A message is no longer retried when its end was handed to the network and the answer is lost, so it can no longer be
+  delivered several times and then reported as failed. An interruption before that point, when the server cannot have
+  accepted the message, is still retried.
+- A server that answers 530 (authentication required) to `MAIL FROM` or `RCPT TO` gives an `AuthenticationFailed`
+  result instead of an exception that lost the results of the batch. The next messages of the batch are still tried:
+  the connection works, and a server may demand authentication for one sender or recipient only.
+- A connection cut or a timeout during the TLS handshake is retried as `ConnectionFailed` or `TimedOut`; `TlsFailed`
+  stays for a refused certificate or negotiation. A cancellation during the handshake is reported as a cancellation.
+- A temporary (4xx) refusal of the authentication is retried.
+
 ## [1.0.0]
 
 Formerly OmniEurope.Mail. The package is renamed LyraEuropa.Mail and its version restarts at 1.0.0.

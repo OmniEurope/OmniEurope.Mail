@@ -1,12 +1,14 @@
 ctor public LyraEuropa.Mail.EmailAddress(System.String Address, System.String? DisplayName = null)
 ctor public LyraEuropa.Mail.EmailAttachment(System.String FileName, System.String ContentType, System.ReadOnlyMemory<System.Byte> Content)
 ctor public LyraEuropa.Mail.EmailMessage()
+ctor public LyraEuropa.Mail.EmailSendCanceledException(System.Collections.Generic.IReadOnlyList<LyraEuropa.Mail.EmailSendResult> results, System.Threading.CancellationToken cancellationToken, System.Exception? innerException = null)
 ctor public LyraEuropa.Mail.EmailSendResult(LyraEuropa.Mail.EmailSendStatus Status, System.String? Detail, System.Int32 Attempts, System.Int32? SmtpStatusCode = null)
 ctor public LyraEuropa.Mail.LyraMailOptions()
 ctor public LyraEuropa.Mail.SmtpConnectionResult(LyraEuropa.Mail.SmtpConnectionStatus Status, System.String? Detail)
 ctor public LyraEuropa.Mail.SmtpHealthCheck(LyraEuropa.Mail.ISmtpConnectionTester tester)
 field public static LyraEuropa.Mail.EmailSendStatus.AuthenticationFailed : LyraEuropa.Mail.EmailSendStatus const = 6
 field public static LyraEuropa.Mail.EmailSendStatus.ConnectionFailed : LyraEuropa.Mail.EmailSendStatus const = 3
+field public static LyraEuropa.Mail.EmailSendStatus.DeliveryUnknown : LyraEuropa.Mail.EmailSendStatus const = 10
 field public static LyraEuropa.Mail.EmailSendStatus.InvalidMessage : LyraEuropa.Mail.EmailSendStatus const = 2
 field public static LyraEuropa.Mail.EmailSendStatus.MessageRejected : LyraEuropa.Mail.EmailSendStatus const = 9
 field public static LyraEuropa.Mail.EmailSendStatus.NotConfigured : LyraEuropa.Mail.EmailSendStatus const = 1
@@ -80,6 +82,7 @@ property public LyraEuropa.Mail.EmailMessage.HtmlBody : System.String? {get(publ
 property public LyraEuropa.Mail.EmailMessage.ReplyTo : System.Collections.Generic.IReadOnlyList<LyraEuropa.Mail.EmailAddress> {get(public);init(public)}
 property public LyraEuropa.Mail.EmailMessage.TextBody : System.String? {get(public);init(public)}
 property public LyraEuropa.Mail.EmailMessage.To : System.Collections.Generic.IReadOnlyList<LyraEuropa.Mail.EmailAddress> {get(public);init(public)}
+property public LyraEuropa.Mail.EmailSendCanceledException.Results : System.Collections.Generic.IReadOnlyList<LyraEuropa.Mail.EmailSendResult> {get(public)}
 property public LyraEuropa.Mail.EmailSendResult.Attempts : System.Int32 {get(public);init(public)}
 property public LyraEuropa.Mail.EmailSendResult.Detail : System.String? {get(public);init(public)}
 property public LyraEuropa.Mail.EmailSendResult.IsSuccess : System.Boolean {get(public)}
@@ -108,6 +111,7 @@ type public LyraEuropa.Mail.EmailAddress [class, sealed] : System.IEquatable<Lyr
 type public LyraEuropa.Mail.EmailAttachment [class, sealed] : System.IEquatable<LyraEuropa.Mail.EmailAttachment>
 type public LyraEuropa.Mail.EmailHtmlLayout [static-class, static]
 type public LyraEuropa.Mail.EmailMessage [class, sealed]
+type public LyraEuropa.Mail.EmailSendCanceledException [class, sealed] : System.OperationCanceledException, System.Runtime.Serialization.ISerializable
 type public LyraEuropa.Mail.EmailSendResult [class, sealed] : System.IEquatable<LyraEuropa.Mail.EmailSendResult>
 type public LyraEuropa.Mail.EmailSendStatus [enum, sealed] : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable, System.Int32
 type public LyraEuropa.Mail.EmailTemplate [static-class, static]

@@ -13,6 +13,9 @@ internal sealed class FakeTransport : ISmtpTransport
 
     public int Connections { get; private set; }
 
+    /// <summary>When true, every send writes the whole message before its scripted outcome.</summary>
+    public bool WritesWholeMessage { get; init; }
+
     public List<MimeMessage> Sent { get; } = [];
 
     public List<FakeSession> Sessions { get; } = [];
@@ -56,9 +59,15 @@ internal sealed class FakeTransport : ISmtpTransport
         return Task.FromResult<ISmtpSession>(session);
     }
 
-    internal Task Send(FakeSession session, MimeMessage message, CancellationToken cancellationToken)
+    internal Task Send(FakeSession session, MimeMessage message, BodyTransmission transmission)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        transmission.Token.ThrowIfCancellationRequested();
+        if (WritesWholeMessage)
+        {
+            transmission.Expect(1);
+            transmission.Report(1, 1);
+        }
+
         if (_sendOutcomes.TryDequeue(out var failure) && failure is not null)
         {
             if (failure is IOException)
@@ -81,7 +90,7 @@ internal sealed class FakeSession(FakeTransport transport) : ISmtpSession
 
     public bool Disposed { get; private set; }
 
-    public Task SendAsync(MimeMessage message, CancellationToken cancellationToken) => transport.Send(this, message, cancellationToken);
+    public Task SendAsync(MimeMessage message, BodyTransmission transmission) => transport.Send(this, message, transmission);
 
     public ValueTask DisposeAsync()
     {
