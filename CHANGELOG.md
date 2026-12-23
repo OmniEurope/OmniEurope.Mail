@@ -28,6 +28,11 @@ What an application must check when it updates:
 - A cancellation that arrives while the end of the message is being written takes effect once that write finishes, at
   most `Timeout` later: stopping it halfway would not tell whether the message left.
 - Messages are always sent with `DATA`; `BDAT` is not used even when the server offers `BINARYMIME` and `CHUNKING`.
+- `SmtpHealthCheck` reports an application without SMTP settings `Healthy`, no longer `Degraded`, so .NET no longer
+  logs a warning at every probe. A monitor that needs to know that mail is off reads the `status` data, which says
+  `NotConfigured`.
+- The description of a failed `SmtpHealthCheck` names the status only. The reason stays available from
+  `ISmtpConnectionTester`.
 - The package requires the Microsoft.Extensions 10.0.16 packages on `net10.0` and 11.0.1 on `net11.0`.
 - The package requires MailKit 5.2.0 and MimeKit 5.2.0. An application that pins an older version must raise it, and
   one that uses MimeKit itself should read the compatibility notes of MimeKit 5.1.
@@ -49,6 +54,8 @@ What an application must check when it updates:
 - A connection cut or a timeout during the TLS handshake is retried as `ConnectionFailed` or `TimedOut`; `TlsFailed`
   stays for a refused certificate or negotiation. A cancellation during the handshake is reported as a cancellation.
 - A temporary (4xx) refusal of the authentication is retried.
+- The server's reply, which may quote an address or an account name, no longer reaches the logs through the
+  description of `SmtpHealthCheck`.
 
 ## [1.0.0]
 

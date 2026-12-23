@@ -563,6 +563,75 @@
     },
     {
       "type": "library",
+      "name": "Microsoft.Extensions.Diagnostics.Abstractions",
+      "version": "10.0.16",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.Abstractions@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.Diagnostics.Abstractions@10.0.16",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lyraeuropa-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Diagnostics.HealthChecks",
+      "version": "10.0.16",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks@10.0.16",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lyraeuropa-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Diagnostics.HealthChecks",
+      "version": "11.0.1",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks@11.0.1",
+      "purl": "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks@11.0.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lyraeuropa-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
       "version": "10.0.16",
       "scope": "required",
@@ -634,7 +703,30 @@
         },
         {
           "name": "lyraeuropa-mail:lock-files",
-          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
+          "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.FileProviders.Abstractions",
+      "version": "10.0.16",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.FileProviders.Abstractions@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.FileProviders.Abstractions@10.0.16",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lyraeuropa-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },
@@ -681,6 +773,29 @@
         {
           "name": "lyraeuropa-mail:lock-files",
           "value": "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json;tests/LyraEuropa.Mail.Tests/packages.lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Extensions.Hosting.Abstractions",
+      "version": "10.0.16",
+      "scope": "excluded",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Hosting.Abstractions@10.0.16",
+      "purl": "pkg:nuget/Microsoft.Extensions.Hosting.Abstractions@10.0.16",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lyraeuropa-mail:license-kind",
+          "value": "expression"
+        },
+        {
+          "name": "lyraeuropa-mail:lock-files",
+          "value": "tests/LyraEuropa.Mail.Tests/packages.lock.json"
         }
       ]
     },

@@ -31,5 +31,5 @@ CycloneDX SBOM is `docs/sbom.cdx.json`. A licence shipped as a file by a package
 
 ## Build and test packages
 
-The tests and the development tools use 39 further packages. They are not part of the
+The tests and the development tools use 44 further packages. They are not part of the
 published package and are listed with the scope `development` in `docs/third-party-packages.json`.

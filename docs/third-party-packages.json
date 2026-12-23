@@ -398,6 +398,54 @@
       ]
     },
     {
+      "id": "Microsoft.Extensions.Diagnostics.Abstractions",
+      "version": "10.0.16",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Diagnostics.HealthChecks",
+      "version": "10.0.16",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Diagnostics.HealthChecks",
+      "version": "11.0.1",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
       "id": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
       "version": "10.0.16",
       "scope": "shipped",
@@ -452,7 +500,22 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.FileProviders.Abstractions",
+      "version": "10.0.16",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
         "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
@@ -487,6 +550,22 @@
       },
       "lockFiles": [
         "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Hosting.Abstractions",
+      "version": "10.0.16",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
         "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },

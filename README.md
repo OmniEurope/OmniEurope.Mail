@@ -127,7 +127,9 @@ application's secret store or an environment variable, never in a committed file
 - **Connection test**: `ISmtpConnectionTester.TestAsync()` connects, secures and authenticates without sending
   anything; `TestAsync(options)` tests settings a page has not saved yet.
 - **Health check**: `services.AddHealthChecks().AddCheck<SmtpHealthCheck>("smtp")`. Healthy when the server
-  answers and accepts the credentials, degraded without settings, the registration's failure status otherwise.
+  answers and accepts the credentials, and also without settings (its `status` data then says `NotConfigured`): an
+  application that runs without mail is not a failing one. Any failure takes the registration's failure status, and the
+  description names the status without the server's reply, which `ISmtpConnectionTester` gives.
 - **Templates**: `EmailTemplate.Fill` and `EmailTemplate.FillHtml` replace `{{Field}}` with its value, HTML-encoded
   in the HTML form; a field without a value is an error, never an empty string.
 - **Layout**: `EmailHtmlLayout.Wrap(title, bodyHtml, footerHtml)` gives a minimal HTML document (header, body,
