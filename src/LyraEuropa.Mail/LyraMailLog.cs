@@ -23,6 +23,9 @@ internal static partial class LyraMailLog
     [LoggerMessage(EventId = 5, Level = LogLevel.Warning, Message = "SMTP connection test failed ({Status}) for {Host}:{Port}.")]
     public static partial void TestFailed(ILogger logger, SmtpConnectionStatus status, string? host, int port);
 
+    [LoggerMessage(EventId = 6, Level = LogLevel.Warning, Message = "Email delivery unknown: \"{Subject}\" to {Recipients} after {Attempts} attempt(s), not retried.")]
+    public static partial void DeliveryUnknown(ILogger logger, string subject, string recipients, int attempts);
+
     /// <summary><c>someone@example.com</c> becomes <c>s***@example.com</c>; a value without a domain becomes <c>***</c>.</summary>
     public static string Mask(string address)
     {

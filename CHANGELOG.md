@@ -2,6 +2,25 @@
 
 Notable changes to this project are documented here, following the Keep a Changelog format.
 
+## [Unreleased]
+
+### Added
+
+- `EmailSendStatus.DeliveryUnknown`: the message was entirely transmitted but the server's answer never arrived. An
+  application that handles every status, or resends every failed message, must treat this one apart.
+- `EmailSendCanceledException`, an `OperationCanceledException` whose `Results` holds the outcome of the messages
+  processed before a send or a batch was cancelled.
+
+### Fixed
+
+- A message entirely transmitted is no longer retried when the answer is lost, so it can no longer be delivered several
+  times and then reported as failed.
+- A server that answers 530 (authentication required) to `MAIL FROM` or `RCPT TO` gives an `AuthenticationFailed`
+  result instead of an exception that lost the results of the batch.
+- A connection cut or a timeout during the TLS handshake is retried as `ConnectionFailed` or `TimedOut`; `TlsFailed`
+  stays for a refused certificate or negotiation. A cancellation during the handshake is reported as a cancellation.
+- A temporary (4xx) refusal of the authentication is retried.
+
 ## [1.0.0]
 
 Formerly OmniEurope.Mail. The package is renamed LyraEuropa.Mail and its version restarts at 1.0.0.

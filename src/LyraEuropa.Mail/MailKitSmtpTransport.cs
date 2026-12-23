@@ -32,6 +32,8 @@ internal sealed class MailKitSmtpTransport(ILogger<MailKitSmtpTransport> logger)
         catch
         {
             client.Dispose();
+            // MailKit reports a cancellation of the caller during the TLS handshake as a handshake failure.
+            cancellationToken.ThrowIfCancellationRequested();
             throw;
         }
     }

@@ -234,6 +234,61 @@ public sealed class SmtpEmailSenderTests
         Assert.All(transport.Sessions, s => Assert.True(s.Disposed));
     }
 
+    [Theory]
+    [MemberData(nameof(UnansweredFailures))]
+    public async Task Once_the_message_is_transmitted_a_missing_answer_is_never_retried(Exception failure)
+    {
+        var transport = new FakeTransport { WritesWholeMessage = true }.ScriptSends(failure);
+        var time = new ImmediateTimeProvider();
+        var logs = new CapturingLoggerProvider();
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured(), logs, time);
+
+        var results = await sender.SendBatchAsync([SenderFactory.Message("1"), SenderFactory.Message("2")], Ct);
+
+        Assert.Equal(
+            new EmailSendResult(EmailSendStatus.DeliveryUnknown, SmtpFailure.UnknownDeliveryDetail + failure.Message, 1), results[0]);
+        Assert.Equal(new EmailSendResult(EmailSendStatus.Sent, null, 1), results[1]);
+        Assert.Empty(time.Delays);
+        Assert.Equal(2, transport.Connections);
+        Assert.Contains(logs.Entries, e => e.EventId == 6 && e.Level == LogLevel.Warning);
+        Assert.DoesNotContain(logs.Entries, e => e.EventId == 2);
+    }
+
+    public static TheoryData<Exception> UnansweredFailures() => new()
+    {
+        new IOException("connection reset"),
+        new TimeoutException("timed out"),
+        new OperationCanceledException("MailKit timeout"),
+        new SmtpProtocolException("unexpectedly disconnected"),
+        new System.Net.Sockets.SocketException((int)System.Net.Sockets.SocketError.ConnectionReset),
+        new MailKit.ServiceNotConnectedException("closed"),
+    };
+
+    [Fact]
+    public async Task A_temporary_refusal_of_a_transmitted_message_is_retried()
+    {
+        var transport = new FakeTransport { WritesWholeMessage = true }
+            .ScriptSends(new SmtpCommandException(SmtpErrorCode.MessageNotAccepted, SmtpStatusCode.ErrorInProcessing, "451 Try again"));
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+
+        var result = await sender.SendAsync(SenderFactory.Message(), Ct);
+
+        Assert.Equal(new EmailSendResult(EmailSendStatus.Sent, null, 2), result);
+    }
+
+    [Fact]
+    public void A_message_is_transmitted_only_once_every_byte_of_its_size_is_written()
+    {
+        var transmission = new BodyTransmission();
+
+        transmission.Report(100);
+        transmission.Report(99, 100);
+        Assert.False(transmission.Completed);
+
+        transmission.Report(100, 100);
+        Assert.True(transmission.Completed);
+    }
+
     [Fact]
     public async Task With_no_retry_allowed_a_transient_failure_is_reported_at_once()
     {

@@ -35,7 +35,16 @@ internal sealed class SmtpEmailSender(
         {
             for (var i = 0; i < messages.Count; i++)
             {
-                results[i] = await SendOneAsync(batch, settings, messages[i], cancellationToken).ConfigureAwait(false);
+                try
+                {
+                    results[i] = await SendOneAsync(batch, settings, messages[i], cancellationToken).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException exception) when (cancellationToken.IsCancellationRequested)
+                {
+                    // The messages already processed keep their results: the caller must know which ones were sent.
+                    throw new EmailSendCanceledException(results[..i], cancellationToken, exception);
+                }
+
                 Log(messages[i], results[i]);
             }
         }
@@ -108,6 +117,10 @@ internal sealed class SmtpEmailSender(
         if (result.IsSuccess)
         {
             LyraMailLog.Sent(logger, message.Subject, recipients, result.Attempts);
+        }
+        else if (result.Status == EmailSendStatus.DeliveryUnknown)
+        {
+            LyraMailLog.DeliveryUnknown(logger, message.Subject, recipients, result.Attempts);
         }
         else
         {

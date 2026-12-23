@@ -10,8 +10,8 @@ internal sealed class MailKitSmtpSession(SmtpClient client, ILogger logger) : IS
 {
     public bool IsConnected => client.IsConnected;
 
-    public async Task SendAsync(MimeMessage message, CancellationToken cancellationToken) =>
-        await client.SendAsync(message, cancellationToken).ConfigureAwait(false);
+    public async Task SendAsync(MimeMessage message, ITransferProgress progress, CancellationToken cancellationToken) =>
+        await client.SendAsync(message, cancellationToken, progress).ConfigureAwait(false);
 
     public async ValueTask DisposeAsync()
     {

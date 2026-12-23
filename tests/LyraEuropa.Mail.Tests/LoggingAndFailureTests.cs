@@ -78,6 +78,11 @@ public sealed class LoggingAndFailureTests
     {
         { new AuthenticationException("no"), EmailSendStatus.AuthenticationFailed, false },
         { new SslHandshakeException("no"), EmailSendStatus.TlsFailed, false },
+        { new SslHandshakeException("refused", new System.Security.Authentication.AuthenticationException("certificate")), EmailSendStatus.TlsFailed, false },
+        { new SslHandshakeException("cut", new IOException("unexpected EOF")), EmailSendStatus.ConnectionFailed, true },
+        { new SslHandshakeException("slow", new TimeoutException("slow")), EmailSendStatus.TimedOut, true },
+        { new AuthenticationException("454", new SmtpCommandException(SmtpErrorCode.UnexpectedStatusCode, SmtpStatusCode.TemporaryAuthenticationFailure, "454 later")), EmailSendStatus.AuthenticationFailed, true },
+        { new AuthenticationException("535", new SmtpCommandException(SmtpErrorCode.UnexpectedStatusCode, SmtpStatusCode.AuthenticationInvalidCredentials, "535 no")), EmailSendStatus.AuthenticationFailed, false },
         { new NotSupportedException("The SMTP server does not support the STARTTLS extension."), EmailSendStatus.TlsFailed, false },
         { new SmtpCommandException(SmtpErrorCode.UnexpectedStatusCode, SmtpStatusCode.ServiceNotAvailable, "421 busy"), EmailSendStatus.ConnectionFailed, true },
         { new SmtpCommandException(SmtpErrorCode.UnexpectedStatusCode, SmtpStatusCode.TransactionFailed, "554 go away"), EmailSendStatus.ConnectionFailed, false },
@@ -102,6 +107,14 @@ public sealed class LoggingAndFailureTests
         Assert.Null(SmtpFailure.FromSend(new OperationCanceledException(cancelled.Token), cancelled.Token));
         Assert.Null(SmtpFailure.FromConnect(new ArgumentException("bug"), CancellationToken.None));
         Assert.Null(SmtpFailure.FromSend(new NotSupportedException("bug"), CancellationToken.None));
+    }
+
+    [Fact]
+    public void A_server_that_demands_authentication_during_a_send_is_a_permanent_authentication_failure()
+    {
+        var failure = Assert.NotNull(SmtpFailure.FromSend(new ServiceNotAuthenticatedException("530 Authentication required"), CancellationToken.None));
+
+        Assert.Equal((EmailSendStatus.AuthenticationFailed, false, (int?)530), (failure.Status, failure.Transient, failure.SmtpStatusCode));
     }
 
     [Fact]
