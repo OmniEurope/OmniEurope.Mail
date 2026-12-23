@@ -10,5 +10,8 @@
     <!-- Every project commits its packages.lock.json; CI restores in locked mode, so a dependency change
          without an updated lock file fails. -->
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- The SDK adds its own library-packs folder to every restore. Its copy of a package can carry the version of the
+         one on nuget.org with other bytes, which a restore checked against the lock files refuses (NU1403). -->
+    <DisableImplicitLibraryPacksFolder>true</DisableImplicitLibraryPacksFolder>
   </PropertyGroup>
 </Project>
