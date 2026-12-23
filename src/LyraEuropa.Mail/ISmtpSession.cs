@@ -1,4 +1,3 @@
-using MailKit;
 using MimeKit;
 
 namespace LyraEuropa.Mail;
@@ -9,6 +8,9 @@ internal interface ISmtpSession : IAsyncDisposable
     /// <summary>False once the connection is lost.</summary>
     bool IsConnected { get; }
 
-    /// <summary>Sends one message over the session, reporting to <paramref name="progress"/> what is written of it.</summary>
-    Task SendAsync(MimeMessage message, ITransferProgress progress, CancellationToken cancellationToken);
+    /// <summary>
+    /// Sends one message over the session, under the token of <paramref name="transmission"/>, which learns when the end
+    /// of the message is handed to the network.
+    /// </summary>
+    Task SendAsync(MimeMessage message, BodyTransmission transmission);
 }

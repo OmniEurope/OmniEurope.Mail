@@ -1,5 +1,4 @@
 using System.Collections.Concurrent;
-using MailKit;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using MimeKit;
@@ -60,12 +59,13 @@ internal sealed class FakeTransport : ISmtpTransport
         return Task.FromResult<ISmtpSession>(session);
     }
 
-    internal Task Send(FakeSession session, MimeMessage message, ITransferProgress progress, CancellationToken cancellationToken)
+    internal Task Send(FakeSession session, MimeMessage message, BodyTransmission transmission)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        transmission.Token.ThrowIfCancellationRequested();
         if (WritesWholeMessage)
         {
-            progress.Report(1, 1);
+            transmission.Expect(1);
+            transmission.Report(1, 1);
         }
 
         if (_sendOutcomes.TryDequeue(out var failure) && failure is not null)
@@ -90,8 +90,7 @@ internal sealed class FakeSession(FakeTransport transport) : ISmtpSession
 
     public bool Disposed { get; private set; }
 
-    public Task SendAsync(MimeMessage message, ITransferProgress progress, CancellationToken cancellationToken) =>
-        transport.Send(this, message, progress, cancellationToken);
+    public Task SendAsync(MimeMessage message, BodyTransmission transmission) => transport.Send(this, message, transmission);
 
     public ValueTask DisposeAsync()
     {

@@ -6,9 +6,9 @@
     "component": {
       "type": "library",
       "name": "LyraEuropa.Mail",
-      "version": "1.0.0",
-      "bom-ref": "pkg:nuget/LyraEuropa.Mail@1.0.0",
-      "purl": "pkg:nuget/LyraEuropa.Mail@1.0.0",
+      "version": "1.1.0",
+      "bom-ref": "pkg:nuget/LyraEuropa.Mail@1.1.0",
+      "purl": "pkg:nuget/LyraEuropa.Mail@1.1.0",
       "licenses": [
         {
           "expression": "EUPL-1.2"
@@ -1359,7 +1359,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:nuget/LyraEuropa.Mail@1.0.0",
+      "ref": "pkg:nuget/LyraEuropa.Mail@1.1.0",
       "dependsOn": [
         "pkg:nuget/MailKit@5.0.0",
         "pkg:nuget/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions@10.0.15",

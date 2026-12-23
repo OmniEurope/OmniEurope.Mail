@@ -34,9 +34,10 @@ public enum EmailSendStatus
     MessageRejected,
 
     /// <summary>
-    /// The message was entirely transmitted but the server's answer never arrived (timeout, lost connection,
-    /// cancellation): the server may or may not have accepted it. It is never retried automatically, and sending it
-    /// again can deliver it twice.
+    /// The end of the message was handed to the network but the server's answer was not received (timeout, lost
+    /// connection, cancellation): the server may or may not have accepted the message, or even received it. The package
+    /// never retries it, and sending it again can deliver it twice. An interruption before that point has another status,
+    /// or is a cancellation: the server cannot have accepted the message.
     /// </summary>
     DeliveryUnknown,
 }

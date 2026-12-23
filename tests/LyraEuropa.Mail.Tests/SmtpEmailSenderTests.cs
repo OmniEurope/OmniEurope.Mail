@@ -236,7 +236,7 @@ public sealed class SmtpEmailSenderTests
 
     [Theory]
     [MemberData(nameof(UnansweredFailures))]
-    public async Task Once_the_message_is_transmitted_a_missing_answer_is_never_retried(Exception failure)
+    public async Task Once_the_end_of_the_message_is_handed_over_a_missing_answer_is_never_retried(Exception failure)
     {
         var transport = new FakeTransport { WritesWholeMessage = true }.ScriptSends(failure);
         var time = new ImmediateTimeProvider();
@@ -274,19 +274,6 @@ public sealed class SmtpEmailSenderTests
         var result = await sender.SendAsync(SenderFactory.Message(), Ct);
 
         Assert.Equal(new EmailSendResult(EmailSendStatus.Sent, null, 2), result);
-    }
-
-    [Fact]
-    public void A_message_is_transmitted_only_once_every_byte_of_its_size_is_written()
-    {
-        var transmission = new BodyTransmission();
-
-        transmission.Report(100);
-        transmission.Report(99, 100);
-        Assert.False(transmission.Completed);
-
-        transmission.Report(100, 100);
-        Assert.True(transmission.Completed);
     }
 
     [Fact]

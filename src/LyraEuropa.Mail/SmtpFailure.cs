@@ -15,7 +15,7 @@ internal readonly record struct SmtpFailure(EmailSendStatus Status, string Detai
 {
     /// <summary>Start of the detail of an <see cref="EmailSendStatus.DeliveryUnknown"/> result.</summary>
     public const string UnknownDeliveryDetail =
-        "The message was entirely transmitted but the server's answer never arrived: it may have been delivered. ";
+        "The end of the message was handed to the network but the server's answer was not received: it may have been delivered. ";
 
     /// <summary>The failure happened while connecting (network, TLS or authentication), not while a message was sent.</summary>
     public bool AtConnect { get; init; }
@@ -43,16 +43,18 @@ internal readonly record struct SmtpFailure(EmailSendStatus Status, string Detai
     public static SmtpFailure? FromSend(Exception exception, CancellationToken cancellationToken) => exception switch
     {
         SmtpCommandException command => new(StatusOf(command), exception.Message, IsTemporary(command), ConnectionLevel: false, (int)command.StatusCode),
-        // MailKit raises this one, and no SmtpCommandException, for a 530 reply to MAIL FROM or RCPT TO.
+        // MailKit raises this one, and no SmtpCommandException, for a 530 reply to MAIL FROM or RCPT TO. It is neither
+        // connection level nor a reason to stop the batch: the connection still works, and a server may demand
+        // authentication for one sender or recipient (relaying) and accept the next message.
         ServiceNotAuthenticatedException => new(
             EmailSendStatus.AuthenticationFailed, exception.Message, Transient: false, ConnectionLevel: false, (int)MailKit.Net.Smtp.SmtpStatusCode.AuthenticationRequired),
         _ => FromNetwork(exception, cancellationToken),
     };
 
     /// <summary>
-    /// Classifies a failure raised once the whole message was transmitted, when it means that the server's answer never
-    /// arrived, a cancellation included: the message may have been accepted, so it is never retried. <c>null</c> for any
-    /// other exception, an explicit reply of the server among them.
+    /// Classifies a failure raised once the end of the message was handed to the network, when it means that the server's
+    /// answer was not received, a cancellation included: the message may have been accepted, so it is never retried.
+    /// <c>null</c> for any other exception, an explicit reply of the server among them.
     /// </summary>
     public static SmtpFailure? Unanswered(Exception exception) =>
         exception is OperationCanceledException or TimeoutException or SocketException or IOException or SmtpProtocolException or ServiceNotConnectedException

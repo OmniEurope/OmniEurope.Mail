@@ -1,16 +1,21 @@
 using System.Collections.Concurrent;
 using System.Net;
+using System.Net.NetworkInformation;
+using System.Net.Security;
 using System.Net.Sockets;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
 namespace LyraEuropa.Mail.IntegrationTests;
 
-/// <summary>What the scripted server does instead of its default reply: send a line, stay silent or cut the connection.</summary>
-internal sealed record ScriptedReply(string? Text, bool Close = false)
+/// <summary>What the scripted server does instead of its default reply: send a line, stay silent, close the connection or reset it.</summary>
+internal sealed record ScriptedReply(string? Text, bool Close = false, bool Abort = false)
 {
     public static ScriptedReply Silence { get; } = new(Text: null);
 
     public static ScriptedReply Cut { get; } = new(Text: null, Close: true);
+
+    public static ScriptedReply Reset { get; } = new(Text: null, Close: true, Abort: true);
 }
 
 /// <summary>
@@ -27,9 +32,10 @@ internal sealed class ScriptedSmtpServer : IAsyncDisposable
 
     private readonly TcpListener _listener = new(IPAddress.Loopback, 0);
     private readonly CancellationTokenSource _stop = new();
-    private readonly ConcurrentBag<Task> _connections = [];
+    private readonly ConcurrentQueue<(TcpClient Client, Task Serving)> _connections = new();
     private readonly bool _resetOnQuit;
     private readonly bool _clientSpeaksFirst;
+    private readonly X509Certificate2? _certificate;
     private readonly Func<string, ScriptedReply?> _script;
     private readonly Task _accepting;
     private int _connectionCount;
@@ -41,10 +47,12 @@ internal sealed class ScriptedSmtpServer : IAsyncDisposable
     /// TLS from the first byte: the script is asked for <see cref="Connected"/> once the client has sent its first bytes,
     /// and only a silence or a cut can follow.
     /// </param>
-    public ScriptedSmtpServer(bool resetOnQuit = false, Func<string, ScriptedReply?>? script = null, bool clientSpeaksFirst = false)
+    /// <param name="certificate">Speak TLS from the first byte with this certificate, then follow the script.</param>
+    public ScriptedSmtpServer(bool resetOnQuit = false, Func<string, ScriptedReply?>? script = null, bool clientSpeaksFirst = false, X509Certificate2? certificate = null)
     {
         _resetOnQuit = resetOnQuit;
         _clientSpeaksFirst = clientSpeaksFirst;
+        _certificate = certificate;
         _script = script ?? (static _ => null);
         _listener.Start();
         Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
@@ -65,14 +73,40 @@ internal sealed class ScriptedSmtpServer : IAsyncDisposable
     /// <summary>How many whole messages were received, up to their end-of-data line.</summary>
     public int Messages => Volatile.Read(ref _messages);
 
+    /// <summary>Stops the server and waits for its connections to end; a second call does nothing.</summary>
     public async ValueTask DisposeAsync()
     {
+        if (_accepting.IsCompleted)
+        {
+            return;
+        }
+
         await _stop.CancelAsync();
         _listener.Stop();
         await _accepting;
-        await Task.WhenAll(_connections);
+        await Task.WhenAll(_connections.Select(connection => connection.Serving));
         _stop.Dispose();
     }
+
+    /// <summary>
+    /// Resets the latest connection, whatever the client is doing, and returns once the client's side of it is gone too:
+    /// from then on the client's next network operation fails.
+    /// </summary>
+    public async Task ResetLatestConnectionAsync(CancellationToken cancellationToken)
+    {
+        var (client, serving) = _connections.Last();
+        var clientSide = client.Client.RemoteEndPoint!;
+        Abort(client);
+        await serving;
+        while (IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpConnections().Any(connection =>
+            connection.LocalEndPoint.Port == ((IPEndPoint)clientSide).Port && connection.RemoteEndPoint.Port == Port))
+        {
+            await Task.Delay(5, cancellationToken);
+        }
+    }
+
+    /// <summary>Closes with a TCP reset: a zero timeout on the socket itself, since TcpClient first ends the stream politely.</summary>
+    private static void Abort(TcpClient client) => client.Client.Close(0);
 
     private async Task AcceptAsync(CancellationToken cancellationToken)
     {
@@ -90,7 +124,7 @@ internal sealed class ScriptedSmtpServer : IAsyncDisposable
             }
 
             Interlocked.Increment(ref _connectionCount);
-            _connections.Add(ServeAsync(client, cancellationToken));
+            _connections.Enqueue((client, ServeAsync(client, cancellationToken)));
         }
     }
 
@@ -111,7 +145,14 @@ internal sealed class ScriptedSmtpServer : IAsyncDisposable
 
     private async Task ConverseAsync(TcpClient client, CancellationToken cancellationToken)
     {
-        var stream = client.GetStream();
+        Stream stream = client.GetStream();
+        if (_certificate is not null)
+        {
+            var tls = new SslStream(stream);
+            await tls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions { ServerCertificate = _certificate }, cancellationToken);
+            stream = tls;
+        }
+
         if (_clientSpeaksFirst)
         {
             _ = await stream.ReadAsync(new byte[4096], cancellationToken);
@@ -127,14 +168,14 @@ internal sealed class ScriptedSmtpServer : IAsyncDisposable
         using var reader = new StreamReader(stream, Encoding.ASCII);
         await using var writer = new StreamWriter(stream, Encoding.ASCII) { NewLine = "\r\n", AutoFlush = true };
         await writer.WriteLineAsync("220 scripted.example.test ESMTP");
-        while (await reader.ReadLineAsync(cancellationToken) is { } line)
+        while (await ReadLineAsync(reader, cancellationToken) is { } line)
         {
             Commands.Enqueue(line);
             var verb = line.Split(' ')[0].ToUpperInvariant();
             if (verb == "QUIT" && _resetOnQuit)
             {
-                // A zero linger time closes with a TCP reset: the client never reads a 221.
-                client.Client.LingerState = new LingerOption(true, 0);
+                // The client never reads a 221.
+                Abort(client);
                 return;
             }
 
@@ -160,7 +201,7 @@ internal sealed class ScriptedSmtpServer : IAsyncDisposable
                 string? content;
                 do
                 {
-                    content = await reader.ReadLineAsync(cancellationToken);
+                    content = await ReadLineAsync(reader, cancellationToken);
                 }
                 while (content is not (null or "."));
 
@@ -173,6 +214,11 @@ internal sealed class ScriptedSmtpServer : IAsyncDisposable
                 var answer = _script(EndOfData) ?? new ScriptedReply("250 queued");
                 if (answer.Close)
                 {
+                    if (answer.Abort)
+                    {
+                        Abort(client);
+                    }
+
                     return;
                 }
 
@@ -182,6 +228,27 @@ internal sealed class ScriptedSmtpServer : IAsyncDisposable
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// The next line, or <c>null</c> once the client is gone. A line without its line feed is not a line:
+    /// <see cref="StreamReader"/> would return the first half of a doubled dot, cut there, as the end of the message.
+    /// </summary>
+    private static async Task<string?> ReadLineAsync(StreamReader reader, CancellationToken cancellationToken)
+    {
+        var line = new StringBuilder();
+        var next = new char[1];
+        while (await reader.ReadAsync(next.AsMemory(), cancellationToken) == 1)
+        {
+            if (next[0] == '\n')
+            {
+                return line.ToString().TrimEnd('\r');
+            }
+
+            line.Append(next[0]);
+        }
+
+        return null;
     }
 
     private static ScriptedReply Default(string verb) => new(verb switch

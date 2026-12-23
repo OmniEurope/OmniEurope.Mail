@@ -42,7 +42,7 @@ public sealed class ScriptedServerTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task A_message_entirely_transmitted_without_an_answer_is_sent_once_and_reported_unknown(bool cut)
+    public async Task A_message_whose_end_was_received_without_an_answer_is_sent_once_and_reported_unknown(bool cut)
     {
         await using var server = new ScriptedSmtpServer(script: line =>
             line == ScriptedSmtpServer.EndOfData ? (cut ? ScriptedReply.Cut : ScriptedReply.Silence) : null);

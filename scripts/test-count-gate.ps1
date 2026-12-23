@@ -8,8 +8,8 @@ param(
     [Parameter(Mandatory = $true)][string[]]$UnitResults,
     # The --results-directory of each integration test run (one per target framework).
     [Parameter(Mandatory = $true)][string[]]$IntegrationResults,
-    [int]$MinimumUnitTests = 137,
-    [int]$MinimumIntegrationTests = 26
+    [int]$MinimumUnitTests = 144,
+    [int]$MinimumIntegrationTests = 50
 )
 
 $ErrorActionPreference = 'Stop'

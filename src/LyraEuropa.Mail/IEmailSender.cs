@@ -6,12 +6,13 @@ public interface IEmailSender
     /// <summary>Sends one message.</summary>
     /// <returns>
     /// The outcome. An SMTP failure is reported in the result, never thrown: only a cancellation the caller asked for,
-    /// a null argument or a programming error propagates. A cancellation that arrives once the message is entirely
-    /// transmitted does not throw: the result is <see cref="EmailSendStatus.DeliveryUnknown"/>.
+    /// a null argument or a programming error propagates. A cancellation that arrives once the end of the message is
+    /// handed to the network does not throw: the result is <see cref="EmailSendStatus.DeliveryUnknown"/>, or the
+    /// server's answer when it was received first.
     /// </returns>
     /// <exception cref="EmailSendCanceledException">
-    /// The caller cancelled the send through <paramref name="cancellationToken"/> before the message was entirely
-    /// transmitted: it was not sent. It is an <see cref="OperationCanceledException"/>.
+    /// The caller cancelled the send through <paramref name="cancellationToken"/> before the end of the message
+    /// was handed to the network: it was not sent. It is an <see cref="OperationCanceledException"/>.
     /// </exception>
     /// <exception cref="ArgumentNullException"><paramref name="message"/> is <see langword="null"/>.</exception>
     Task<EmailSendResult> SendAsync(EmailMessage message, CancellationToken cancellationToken = default);

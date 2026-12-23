@@ -7,8 +7,8 @@ namespace LyraEuropa.Mail;
 /// One SMTP session shared by the messages of a batch: it connects on the first message, reconnects after a lost
 /// connection, retries transient failures and, once connecting has failed for good, gives every later message that
 /// same failure without trying again. A failure while a message is sent fails that message only, even when it lost
-/// the connection: the next message reconnects and is tried. A message entirely transmitted whose answer never arrives
-/// is not retried, and no message is started once the caller has cancelled.
+/// the connection: the next message reconnects and is tried. A message whose end was handed to the network and whose
+/// answer was not received is not retried, and no message is started once the caller has cancelled.
 /// </summary>
 internal sealed class SmtpBatch(LyraMailOptions settings, ISmtpTransport transport, TimeProvider timeProvider, ILogger logger) : IAsyncDisposable
 {
@@ -69,13 +69,13 @@ internal sealed class SmtpBatch(LyraMailOptions settings, ISmtpTransport transpo
             }
         }
 
-        var transmission = new BodyTransmission();
+        using var transmission = new BodyTransmission(cancellationToken);
         try
         {
-            await _session.SendAsync(message, transmission, cancellationToken).ConfigureAwait(false);
+            await _session.SendAsync(message, transmission).ConfigureAwait(false);
             return null;
         }
-        catch (Exception exception) when (transmission.Completed && SmtpFailure.Unanswered(exception) is { } unanswered)
+        catch (Exception exception) when (transmission.EndHandedOver && SmtpFailure.Unanswered(exception) is { } unanswered)
         {
             return unanswered;
         }

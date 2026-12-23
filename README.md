@@ -46,17 +46,33 @@ asked for, a null argument or a programming error propagates.
 
 ### Delivery unknown
 
-Once a message has been entirely transmitted, a missing answer (timeout, lost connection, cancellation) no longer says
-whether the server accepted it. The result is then `DeliveryUnknown`: the package does not retry it, and an application
-with its own outbox should not queue it again automatically, or the recipient may receive it twice.
+A server accepts a message only once it has its end. Once that end has been handed to the network, a missing answer
+(timeout, lost connection, cancellation) no longer says whether the server accepted the message, or even received it.
+The result is then `DeliveryUnknown`, and the package does not retry it. An interruption before that point is an ordinary
+failure, retried like the others, or a cancellation: the message was not accepted.
+
+What an application does with `DeliveryUnknown`:
+
+- never send the message again automatically, from an outbox either: the recipient may receive it twice;
+- tell the user that the message may have been sent, neither "sent" nor "failed", and let them decide to send it again.
+
+```csharp
+var text = result.Status switch
+{
+    EmailSendStatus.Sent => "Sent.",
+    EmailSendStatus.DeliveryUnknown => "The message may have been sent. Check with the recipient before sending it again.",
+    _ => "Not sent.",
+};
+```
 
 ### Cancellation
 
 A cancelled send throws `EmailSendCanceledException`, an `OperationCanceledException`. Its `Results` holds one result
 for each of the first messages of the batch, at the same indexes, including those already sent; a message without a
-result was not sent. When the cancellation arrives while the server's answer to a transmitted message is awaited, that
-message's result is `DeliveryUnknown`: it is returned (there is nothing else to cancel) or carried by the exception
-(further messages remain to be sent).
+result was not sent. When the cancellation arrives once the end of a message is handed to the network, that message has a
+result, `DeliveryUnknown` unless the server's answer was received first: it is returned (there is nothing else to cancel)
+or carried by the exception (further messages remain to be sent). While the end itself is being written, the cancellation
+waits for that write, at most `Timeout`.
 
 ```csharp
 try
@@ -106,7 +122,7 @@ application's secret store or an environment variable, never in a committed file
 - **Retries**: a transient failure (connection refused or lost, including during the TLS handshake, timeout, 4xx reply,
   also to the authentication) is retried `MaxRetries` times with a doubling delay, reconnecting when needed; a permanent
   one (5xx reply, refused credentials, refused certificate, a server that demands authentication) is never retried, and
-  neither is a message entirely transmitted whose answer never arrived (`DeliveryUnknown`). Retries happen in memory: a
+  neither is a message whose end was handed to the network and whose answer was not received (`DeliveryUnknown`). Retries happen in memory: a
   message that must survive a restart belongs in the application's own outbox.
 - **Connection test**: `ISmtpConnectionTester.TestAsync()` connects, secures and authenticates without sending
   anything; `TestAsync(options)` tests settings a page has not saved yet.

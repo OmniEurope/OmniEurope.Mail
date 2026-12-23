@@ -33,5 +33,6 @@
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="/" />
     <InternalsVisibleTo Include="LyraEuropa.Mail.Tests" />
+    <InternalsVisibleTo Include="LyraEuropa.Mail.IntegrationTests" />
   </ItemGroup>
 </Project>
