@@ -56,6 +56,8 @@ What an application must check when it updates:
 - A temporary (4xx) refusal of the authentication is retried.
 - The server's reply, which may quote an address or an account name, no longer reaches the logs through the
   description of `SmtpHealthCheck`.
+- An attachment declared `message/rfc822` that does not hold a message gives an `InvalidMessage` result instead of a
+  `FormatException` that interrupted the batch.
 
 ## [1.0.0]
 

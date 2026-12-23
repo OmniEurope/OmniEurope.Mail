@@ -103,6 +103,8 @@ public sealed class EmailMimeBuilderTests
             { new EmailMessage { Subject = "S", To = to, TextBody = "b", Attachments = [new(" ", "text/plain", new byte[1])] }, "An attachment has no file name or no valid content type." },
             { new EmailMessage { Subject = "S", To = to, TextBody = "b", Attachments = [new("a.txt", "not a type", new byte[1])] }, "An attachment has no file name or no valid content type." },
             { new EmailMessage { Subject = "S", To = to, TextBody = "b", Attachments = [new("a\r\n.txt", "text/plain", new byte[1])] }, "An attachment has no file name or no valid content type." },
+            { new EmailMessage { Subject = "S", To = to, TextBody = "b", Attachments = [new("empty.eml", "message/rfc822", Array.Empty<byte>())] }, "An attachment declared message/rfc822 does not hold a readable message." },
+            { new EmailMessage { Subject = "S", To = to, TextBody = "b", Attachments = [new("junk.eml", "message/rfc822", "no header"u8.ToArray())] }, "An attachment declared message/rfc822 does not hold a readable message." },
         };
     }
 
@@ -114,6 +116,16 @@ public sealed class EmailMimeBuilderTests
         using var mime = Build(message);
 
         Assert.Single(mime.Attachments);
+    }
+
+    [Fact]
+    public void An_attached_message_is_carried_as_a_message()
+    {
+        var message = new EmailMessage { Subject = "S", To = [new EmailAddress("a@example.test")], TextBody = "b", Attachments = [new EmailAttachment("a.eml", "message/rfc822", "To: a@b\n\n"u8.ToArray())] };
+
+        using var mime = Build(message);
+
+        Assert.IsType<MessagePart>(Assert.Single(mime.Attachments));
     }
 
     [Fact]

@@ -407,6 +407,26 @@ public sealed class SmtpEmailSenderTests
     }
 
     [Fact]
+    public async Task An_unreadable_attached_message_fails_its_own_message_only()
+    {
+        var transport = new FakeTransport();
+        var sender = SenderFactory.Create(transport, SenderFactory.Configured());
+        var unreadable = new EmailMessage
+        {
+            Subject = "Forward",
+            To = [new EmailAddress("someone@example.test")],
+            TextBody = "See attached.",
+            Attachments = [new EmailAttachment("original.eml", "message/rfc822", Array.Empty<byte>())],
+        };
+
+        var results = await sender.SendBatchAsync([unreadable, SenderFactory.Message()], Ct);
+
+        Assert.Equal((EmailSendStatus.InvalidMessage, 0), (results[0].Status, results[0].Attempts));
+        Assert.Equal(EmailSendStatus.Sent, results[1].Status);
+        Assert.Single(transport.Sent);
+    }
+
+    [Fact]
     public void A_status_that_is_not_a_connection_failure_cannot_become_a_connection_status() =>
         Assert.Throws<System.Diagnostics.UnreachableException>(() => SmtpEmailSender.ToConnectionStatus(EmailSendStatus.RecipientRejected));
 }

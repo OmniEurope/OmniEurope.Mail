@@ -19,6 +19,12 @@ internal static class EmailMimeBuilder
             return null;
         }
 
+        if (TryBuildBody(message) is not { } body)
+        {
+            error = "An attachment declared message/rfc822 does not hold a readable message.";
+            return null;
+        }
+
         var mime = new MimeMessage { Subject = message.Subject };
         TryParseMailbox(options.FromAddress!, options.FromName, out var from);
         mime.From.Add(from!);
@@ -26,14 +32,7 @@ internal static class EmailMimeBuilder
         AddAll(mime.Cc, message.Cc);
         AddAll(mime.Bcc, message.Bcc);
         AddAll(mime.ReplyTo, message.ReplyTo);
-
-        var body = new BodyBuilder { TextBody = message.TextBody, HtmlBody = message.HtmlBody };
-        foreach (var attachment in message.Attachments)
-        {
-            body.Attachments.Add(attachment.FileName, attachment.Content.ToArray(), ContentType.Parse(attachment.ContentType));
-        }
-
-        mime.Body = body.ToMessageBody();
+        mime.Body = body;
         return mime;
     }
 
@@ -88,6 +87,26 @@ internal static class EmailMimeBuilder
 
         var total = attachments.Sum(a => (long)a.Content.Length);
         return total > maxBytes ? $"The attachments weigh {total} bytes, over the limit of {maxBytes}." : null;
+    }
+
+    /// <summary>The bodies and the attachments; <c>null</c> when MimeKit cannot read an attachment.</summary>
+    private static MimeEntity? TryBuildBody(EmailMessage message)
+    {
+        var body = new BodyBuilder { TextBody = message.TextBody, HtmlBody = message.HtmlBody };
+        try
+        {
+            foreach (var attachment in message.Attachments)
+            {
+                body.Attachments.Add(attachment.FileName, attachment.Content.ToArray(), ContentType.Parse(attachment.ContentType));
+            }
+        }
+        catch (FormatException)
+        {
+            // MimeKit reads an attachment declared message/rfc822 as a message, and refuses what is not one.
+            return null;
+        }
+
+        return body.ToMessageBody();
     }
 
     private static void AddAll(InternetAddressList list, IReadOnlyList<EmailAddress> addresses)
