@@ -4,7 +4,17 @@ Notable changes to this project are documented here, following the Keep a Change
 
 ## [Unreleased]
 
-## [1.1.0]
+## [1.1.0] - 2026-12-24
+
+### Upgrading
+
+- A project that itself pins a Microsoft.Extensions package the library depends on below 10.0.16 (`net10.0`) or 11.0.1
+  (`net11.0`), or MailKit or MimeKit.Core below 5.2.0, must raise it: otherwise its restore fails with NU1605.
+- A project that references the `MimeKit` package itself at an older version gets no restore error: raise it to 5.2.0
+  too, and read the compatibility notes of MimeKit 5.1.
+- Handle the new `EmailSendStatus.DeliveryUnknown`, and do not resend such a message automatically.
+- Review code that relies on how a send is cancelled, on `SmtpHealthCheck` being `Degraded` without SMTP settings or on
+  its description, on `BDAT`, or on `ParserOptions.Default`: see "Changed" below.
 
 ### Added
 
@@ -14,8 +24,6 @@ Notable changes to this project are documented here, following the Keep a Change
   processed before a send or a batch was cancelled.
 
 ### Changed
-
-What an application must check when it updates:
 
 - A `switch` over `EmailSendStatus` with a default (`_`) arm compiles without a warning and treats `DeliveryUnknown`
   like any other failure: give it its own arm. An application that resends every message that is not `Sent` must not
@@ -33,10 +41,8 @@ What an application must check when it updates:
   `NotConfigured`.
 - The description of a failed `SmtpHealthCheck` names the status only. The reason stays available from
   `ISmtpConnectionTester`.
-- The package requires the Microsoft.Extensions 10.0.16 packages on `net10.0` and 11.0.1 on `net11.0`. An application
-  that directly pins an older version of one of them must raise it, or its restore fails with NU1605.
-- The package requires MailKit 5.2.0 and MimeKit 5.2.0. An application that pins an older version must raise it, and
-  one that uses MimeKit itself should read the compatibility notes of MimeKit 5.1.
+- The package requires the Microsoft.Extensions 10.0.16 packages on `net10.0` and 11.0.1 on `net11.0`.
+- The package requires MailKit 5.2.0, which brings MimeKit.Core 5.2.0.
 - Addresses are parsed with MimeKit's defaults, which refuse a bare address without a domain; `ParserOptions.Default`
   is no longer read.
 
