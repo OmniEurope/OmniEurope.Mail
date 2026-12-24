@@ -33,10 +33,12 @@ What an application must check when it updates:
   `NotConfigured`.
 - The description of a failed `SmtpHealthCheck` names the status only. The reason stays available from
   `ISmtpConnectionTester`.
-- The package requires the Microsoft.Extensions 10.0.16 packages on `net10.0` and 11.0.1 on `net11.0`.
+- The package requires the Microsoft.Extensions 10.0.16 packages on `net10.0` and 11.0.1 on `net11.0`. An application
+  that directly pins an older version of one of them must raise it, or its restore fails with NU1605.
 - The package requires MailKit 5.2.0 and MimeKit 5.2.0. An application that pins an older version must raise it, and
   one that uses MimeKit itself should read the compatibility notes of MimeKit 5.1.
-- Addresses are parsed with MimeKit's defaults, which require a domain; `ParserOptions.Default` is no longer read.
+- Addresses are parsed with MimeKit's defaults, which refuse a bare address without a domain; `ParserOptions.Default`
+  is no longer read.
 
 ### Security
 

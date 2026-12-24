@@ -5,8 +5,8 @@ namespace LyraEuropa.Mail;
 /// <summary>Turns an <see cref="EmailMessage"/> into a MIME message, or says why it cannot.</summary>
 internal static class EmailMimeBuilder
 {
-    // MimeKit's own defaults require a domain. Its mutable ParserOptions.Default is not used: an application could
-    // have loosened it for the mail it reads.
+    // MimeKit's own defaults refuse a bare address without a domain. Its mutable ParserOptions.Default is not used:
+    // an application could have loosened it for the mail it reads.
     private static readonly ParserOptions StrictAddresses = new();
 
     /// <summary>Builds the message; on failure returns <c>null</c> and the reason in <paramref name="error"/>.</summary>
@@ -36,7 +36,7 @@ internal static class EmailMimeBuilder
         return mime;
     }
 
-    /// <summary>Parses one address strictly (a domain is required); a display name with a line break is refused.</summary>
+    /// <summary>Parses one address; refuses a bare one without a domain and a display name with a line break.</summary>
     public static bool TryParseMailbox(string address, string? displayName, out MailboxAddress? mailbox)
     {
         mailbox = null;
