@@ -1,10 +1,12 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.Logging;
 
 namespace LyraEuropa.Mail;
 
 /// <summary>
 /// The package's log messages. They carry the subject and masked recipients, never a body, a password, a full
-/// address or the server's reply (which may quote an address).
+/// address or the server's reply (which may quote an address). The text a caller or a settings page wrote is passed
+/// through <see cref="OneLine"/> first.
 /// </summary>
 internal static partial class LyraMailLog
 {
@@ -35,5 +37,13 @@ internal static partial class LyraMailLog
 
     /// <summary>Every recipient of the message, masked, comma separated.</summary>
     public static string MaskRecipients(EmailMessage message) =>
-        string.Join(", ", message.To.Concat(message.Cc).Concat(message.Bcc).Select(a => Mask(a.Address)));
+        OneLine(string.Join(", ", message.To.Concat(message.Cc).Concat(message.Bcc).Select(a => Mask(a.Address))));
+
+    /// <summary>
+    /// The text with a space in place of every control character and line or paragraph separator, so that it can never
+    /// start a new line in a log.
+    /// </summary>
+    [return: NotNullIfNotNull(nameof(text))]
+    public static string? OneLine(string? text) =>
+        text is null ? null : new string([.. text.Select(c => char.IsControl(c) || c is '\u2028' or '\u2029' ? ' ' : c)]);
 }

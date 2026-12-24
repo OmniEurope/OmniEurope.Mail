@@ -84,6 +84,27 @@ public sealed class SmtpServerTests(MailpitFixture mailpit)
     }
 
     [Fact]
+    public async Task One_refused_recipient_among_several_leaves_the_whole_message_undelivered()
+    {
+        await mailpit.StartTls.ClearAsync(Ct);
+        await using var services = Services(mailpit.Options(mailpit.StartTls));
+        var partlyRefused = new EmailMessage
+        {
+            Subject = "partly refused",
+            To = [new EmailAddress("accepted@example.test")],
+            Bcc = [new EmailAddress("someone@blocked.test")],
+            TextBody = "x",
+        };
+
+        var results = await services.Sender.SendBatchAsync(
+            [partlyRefused, new EmailMessage { Subject = "after", To = [new EmailAddress("accepted@example.test")], TextBody = "x" }], Ct);
+
+        Assert.Equal((EmailSendStatus.RecipientRejected, (int?)550, 1), (results[0].Status, results[0].SmtpStatusCode, results[0].Attempts));
+        Assert.Equal(EmailSendStatus.Sent, results[1].Status);
+        Assert.Equal(["after"], (await mailpit.StartTls.MessagesAsync(Ct)).Select(m => m.GetProperty("Subject").GetString()));
+    }
+
+    [Fact]
     public async Task Implicit_tls_on_connect_delivers_too()
     {
         await mailpit.ImplicitTls.ClearAsync(Ct);

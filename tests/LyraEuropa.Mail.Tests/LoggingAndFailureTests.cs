@@ -46,6 +46,31 @@ public sealed class LoggingAndFailureTests
     }
 
     [Fact]
+    public async Task No_text_of_a_caller_can_start_a_new_log_line()
+    {
+        var logs = new CapturingLoggerProvider();
+        var sender = SenderFactory.Create(new FakeTransport().FailConnect(new SocketException()), SenderFactory.Configured(o => o.MaxRetries = 0), logs);
+        var candidate = SenderFactory.Configured(o => o.Host = "smtp.example.test\r\nforged host line");
+
+        // The connection test fails, then: a subject refused for its line break, an address refused for its own, and a
+        // subject that is accepted, whose separator and bell are neither CR nor LF.
+        await sender.TestAsync(candidate, Ct);
+        await sender.SendBatchAsync(
+            [
+                SenderFactory.Message("Alert\r\nEmail sent: forged"),
+                SenderFactory.Message("Hello", "someone@example.test\r\nforged line"),
+                SenderFactory.Message("One\u2028two\u0007"),
+            ],
+            Ct);
+
+        Assert.Equal(4, logs.Entries.Count);
+        Assert.All(logs.Entries, entry => Assert.DoesNotContain(
+            entry.Message + string.Concat(entry.Values.Select(value => value.Value)),
+            (char c) => char.IsControl(c) || c is '\u2028' or '\u2029'));
+        Assert.Contains("\"Alert  Email sent: forged\"", logs.AllText, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task A_retry_is_logged()
     {
         var logs = new CapturingLoggerProvider();
@@ -64,6 +89,12 @@ public sealed class LoggingAndFailureTests
     [InlineData("", "***")]
     public void An_address_is_masked_down_to_its_first_letter_and_domain(string address, string expected) =>
         Assert.Equal(expected, LyraMailLog.Mask(address));
+
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData("Disk almost full: caf\u00e9", "Disk almost full: caf\u00e9")]
+    [InlineData("a\r\nb\tc\u2028d\u2029e", "a  b c d e")]
+    public void A_text_is_written_on_one_line(string? text, string? expected) => Assert.Equal(expected, LyraMailLog.OneLine(text));
 
     [Theory]
     [MemberData(nameof(ConnectFailures))]

@@ -61,7 +61,7 @@ internal sealed class SmtpEmailSender(
         // Running without SMTP is a supported mode, not a problem worth a warning at every health probe.
         if (result.Status is not (SmtpConnectionStatus.Succeeded or SmtpConnectionStatus.NotConfigured))
         {
-            LyraMailLog.TestFailed(logger, result.Status, options.Host, options.Port);
+            LyraMailLog.TestFailed(logger, result.Status, LyraMailLog.OneLine(options.Host), options.Port);
         }
 
         return result;
@@ -113,18 +113,19 @@ internal sealed class SmtpEmailSender(
 
     private void Log(EmailMessage message, EmailSendResult result)
     {
+        var subject = LyraMailLog.OneLine(message.Subject);
         var recipients = LyraMailLog.MaskRecipients(message);
         if (result.IsSuccess)
         {
-            LyraMailLog.Sent(logger, message.Subject, recipients, result.Attempts);
+            LyraMailLog.Sent(logger, subject, recipients, result.Attempts);
         }
         else if (result.Status == EmailSendStatus.DeliveryUnknown)
         {
-            LyraMailLog.DeliveryUnknown(logger, message.Subject, recipients, result.Attempts);
+            LyraMailLog.DeliveryUnknown(logger, subject, recipients, result.Attempts);
         }
         else
         {
-            LyraMailLog.NotSent(logger, result.Status, message.Subject, recipients, result.Attempts, result.SmtpStatusCode);
+            LyraMailLog.NotSent(logger, result.Status, subject, recipients, result.Attempts, result.SmtpStatusCode);
         }
     }
 

@@ -5,7 +5,9 @@ namespace LyraEuropa.Mail;
 /// <summary>Turns an <see cref="EmailMessage"/> into a MIME message, or says why it cannot.</summary>
 internal static class EmailMimeBuilder
 {
-    private static readonly ParserOptions StrictAddresses = CreateStrictParser();
+    // MimeKit's own defaults refuse a bare address without a domain. Its mutable ParserOptions.Default is not used:
+    // an application could have loosened it for the mail it reads.
+    private static readonly ParserOptions StrictAddresses = new();
 
     /// <summary>Builds the message; on failure returns <c>null</c> and the reason in <paramref name="error"/>.</summary>
     public static MimeMessage? TryBuild(EmailMessage message, LyraMailOptions options, out string? error)
@@ -17,6 +19,12 @@ internal static class EmailMimeBuilder
             return null;
         }
 
+        if (TryBuildBody(message) is not { } body)
+        {
+            error = "An attachment declared message/rfc822 does not hold a readable message.";
+            return null;
+        }
+
         var mime = new MimeMessage { Subject = message.Subject };
         TryParseMailbox(options.FromAddress!, options.FromName, out var from);
         mime.From.Add(from!);
@@ -24,18 +32,11 @@ internal static class EmailMimeBuilder
         AddAll(mime.Cc, message.Cc);
         AddAll(mime.Bcc, message.Bcc);
         AddAll(mime.ReplyTo, message.ReplyTo);
-
-        var body = new BodyBuilder { TextBody = message.TextBody, HtmlBody = message.HtmlBody };
-        foreach (var attachment in message.Attachments)
-        {
-            body.Attachments.Add(attachment.FileName, attachment.Content.ToArray(), ContentType.Parse(attachment.ContentType));
-        }
-
-        mime.Body = body.ToMessageBody();
+        mime.Body = body;
         return mime;
     }
 
-    /// <summary>Parses one address strictly (a domain is required); a display name with a line break is refused.</summary>
+    /// <summary>Parses one address; refuses a bare one without a domain and a display name with a line break.</summary>
     public static bool TryParseMailbox(string address, string? displayName, out MailboxAddress? mailbox)
     {
         mailbox = null;
@@ -88,6 +89,26 @@ internal static class EmailMimeBuilder
         return total > maxBytes ? $"The attachments weigh {total} bytes, over the limit of {maxBytes}." : null;
     }
 
+    /// <summary>The bodies and the attachments; <c>null</c> when MimeKit cannot read an attachment.</summary>
+    private static MimeEntity? TryBuildBody(EmailMessage message)
+    {
+        var body = new BodyBuilder { TextBody = message.TextBody, HtmlBody = message.HtmlBody };
+        try
+        {
+            foreach (var attachment in message.Attachments)
+            {
+                body.Attachments.Add(attachment.FileName, attachment.Content.ToArray(), ContentType.Parse(attachment.ContentType));
+            }
+        }
+        catch (FormatException)
+        {
+            // MimeKit reads an attachment declared message/rfc822 as a message, and refuses what is not one.
+            return null;
+        }
+
+        return body.ToMessageBody();
+    }
+
     private static void AddAll(InternetAddressList list, IReadOnlyList<EmailAddress> addresses)
     {
         foreach (var address in addresses)
@@ -99,11 +120,4 @@ internal static class EmailMimeBuilder
 
     /// <summary>Whether the text holds a carriage return or a line feed, which would split a header in two.</summary>
     public static bool HasLineBreak(string? text) => text is not null && text.AsSpan().IndexOfAny('\r', '\n') >= 0;
-
-    private static ParserOptions CreateStrictParser()
-    {
-        var options = ParserOptions.Default.Clone();
-        options.AllowAddressesWithoutDomain = false;
-        return options;
-    }
 }

@@ -117,24 +117,27 @@ application's secret store or an environment variable, never in a committed file
   address, a line break in a header value or attachments over the limit is refused as `InvalidMessage` before any
   connection.
 - **Batches**: `SendBatchAsync` sends several messages over one connection, in order, one result per message at
-  the same index. A refused recipient fails its own message only; when the connection itself cannot be made
-  (unreachable server, TLS, credentials) the remaining messages get that same failure without further attempts.
+  the same index. A refused recipient, even one among several, fails its whole message, which then reaches nobody, and
+  no other message; when the connection itself cannot be made (unreachable server, TLS, credentials) the remaining
+  messages get that same failure without further attempts.
 - **Retries**: a transient failure (connection refused or lost, including during the TLS handshake, timeout, 4xx reply,
   also to the authentication) is retried `MaxRetries` times with a doubling delay, reconnecting when needed; a permanent
   one (5xx reply, refused credentials, refused certificate, a server that demands authentication) is never retried, and
-  neither is a message whose end was handed to the network and whose answer was not received (`DeliveryUnknown`). Retries happen in memory: a
-  message that must survive a restart belongs in the application's own outbox.
+  neither is a message whose end was handed to the network and whose answer was not received (`DeliveryUnknown`).
+  Retries happen in memory: a message that must survive a restart belongs in the application's own outbox.
 - **Connection test**: `ISmtpConnectionTester.TestAsync()` connects, secures and authenticates without sending
   anything; `TestAsync(options)` tests settings a page has not saved yet.
 - **Health check**: `services.AddHealthChecks().AddCheck<SmtpHealthCheck>("smtp")`. Healthy when the server
-  answers and accepts the credentials, degraded without settings, the registration's failure status otherwise.
+  answers and accepts the credentials, and also without settings (its `status` data then says `NotConfigured`): an
+  application that runs without mail is not a failing one. Any failure takes the registration's failure status, and the
+  description names the status without the server's reply, which `ISmtpConnectionTester` gives.
 - **Templates**: `EmailTemplate.Fill` and `EmailTemplate.FillHtml` replace `{{Field}}` with its value, HTML-encoded
   in the HTML form; a field without a value is an error, never an empty string.
 - **Layout**: `EmailHtmlLayout.Wrap(title, bodyHtml, footerHtml)` gives a minimal HTML document (header, body,
   footer) without theme or stylesheet.
 - **Logs**: one entry per message with the subject, the masked recipients (`s***@example.com`), the status, the
   attempts and the SMTP code. Never a body, a password, a full address or the server's reply text (which may quote an
-  address).
+  address). Control characters and line separators of a subject or an address are written as spaces.
 
 ## What it does not do
 

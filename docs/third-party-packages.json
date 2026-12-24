@@ -149,7 +149,7 @@
     },
     {
       "id": "MailKit",
-      "version": "5.0.0",
+      "version": "5.2.0",
       "scope": "shipped",
       "shippedFrameworks": [
         "net10.0",
@@ -205,7 +205,7 @@
     },
     {
       "id": "Microsoft.Extensions.Configuration",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "shipped",
       "shippedFrameworks": [
         "net10.0"
@@ -226,7 +226,7 @@
     },
     {
       "id": "Microsoft.Extensions.Configuration",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "shipped",
       "shippedFrameworks": [
         "net11.0"
@@ -247,7 +247,7 @@
     },
     {
       "id": "Microsoft.Extensions.Configuration.Abstractions",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "shipped",
       "shippedFrameworks": [
         "net10.0"
@@ -268,7 +268,7 @@
     },
     {
       "id": "Microsoft.Extensions.Configuration.Binder",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "shipped",
       "shippedFrameworks": [
         "net10.0"
@@ -289,7 +289,7 @@
     },
     {
       "id": "Microsoft.Extensions.Configuration.Binder",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "shipped",
       "shippedFrameworks": [
         "net11.0"
@@ -344,7 +344,7 @@
     },
     {
       "id": "Microsoft.Extensions.DependencyInjection",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -361,7 +361,7 @@
     },
     {
       "id": "Microsoft.Extensions.DependencyInjection",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -378,7 +378,76 @@
     },
     {
       "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
-      "version": "10.0.15",
+      "version": "10.0.16",
+      "scope": "shipped",
+      "shippedFrameworks": [
+        "net10.0"
+      ],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "src/LyraEuropa.Mail/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
+        "tools/PublicApiGuard/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Diagnostics.Abstractions",
+      "version": "10.0.16",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Diagnostics.HealthChecks",
+      "version": "10.0.16",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Diagnostics.HealthChecks",
+      "version": "11.0.1",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
+      "version": "10.0.16",
       "scope": "shipped",
       "shippedFrameworks": [
         "net10.0"
@@ -399,28 +468,7 @@
     },
     {
       "id": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
-      "version": "10.0.15",
-      "scope": "shipped",
-      "shippedFrameworks": [
-        "net10.0"
-      ],
-      "license": {
-        "kind": "expression",
-        "value": "MIT",
-        "url": null,
-        "localFile": null,
-        "localFileSha256": null
-      },
-      "lockFiles": [
-        "src/LyraEuropa.Mail/packages.lock.json",
-        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
-        "tests/LyraEuropa.Mail.Tests/packages.lock.json",
-        "tools/PublicApiGuard/packages.lock.json"
-      ]
-    },
-    {
-      "id": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "shipped",
       "shippedFrameworks": [
         "net11.0"
@@ -452,7 +500,22 @@
         "localFileSha256": null
       },
       "lockFiles": [
-        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json",
+        "tests/LyraEuropa.Mail.IntegrationTests/packages.lock.json"
+      ]
+    },
+    {
+      "id": "Microsoft.Extensions.FileProviders.Abstractions",
+      "version": "10.0.16",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
         "tests/LyraEuropa.Mail.Tests/packages.lock.json"
       ]
     },
@@ -491,8 +554,24 @@
       ]
     },
     {
+      "id": "Microsoft.Extensions.Hosting.Abstractions",
+      "version": "10.0.16",
+      "scope": "development",
+      "shippedFrameworks": [],
+      "license": {
+        "kind": "expression",
+        "value": "MIT",
+        "url": null,
+        "localFile": null,
+        "localFileSha256": null
+      },
+      "lockFiles": [
+        "tests/LyraEuropa.Mail.Tests/packages.lock.json"
+      ]
+    },
+    {
       "id": "Microsoft.Extensions.Logging",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -509,7 +588,7 @@
     },
     {
       "id": "Microsoft.Extensions.Logging",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "development",
       "shippedFrameworks": [],
       "license": {
@@ -526,7 +605,7 @@
     },
     {
       "id": "Microsoft.Extensions.Logging.Abstractions",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "shipped",
       "shippedFrameworks": [
         "net10.0"
@@ -547,7 +626,7 @@
     },
     {
       "id": "Microsoft.Extensions.Logging.Abstractions",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "shipped",
       "shippedFrameworks": [
         "net11.0"
@@ -565,7 +644,7 @@
     },
     {
       "id": "Microsoft.Extensions.Options",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "shipped",
       "shippedFrameworks": [
         "net10.0"
@@ -586,7 +665,7 @@
     },
     {
       "id": "Microsoft.Extensions.Options.ConfigurationExtensions",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "shipped",
       "shippedFrameworks": [
         "net10.0"
@@ -607,7 +686,7 @@
     },
     {
       "id": "Microsoft.Extensions.Options.ConfigurationExtensions",
-      "version": "11.0.0",
+      "version": "11.0.1",
       "scope": "shipped",
       "shippedFrameworks": [
         "net11.0"
@@ -628,7 +707,7 @@
     },
     {
       "id": "Microsoft.Extensions.Primitives",
-      "version": "10.0.15",
+      "version": "10.0.16",
       "scope": "shipped",
       "shippedFrameworks": [
         "net10.0"
@@ -751,7 +830,7 @@
     },
     {
       "id": "MimeKit.Core",
-      "version": "5.0.0",
+      "version": "5.2.0",
       "scope": "shipped",
       "shippedFrameworks": [
         "net10.0",
